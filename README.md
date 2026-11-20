@@ -28,13 +28,16 @@ after I graduate.
 |---|---|
 | **[RIPHours](https://samonwitasarker.pages.dev/work/riphours)** | A Chrome time tracker that makes no network requests, so your browsing history never leaves your machine. 500+ installs. |
 | **[TabSaver](https://samonwitasarker.pages.dev/work/tabsaver)** | Brings back a whole working session, tab groups intact, in one click. 700+ installs. |
+| **[Bloop](https://samonwitasarker.pages.dev/work/bloop)** | Plays NASA's Earth imagery as live sound, so ocean heat and rain can be explored by ear, by keyboard, or in braille. I built the interface and its accessibility; first runner-up at NASA Space Apps 2026 in Chattogram. |
 | **[Greenlight](https://samonwitasarker.pages.dev/work/greenlight)** | A robot arm you drive in the browser six different ways, from a joystick to your voice. I wrote the software; we were finalists at IUT Techathon 2026. |
 | **[Kaker Theng](https://samonwitasarker.pages.dev/work/kakertheng)** | Turns your handwriting into a Bangla and English font, with vowel signs, reph and conjuncts where they belong. A finished font covers 99.4% of the consonant clusters in 28 million words of Bangla Wikipedia. |
 | **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
 
-There are fourteen on the [work page](https://samonwitasarker.pages.dev/work),
+There are fifteen on the [work page](https://samonwitasarker.pages.dev/work),
 each with the problem, what I built, how it turned out and a link you can
-check, and [27 with their source](https://samonwitasarker.pages.dev/repositories).
+check, and [28 with their source](https://samonwitasarker.pages.dev/repositories).
+Every certificate I hold is on the [certificates page](https://samonwitasarker.pages.dev/certificates),
+as an image you can open full size.
 
 ## Research
 
@@ -141,14 +144,16 @@ or an email to [sarker.samonwita@gmail.com](mailto:sarker.samonwita@gmail.com).
 | `/experience` | Team lead at BdREN Innovation (Cortex), Fleet AI, Inc., and a freelance client site |
 | `/research` | An IEEE ICECTE 2026 paper, a first-author ACL 2026 system paper, and the thesis in progress |
 | `/about` | Introduction, education with the CGPA and a term-by-term trend chart, and the stack |
-| `/activities` | Leadership roles, competitions and certificates |
+| `/activities` | Leadership roles, competitions (each placing linked to its certificate) and courses |
 | `/contact` | Email, profiles and a contact form |
 | `/repositories` | Every project in one table with source and live links, including work on other people's repositories |
+| `/certificates` | All 32 certificates as images in three groups (courses, competitions and events, school), each opening full size; the paper ones scanned from photographs |
+| `/privacy` | What the site stores and sends, and who hosts it |
 
 The seven in `ROUTES` are a reading sequence, numbered 01 to 07: the file tabs
 in the header, the left and right arrow keys and the pager at the foot of each
-page all walk them in that order. Case studies and `/repositories` are reached
-by link and sit outside the sequence.
+page all walk them in that order. Case studies, `/repositories`,
+`/certificates` and `/privacy` are reached by link and sit outside the sequence.
 
 ## What it does well
 
@@ -222,6 +227,7 @@ node scripts/optimise-shots.mjs    # rebuild the 1400px and 700px WebP variants
 # Both take ids, for when only one site has changed:
 node scripts/capture-shots.mjs sixpence
 node scripts/optimise-shots.mjs sixpence
+python scripts/make-image-variants.py <name>  # AVIF shot sizes, and certificate thumbnails
 node scripts/make-og.mjs           # re-render og.png and apple-touch-icon.png
 python scripts/subset-fonts.py ... # rebuild the two font files from the upstream TTFs
 node scripts/showcase.mjs          # record the 2 minute showcase video (needs a running preview)
@@ -245,8 +251,9 @@ src/
                       Header, Footer, Pager, Page, RouteEffects,
                       Hero, Proof, Flagships, Work, CaseStudy,
                       Experience, Research, About, Trajectory, Activities,
-                      Entry, Contact, Repositories,
-                      Exhibit (screenshot frames), ui (buttons, links,
+                      Entry, Contact, Repositories, Certificates,
+                      Exhibit (screenshot frames), Inspect (the full-size
+                      sheet for screenshots and certificates), ui (buttons, links,
                       proof marks, labels), Arrow
   data/content.ts   Every string a visitor reads
   data/shots.json   When and where each screenshot was captured
@@ -262,13 +269,15 @@ src/
   entry-server.tsx  The server entry used for prerendering
 public/
   shots/            Project screenshots, each as original, 1400px WebP and 700px WebP
+  certificates/     Each certificate up to 3000px, with 480px and 960px WebP thumbnails
   og.png            Social card, generated by make-og.mjs; do not hand-edit
   favicon.svg, apple-touch-icon.png
   Samonwita_Sarker_CV.pdf  The CV, built from cv/
 cv/                 LaTeX source for the CV
 scripts/            prerender, check-bans, check-seo, check-dist,
-                    measure-pages, capture-shots, optimise-shots, make-og,
-                    make-banner, subset-fonts, showcase
+                    measure-pages, capture-shots, optimise-shots,
+                    make-image-variants, make-og, make-banner, subset-fonts,
+                    showcase
 docs/               Banner, screenshots and recordings for this README
 ```
 
@@ -276,7 +285,17 @@ docs/               Banner, screenshots and recordings for this README
 
 **Almost everything lives in `src/data/content.ts`:** the profile, projects,
 publications, experience, education, leadership, competitions and
-certifications. Change it there and every page that shows it updates.
+certificates. Change it there and every page that shows it updates.
+
+**Adding a certificate.** Save the image as `public/certificates/<slug>.jpg`,
+at most 3000px on its long side. A PDF certificate is best rendered straight
+from the PDF at that size; a paper one, photographed flat, straightened,
+cropped to the paper and evened out so it reads like a scan. Then run
+`python scripts/make-image-variants.py <slug>` for its two thumbnails, and add
+an entry to `certificates` in `content.ts` with the same `slug` and its
+`group`. A competition can link straight to it as
+`/certificates#<slug>`. Only certificates go there: no ID, transcripts or
+other personal records.
 
 **Adding a project.** Add an entry to `featured` (the top of the `/work` index;
 the first three are the flagship rows on the home page), `notable` (the rest of
@@ -572,10 +591,12 @@ Each of these was a real bug.
 - **`vite preview` serves the home page's HTML for every route,** so a check
   with JavaScript off proves nothing there. Run those against `npm start`
   (server.mjs), which serves each route's own file and real 404s.
-- **Sixpence, DimSum and Kaker Theng run on Render's free tier,** which
+- **Sixpence and Kaker Theng run on Render's free tier,** which
   answers 200 with its own "waking up" page while an instance starts.
   `capture-shots.mjs` waits that page out; a capture taken during it is a
-  picture of Render.
+  picture of Render. DimSum moved to a Cloudflare Worker
+  (dimsum.sarker-samonwita.workers.dev) after its Render service was
+  suspended, so it answers at once and needs no wait.
 - **Tailwind emits `.relative` after `.absolute`,** so an element with both is
   `relative`.
 - **Chrome does not reliably repaint a table row's background as it
