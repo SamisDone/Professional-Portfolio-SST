@@ -207,6 +207,49 @@ export const featured: Project[] = [
       "Delivered end to end in both languages, from brief to deployed site. My first paid engagement.",
   },
   {
+    /**
+     * NASA Space Apps Challenge 2026, challenge 14 (Earth Information
+     * Jukebox), as Team PTSD. The repository is PratikDev's, but by commits
+     * the work is mostly hers: 273 of the 733, the most on the team. The
+     * team plan (docs/TEAM_BUILD_PLAN.md) splits it into four lanes, and she
+     * owned L3, Interface and Accessibility; her commits are scoped L3, i18n,
+     * low-vision, turntable and a11y. The sound engine (L2) is PratikDev's,
+     * and the SVS official records, the data work and most of the braille
+     * are prism-rkive's. None of those are claimed below. Every figure is the
+     * README's.
+     */
+    slug: "bloop",
+    title: "Bloop",
+    kind: "Hackathon build",
+    year: "2026",
+    summary:
+      "Plays NASA's Earth imagery as live sound, so ocean heat and rain can be explored by ear, by keyboard, or in braille.",
+    stack: ["Next.js", "TypeScript", "Web Audio", "TanStack Router"],
+    role: "Interface and accessibility",
+    team: true,
+    myPart:
+      "I owned the interface and accessibility lane: the pages and their layout down to a 320px phone, Listen's map and controls, Then vs Now and its charts, the storm time-lapse and the guided tour, captions and Describe mode, the low-vision themes, much of the Turntable, and Bangla for every string. The sound engine and the NASA records are my teammates' work.",
+    flow: [
+      "The frame NASA's Earth Information Center is showing: ocean temperature and the latest half-hourly rain",
+      "Each pixel's colour read back into its value on the frame's own colour bar",
+      "Values checked against NASA's source data before a frame ships",
+      "A written rule turns each value into pitch, rain density and left or right",
+      "Live sound under the needle, with a caption, a spoken value and braille",
+    ],
+    repo: "https://github.com/PratikDev/bloop",
+    live: "https://bloop-ptsd.pages.dev/",
+    liveLabel: "Open the jukebox",
+    shot: "/shots/bloop.jpg",
+    shotAlt:
+      "The Bloop home page, Hear Earth's ocean and rain, beside a jukebox framing a globe of NASA's ocean temperature frame for 14 Nov 2026.",
+    problem:
+      "NASA's Earth Information Center publishes its views of the planet as pictures, which leaves out anyone who cannot see them. The Space Apps challenge asked for an Earth jukebox: the same frames, turned into sound as they play. A sonification is only worth trusting if the sound is what NASA measured, not a mood laid over a picture.",
+    approach:
+      "Bloop reads the exact frame on screen rather than a separate dataset: each pixel's colour goes back through the frame's own colour bar to the value it stands for, and those values are checked against NASA's source data, with the measured error shown. Every sound rule lives in one file and the app explains each one in words. One reading reaches the listener five ways, as sound, a caption, speech, braille and a low-vision view, and the map is one focusable region driven from the keyboard, so a screen reader hears each move once. Every string is in English and Bangla.",
+    outcome:
+      "First runner-up in the Chattogram round of NASA Space Apps Challenge 2026, as Team PTSD. Deployed and free to use in a browser, with the ocean values checked against NASA MUR SST at a 0.31 degree median error and the data refreshed every day.",
+  },
+  {
     slug: "greenlight",
     title: "Greenlight",
     kind: "Hackathon build",
@@ -379,7 +422,7 @@ export const featured: Project[] = [
       "Totals recomputed from the hourly plan, never carried over",
     ],
     repo: "https://github.com/SamisDone/DimSum-BUP-CSE-Fest-Preli-Team-PTSD",
-    live: "https://dimsum-y32f.onrender.com/",
+    live: "https://dimsum.sarker-samonwita.workers.dev/",
     liveLabel: "Open the console",
     shot: "/shots/dimsum.jpg",
     shotAlt:
@@ -494,8 +537,10 @@ export const notable: Project[] = [
     /**
      * Another repository that is not on her account, and the one where the
      * label matters most: the commit history names two other people and not
-     * her, and the README credits its author. `role` says contributor and
-     * nothing stronger until she says what it should be.
+     * her, and the README credits its author. It was Team PTSD's entry to the
+     * SciBlitz 2.0 AI hackathon, and her certificate of achievement from that
+     * event is on /certificates, so `role` says team member: true, and not a
+     * claim to code the history does not show.
      */
     slug: "kilnwatch",
     title: "KilnWatch",
@@ -504,7 +549,7 @@ export const notable: Project[] = [
     summary:
       "Finds brick kilns across Bangladesh in satellite imagery, then screens each for the rules it looks to be breaking.",
     stack: ["Next.js", "YOLO11-OBB", "TFLite", "MapLibre", "Sentinel-2"],
-    role: "Contributor",
+    role: "Team member, SciBlitz 2.0",
     team: true,
     // No `myPart`: none of the repository's commits are hers, so the history
     // cannot say what she did. It stays off the top six until she does.
@@ -614,7 +659,7 @@ export const otherWork: Project[] = [
       "Sorting complexity is taught as a table of Big-O values, which gives you the answer without ever showing the behaviour behind it.",
     approach:
       "No framework and no animation library, so every comparison and swap is a deliberate DOM write on a timed loop. Running all three over the same input makes the difference in their access patterns the thing you actually watch.",
-    outcome: "Deployed and used as a teaching aid.",
+    outcome: "Deployed and open to try in a browser.",
   },
   {
     slug: "pixelart",
@@ -820,6 +865,8 @@ export type Milestone = {
   kind: "Publication";
   title: string;
   venue: string;
+  /** Reviewed before acceptance: draws the "Peer reviewed" stamp. */
+  peerReviewed?: boolean;
   note: string;
   href?: string;
   /**
@@ -847,6 +894,7 @@ export const research: Milestone[] = [
     title:
       "A Machine Learning and Explainable AI-Based Multiclass Police Fraud Prediction Scheme with SHAP Based Interpretability",
     venue: "ICECTE 2026, IEEE",
+    peerReviewed: true,
     authors: [
       "M. Chowdhury",
       "J. Islam",
@@ -873,6 +921,9 @@ export const research: Milestone[] = [
     title:
       "Still Loading@DravidianLangTech 2026: Telugu Prompt-Style Recovery using Multilingual Transformers",
     venue: "Proceedings of DravidianLangTech, ACL 2026",
+    // Shared-task system papers in the workshop's proceedings are reviewed
+    // before they are accepted, as the IEEE one is.
+    peerReviewed: true,
     authors: [
       "Samonwita Sarker",
       "Isnat Mehrin Sami",
@@ -881,7 +932,7 @@ export const research: Milestone[] = [
       "Hasan Murad",
     ],
     selfIndex: 0,
-    code: "https://github.com/Priyontee1713/Still-Loading-Prompt-Recovery-for-LLM-in-Telugu",
+    code: "https://github.com/priyontee-mojumder/Still-Loading-Prompt-Recovery-for-LLM-in-Telugu",
     note: "First author. Sorting Telugu transcripts into nine communicative styles, comparing four multilingual transformers under focal loss. The MuRIL system placed 7th at 0.1703 macro F1, where chance sits near 0.11.",
     href: "https://aclanthology.org/2026.dravidianlangtech-1.58/",
   },
@@ -917,7 +968,7 @@ export const experience: Role[] = [
     // team; five people commit to its branch.
     org: "Cortex, BdREN Innovation",
     role: "Team Lead, crawler team (industrial attachment)",
-    period: "3 September 2026 to 21 September 2026",
+    period: "September 2026",
     // Her own 47 commits on the public repository, filtered by author, rather
     // than the repository root, where the teammates' work is mixed in.
     href: "https://github.com/BdREN-Innovation/Cortex/commits/main/?author=SamisDone",
@@ -1037,6 +1088,18 @@ export type Receipt = { label: string; href?: string; to?: string };
 
 export const competitions: { result: string; event: string; period: string; note: string; receipts?: Receipt[] }[] = [
   {
+    // The Chattogram local round, as Team PTSD. The placing is from the owner.
+    result: "First runner-up",
+    event: "NASA Space Apps Challenge 2026, Chattogram",
+    period: "2026",
+    note: "Team PTSD. Built Bloop, which plays NASA's Earth imagery as live sound for people who cannot see it.",
+    receipts: [
+      { label: "Bloop's case study", to: "/work/bloop" },
+      { label: "Bloop, live", href: "https://bloop-ptsd.pages.dev/" },
+      { label: "Certificate", to: "/certificates#nasa-space-apps-2026" },
+    ],
+  },
+  {
     result: "7th place",
     event: "DravidianLangTech shared task, ACL 2026",
     period: "2026",
@@ -1051,20 +1114,27 @@ export const competitions: { result: string; event: string; period: string; note
     result: "Finalist",
     event: "AI Hackathon, SciBlitz 2.0",
     period: "2026",
-    note: "Organised by the IEEE CUET Student Branch with SheSTEM. Certificate of achievement for the AI hackathon.",
+    note: "Organised by the IEEE CUET Student Branch with SheSTEM. Team PTSD's entry was KilnWatch, which finds brick kilns in satellite imagery.",
+    receipts: [
+      { label: "Certificate of achievement", to: "/certificates#sciblitz-ai-hackathon-2026" },
+      { label: "KilnWatch", to: "/work/kilnwatch" },
+    ],
   },
   {
     result: "Finalist",
     event: "IUT Techathon",
     period: "2026",
     note: "Built Greenlight, a robot arm driven from the browser six ways through one motion pipeline.",
-    receipts: [{ label: "Greenlight's case study", to: "/work/greenlight" }],
+    receipts: [
+      { label: "Greenlight's case study", to: "/work/greenlight" },
+      { label: "Certificate", to: "/certificates#iut-techathon-2026" },
+    ],
   },
   {
     result: "Finalist",
     event: "The Infinity AI BuildFest 2026",
     period: "2026",
-    note: "AI build competition.",
+    note: "A national AI build competition run by CloudCamp Bangladesh with BRAC University's CSE department.",
   },
   {
     result: "Finalist",
@@ -1077,24 +1147,99 @@ export const competitions: { result: string; event: string; period: string; note
     event: "MicroOps Hackathon",
     period: "2025",
     note: "24-hour hackathon. A full-stack MVP, API and client, submitted inside the deadline.",
-    receipts: [{ label: "Microops case study", to: "/work/microops" }],
+    receipts: [
+      { label: "Microops case study", to: "/work/microops" },
+      { label: "Certificate", to: "/certificates#micro-ops-hackathon-2025" },
+    ],
+  },
+  {
+    // From the certificate of excellence itself.
+    result: "Best Delegate",
+    event: "MATRIX MUN Ver. 1",
+    period: "2024",
+    note: "Represented the Kingdom of Belgium in UNW.",
+    receipts: [{ label: "Certificate", to: "/certificates#matrix-mun-best-delegate-2024" }],
   },
 ];
 
-/**
- * The CV links these from page three and the site did not link them anywhere.
- * The names are the CV's own; the folder is the one the CV points at, checked
- * to open without signing in.
- */
-export const certifications = {
-  href: "https://drive.google.com/drive/folders/1ybnT2oynox40j0Shpx_cueBbHoDCKC4j?usp=sharing",
-  items: [
-    "Full-Stack Development, freeCodeCamp",
-    "Responsive Web Design, freeCodeCamp",
-    "JavaScript Algorithms and Data Structures, freeCodeCamp",
-    "Data Science and Python, DataCamp",
-  ],
+export type CertificateGroup = "course" | "event" | "school";
+
+export type Certificate = {
+  /** The image's name in public/certificates, and the row's anchor on /certificates. */
+  slug: string;
+  title: string;
+  issuer: string;
+  /** As printed on the certificate, or the year alone when it prints no day. */
+  date: string;
+  group: CertificateGroup;
+  /** What it was for, where the title does not already say. */
+  note?: string;
+  /** A record the issuer keeps, for the certificates that have one. */
+  verify?: string;
 };
+
+/**
+ * Every certificate, kept on the site as an image rather than linked to a
+ * Drive folder. Each one was read off the certificate itself; the photographed
+ * ones (most of "school") were flattened and evenly lit into scans by
+ * scratch tooling, and the full-size copies live in public/certificates under
+ * the slug. scripts/make-image-variants.py writes the grid thumbnails.
+ *
+ * Left out on purpose, though they sit in the same Drive folders: board exam
+ * certificates, admit and registration cards, transcripts and the like. They
+ * print her parents' names, date of birth and registration numbers, and they
+ * are records, not achievements.
+ *
+ * The freeCodeCamp "Full-Stack Development" line this list used to open with
+ * is gone: freeCodeCamp's own record says she does not hold it, and there was
+ * no "Data Science" certificate from DataCamp either, only the four courses
+ * below.
+ */
+export const certificates: Certificate[] = [
+  // Courses and training, newest first.
+  { slug: "cuet-mysoft-heaven-ai-workshop", group: "course", title: "Quality Software Development with AI and IT Entrepreneurship", issuer: "CUET CSE with Mysoft Heaven", date: "25 Jul 2026", note: "Day-long workshop." },
+  { slug: "edge-csharp-dotnet", group: "course", title: "C# .NET", issuer: "EDGE, Bangladesh Computer Council, at IICT CUET", date: "Jun 2026", note: "80 hours of training, April to May 2026." },
+  { slug: "edge-basic-programming-with-python", group: "course", title: "Basic Programming with Python", issuer: "EDGE, Bangladesh Computer Council, at IICT CUET", date: "Jun 2026", note: "42 hours of training, April to May 2026." },
+  { slug: "latex-research-paper-formatting", group: "course", title: "LaTeX: Automate Your Research Paper Formatting", issuer: "Unique Schooling", date: "15 Mar 2026" },
+  { slug: "datacamp-introduction-to-docker", group: "course", title: "Introduction to Docker", issuer: "DataCamp", date: "8 Jan 2026" },
+  { slug: "datacamp-introduction-to-sql", group: "course", title: "Introduction to SQL", issuer: "DataCamp", date: "1 Jan 2026" },
+  { slug: "datacamp-understanding-prompt-engineering", group: "course", title: "Understanding Prompt Engineering", issuer: "DataCamp", date: "1 Jan 2026" },
+  { slug: "datacamp-introduction-to-python", group: "course", title: "Introduction to Python", issuer: "DataCamp", date: "15 Oct 2025" },
+  { slug: "freecodecamp-javascript-algorithms", group: "course", title: "JavaScript Algorithms and Data Structures", issuer: "freeCodeCamp", date: "31 Jul 2025", note: "About 300 hours.", verify: "https://www.freecodecamp.org/certification/samonwita_tanu/javascript-algorithms-and-data-structures-v8" },
+  { slug: "freecodecamp-responsive-web-design", group: "course", title: "Responsive Web Design", issuer: "freeCodeCamp", date: "19 Mar 2025", note: "About 300 hours.", verify: "https://www.freecodecamp.org/certification/samonwita_tanu/responsive-web-design" },
+  { slug: "ieee-cuet-cv-webinar", group: "course", title: "Level Up Your Skill: CV Making and Social Communication", issuer: "IEEE CUET Student Branch", date: "Dec 2024", note: "Webinar, certificate of appreciation." },
+
+  // Competitions and events, newest first.
+  { slug: "nasa-space-apps-2026", group: "event", title: "NASA Space Apps Challenge 2026", issuer: "NASA", date: "14 to 15 Nov 2026", note: "Galactic Problem Solver. Team PTSD, first runner-up in Chattogram with Bloop." },
+  { slug: "cuetmunc-talk-like-a-pro-2026", group: "event", title: "Talk Like a Pro 2026, Director of DISEC", issuer: "CUET MUN Club", date: "2026", note: "Certificate of recognition for directing the Disarmament and International Security Committee." },
+  { slug: "iut-techathon-2026", group: "event", title: "Techathon Nationals and Rover Summit 2026", issuer: "IUT Robotics Society", date: "10 to 11 Jul 2026", note: "Team PTSD, in the Techathon segment." },
+  { slug: "sciblitz-ai-hackathon-2026", group: "event", title: "AI Hackathon, SciBlitz 2.0", issuer: "IEEE CUET Student Branch with SheSTEM", date: "2026", note: "Certificate of achievement." },
+  { slug: "infinity-ai-buildfest-2026", group: "event", title: "The Infinity AI BuildFest 2026", issuer: "CloudCamp Bangladesh and BRAC University CSE", date: "2026", note: "Preliminary round." },
+  { slug: "micro-ops-hackathon-2025", group: "event", title: "Micro-Ops Hackathon, CUET CSE Fest 2025", issuer: "CUET CSE", date: "2025", note: "Team Brain.exe Not Found." },
+  { slug: "shestem-techtalk-impromptu-speech", group: "event", title: "TECHTalk, the first impromptu speech contest at CUET", issuer: "IEEE CUET WIE Affinity Group with SheSTEM", date: "2025" },
+  { slug: "matrix-mun-best-delegate-2024", group: "event", title: "Best Delegate, MATRIX MUN Ver. 1", issuer: "MATRIX MUN", date: "16 to 17 Mar 2024", note: "Certificate of excellence, representing the Kingdom of Belgium in UNW." },
+  { slug: "matrix-mun-participation-2024", group: "event", title: "MATRIX MUN Ver. 1", issuer: "MATRIX MUN", date: "16 to 17 Mar 2024", note: "Certificate of participation." },
+
+  // School, Viqarunnisa Noon School and College, newest first.
+  { slug: "drmc-language-festival-2022", group: "school", title: "1st place, Pop Culture Quiz", issuer: "7th DRMC-Walton National Language Festival", date: "28 to 30 Jan 2022" },
+  { slug: "bdbo-2020-second-runner-up", group: "school", title: "Second runner-up, regional round", issuer: "Bangladesh Biology Olympiad 2020", date: "2020", note: "Certificate of achievement, higher secondary category." },
+  { slug: "bdbo-2020-participation", group: "school", title: "Bangladesh Biology Olympiad 2020", issuer: "Bangladesh Biology Olympiad", date: "2020", note: "Certificate of participation, regional round." },
+  { slug: "vnsc-merit-2018", group: "school", title: "Certificate of Merit, 2018", issuer: "Viqarunnisa Noon School and College", date: "26 Jan 2019", note: "Class 10, for a GPA of 5." },
+  { slug: "vnsc-science-festival-2018", group: "school", title: "VNSC 19th Inter and 2nd National Science Festival", issuer: "Viqarunnisa Noon Science Club", date: "2018", note: "Olympiad." },
+  { slug: "vnsc-merit-2017", group: "school", title: "Certificate of Merit, 2017", issuer: "Viqarunnisa Noon School and College", date: "28 Jan 2018", note: "Class 9, for a GPA of 5." },
+  { slug: "british-council-volunteer-2017", group: "school", title: "Certification of Recognition, volunteer", issuer: "British Council Bangladesh", date: "2017", note: "Helped run the Book Reading Competition 2017, which more than 600 readers took part in." },
+  { slug: "british-council-book-reading-2017", group: "school", title: "Book Reading Competition 2017", issuer: "British Council Bangladesh", date: "2017" },
+  { slug: "vnsc-triune-festival-2015", group: "school", title: "Triune Festival 1.0, Anime Quiz", issuer: "Viqarunnisa Noon School", date: "2015" },
+  { slug: "vnsc-craft-exhibition-2014", group: "school", title: "Craft Exhibition and Competition", issuer: "VNS Art and Craft Club", date: "13 Nov 2014" },
+  { slug: "british-council-world-voice-2014", group: "school", title: "World Voice Bangladesh", issuer: "British Council Bangladesh", date: "17 to 21 Aug 2014" },
+  { slug: "british-council-book-reading-2012", group: "school", title: "Book Reading Competition 2012", issuer: "British Council Bangladesh", date: "2012" },
+];
+
+export const certificateGroups: { id: CertificateGroup; title: string }[] = [
+  { id: "course", title: "Courses and training" },
+  { id: "event", title: "Competitions and events" },
+  { id: "school", title: "At school" },
+];
 
 export type CgpaPoint = { label: string; full: string; value: number };
 
@@ -1166,7 +1311,7 @@ export const proof: Proof[] = [
     // worth. What replaces it is checkable in full: every one of these has a
     // live URL on the work page.
     //
-    // It counts the twelve on /work only. Counting the small browser games as
+    // It counts the projects on /work only. Counting the small browser games as
     // well made the number bigger and the claim weaker.
     value: String(deployed),
     label: `of ${workIndex.length} projects live`,
@@ -1196,8 +1341,9 @@ export const contactForm = {
 /**
  * The privacy page, written from what the site actually does.
  *
- * Points marked CHECK are ones that could not be verified from here.
- * Confirm or edit each before launch.
+ * The hosting section paraphrases Cloudflare's privacy policy (effective
+ * 4 November 2025), section 2 on End Users. How she keeps and deletes
+ * messages is her own statement.
  *
  * The analytics section says what Cloudflare's own documents say, and what
  * the beacon was seen to send on 7 November 2026 (one POST per page view to
@@ -1216,13 +1362,13 @@ export const contactForm = {
  * location for it; the free plan stores submissions for one year.
  */
 export const privacy = {
-  updated: "2026-11-07",
+  updated: "2026-11-20",
   sections: [
     {
       heading: "In short",
       body: [
         "This site sets no cookies. Apart from what any web host receives, the only personal data it handles is what you type into the contact form, and only if you send it.",
-        "It keeps one value in your browser's session storage, so the header's opening animation plays once per visit instead of on every page. It holds nothing about you, and your browser deletes it when you close the tab.",
+        "It keeps a few small values in your browser's session storage: one for each page you open, and one each for the page tabs and the Research page's scan. They only record that an animation has already played, so it plays once per visit instead of every time. They hold nothing about you, and your browser deletes them when you close the tab.",
       ],
     },
     {
@@ -1233,7 +1379,6 @@ export const privacy = {
         "Static Forms stores your message in the EU, with Amazon Web Services in Frankfurt, and on the free plan keeps it for up to one year. It emails it to me through Amazon's email service in the United States, with Singapore as the fallback, and it processes its own account and billing records and its request logs in the United States.",
         "Before delivering a message, Static Forms runs an automated spam check on it through TypeSafe AI and Vercel AI Gateway. The check sees some of the form's fields, with email addresses and other recognised details removed, and never your IP address. Static Forms says this check runs on every account whatever region it stores data in, and does not say where it runs.",
         "Its cookie policy lists cookies only for its own website and dashboard, none for sending a form.",
-        // CHECK: confirm this is how you actually keep and delete messages.
         "I keep your message in my email for as long as I need it to reply, and I will delete it if you ask me to.",
       ],
       sources: [
@@ -1262,10 +1407,10 @@ export const privacy = {
     },
     {
       heading: "Hosting",
-      // CHECK: confirm against Cloudflare's privacy policy before launch.
       body: [
-        "The site is served by Cloudflare Pages. Like any web host, Cloudflare receives your IP address and the page you asked for in order to deliver it.",
+        "The site is served by Cloudflare Pages. Like any web host, Cloudflare receives your IP address and the page you asked for in order to deliver it. Its privacy policy describes this as processing your interactions with its customers' sites, including IP addresses and traffic routing data, which it handles as a processor on its customer's instructions.",
       ],
+      sources: [{ label: "Cloudflare privacy policy, 4 November 2025", href: "https://www.cloudflare.com/privacypolicy/" }],
     },
     {
       heading: "Your data",

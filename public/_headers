@@ -19,10 +19,14 @@
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/certificates/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-hQhOrSewmVXJLgh2/2D8WSazDPIfVV/RC0vItSMfMh8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.staticforms.dev https://cloudflareinsights.com; form-action 'self' https://api.staticforms.dev; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 
 # Preview deployments only (<hash or branch>.samonwitasarker.pages.dev). Pages

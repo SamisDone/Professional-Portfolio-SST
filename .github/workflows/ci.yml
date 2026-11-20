@@ -1,7 +1,10 @@
 name: CI
 
+# Pushes to the two long-lived branches, and pull requests. A push to a PR's
+# branch is checked once, by the pull_request run, instead of twice.
 on:
   push:
+    branches: [main, previous-design]
   pull_request:
 
 jobs:

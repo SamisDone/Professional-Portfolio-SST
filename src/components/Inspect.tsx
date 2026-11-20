@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-type Shot = { src: string; srcSet?: string; alt: string; caption: string };
+/** `kind` names what is open, from the link's data-inspect value: a
+    Screenshot unless the link says otherwise (Certificate). */
+type Shot = { src: string; srcSet?: string; alt: string; caption: string; kind: string };
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NAME = "inspect";
@@ -48,6 +50,7 @@ export default function Inspect() {
         srcSet: link.querySelector<HTMLSourceElement>('source[type="image/webp"]')?.srcset || undefined,
         alt: thumb.alt,
         caption: link.closest("figure")?.querySelector("figcaption")?.textContent ?? "",
+        kind: link.dataset.inspect || "Screenshot",
       };
       const open = () => {
         flushSync(() => setShot(next));
@@ -86,7 +89,7 @@ export default function Inspect() {
   return (
     <dialog
       ref={dialog}
-      aria-label={shot ? `Screenshot: ${shot.caption}` : "Screenshot"}
+      aria-label={shot ? `${shot.kind}: ${shot.caption}` : "Screenshot"}
       className="inspect"
       onCancel={(e) => {
         e.preventDefault();

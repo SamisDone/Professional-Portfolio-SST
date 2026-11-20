@@ -44,8 +44,11 @@ export function Row({ project, n, onPick }: { project: Project; n: number; onPic
         className={`press press-quiet grid grid-cols-[32px_minmax(0,1fr)] gap-x-4 gap-y-2 px-2 py-2 [--fill-hover:var(--section-tint)] md:items-start ${COLS}`}
       >
         <span className="t-label pt-1 text-ink">
+          {/* The printed number is the row's place in the full list. Under a
+              filter, index.css swaps it for a counter over the rows still
+              shown, so a filtered list reads 01, 02, 03 and not 01, 06, 09. */}
           <span data-rownum data-stamp className="inline-block">
-            {String(n).padStart(2, "0")}
+            <span data-rownum-n>{String(n).padStart(2, "0")}</span>
           </span>
         </span>
 

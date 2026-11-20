@@ -46,7 +46,7 @@ export default function Trajectory() {
   return (
     <figure className="m-0">
       <figcaption>
-        <h2 className="t-h3">The grades, including the dip</h2>
+        <h3 className="t-h3">The grades, including the dip</h3>
         <p className="t-body mt-2">{trajectoryNote}</p>
       </figcaption>
       <svg

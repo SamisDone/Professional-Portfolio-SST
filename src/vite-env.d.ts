@@ -7,7 +7,7 @@ declare const __CV_VERSION__: string;
 declare const __SHOT_LOOPS__: string[];
 
 /** The images in public/certificates, listed by vite.config.ts at build time. */
-declare const __CERTIFICATES__: { file: string; thumb?: string }[];
+declare const __CERTIFICATES__: { file: string; thumb?: string; thumb2x?: string }[];
 
 /**
  * The commit the site was built from and the day it was made, read from git

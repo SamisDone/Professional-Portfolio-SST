@@ -1,4 +1,4 @@
-import { certifications, competitions, leadership } from "../data/content";
+import { certificates, competitions, leadership } from "../data/content";
 import Entry from "./Entry";
 import { Button } from "./ui";
 import DecodeText from "./DecodeText";
@@ -10,6 +10,10 @@ import DecodeText from "./DecodeText";
 /** Certificates shown on a phone before "Show all". */
 const PHONE_CERTS = 5;
 
+/** The courses, by name: the ledger here. Every certificate, with its image,
+    is on /certificates. */
+const COURSES = certificates.filter((c) => c.group === "course").map((c) => `${c.title}, ${c.issuer}`);
+
 export default function Activities() {
   return (
     <>
@@ -19,7 +23,7 @@ export default function Activities() {
         </DecodeText>
         <div className="mt-6">
           <Button to="/certificates" variant="primary">
-            View all certificates
+            View all {certificates.length} certificates
           </Button>
         </div>
       </section>
@@ -39,25 +43,25 @@ export default function Activities() {
 
           <section aria-labelledby="certifications" className="mt-8">
             <h2 id="certifications" className="t-h3">
-              Certifications
+              Courses and training
             </h2>
             {/* On a phone the list stops at five; the rest open in place from
                 a native disclosure, so every certificate is still in the HTML.
                 From sm the whole list shows and the disclosure is not drawn. */}
             <ul data-ledger="bottom" className="m-0 mt-4 grid list-none border-t-2 border-ink p-0 sm:grid-cols-2 sm:gap-x-6">
-              {certifications.items.map((c, i) => (
+              {COURSES.map((c, i) => (
                 <li key={c} className={`tint-row t-small border-b border-ink py-2 ${i >= PHONE_CERTS ? "max-sm:hidden" : ""}`}>
                   {c}
                 </li>
               ))}
             </ul>
-            {certifications.items.length > PHONE_CERTS && (
+            {COURSES.length > PHONE_CERTS && (
               <details className="mt-3 sm:hidden">
                 <summary className="link tap t-small cursor-pointer font-semibold">
-                  Show all {certifications.items.length} certificates
+                  Show all {COURSES.length} courses
                 </summary>
                 <ul className="m-0 grid list-none p-0">
-                  {certifications.items.slice(PHONE_CERTS).map((c) => (
+                  {COURSES.slice(PHONE_CERTS).map((c) => (
                     <li key={c} className="t-small border-b border-ink py-3">
                       {c}
                     </li>

@@ -14,8 +14,13 @@ const PATHS = {
 
 export type ArrowDir = keyof typeof PATHS;
 
+/**
+ * ↗ is only ever drawn on a link that opens in a new tab, so it also carries
+ * that for a screen reader, which cannot see the arrow.
+ */
 export default function Arrow({ dir = "right", className = "" }: { dir?: ArrowDir; className?: string }) {
   return (
+    <>
     <svg
       aria-hidden="true"
       focusable="false"
@@ -33,5 +38,7 @@ export default function Arrow({ dir = "right", className = "" }: { dir?: ArrowDi
     >
       <path d={PATHS[dir]} vectorEffect="non-scaling-stroke" />
     </svg>
+    {dir === "out" && <span className="sr-only"> (opens in a new tab)</span>}
+    </>
   );
 }

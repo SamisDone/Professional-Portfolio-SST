@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { profile } from "../data/content";
+import Arrow from "./Arrow";
 
 const SOCIALS = [
   { label: "GitHub", href: profile.github },
@@ -40,11 +41,14 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="tap text-paper no-underline underline-offset-4 hover:underline"
             >
-              {s.label}
+              {s.label} <Arrow dir="out" />
             </a>
           ))}
           <Link to="/repositories" className="tap text-paper no-underline underline-offset-4 hover:underline">
             All projects
+          </Link>
+          <Link to="/certificates" className="tap text-paper no-underline underline-offset-4 hover:underline">
+            Certificates
           </Link>
           <Link to="/privacy" className="tap text-paper no-underline underline-offset-4 hover:underline">
             Privacy

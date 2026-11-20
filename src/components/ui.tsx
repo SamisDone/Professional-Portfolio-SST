@@ -77,7 +77,9 @@ export function TextLink({
       {body}
     </Link>
   ) : (
-    <a href={target.href} {...external} className={cls} aria-label={label}>
+    // A label replaces the link's text for a screen reader, the ↗'s
+    // "opens in a new tab" with it, so it is said again here.
+    <a href={target.href} {...external} className={cls} aria-label={label && `${label} (opens in a new tab)`}>
       {body}
     </a>
   );
@@ -104,7 +106,7 @@ export function ProofMark({
       {body}
     </Link>
   ) : (
-    <a href={target.href} {...external} className={cls} aria-label={label}>
+    <a href={target.href} {...external} className={cls} aria-label={label && `${label} (opens in a new tab)`}>
       {body}
     </a>
   );

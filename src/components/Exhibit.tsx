@@ -147,12 +147,14 @@ export function Exhibit({
       >
         {/* The full-size file. With JavaScript, Inspect opens it in a sheet
             over the page instead (F4); without, this link is the way in. */}
-        <a href={src} data-inspect className="block h-full" aria-label={`${project.title} screenshot, full size`}>
+        {/* The link's name is the picture's description plus "full size", so
+            a screen reader hears what the screenshot shows, not only its title. */}
+        <a href={src} data-inspect className="block h-full">
         <ShotPicture
           imgRef={img}
           src={src}
           sizes={sizes}
-          alt={project.shotAlt ?? ""}
+          alt={project.shotAlt ?? `${project.title} screenshot`}
           width={1400}
           height={875}
           loading={priority ? "eager" : "lazy"}
@@ -163,6 +165,7 @@ export function Exhibit({
           data-loading={loading}
           className="exhibit-img block h-full w-full object-cover object-top"
         />
+        <span className="sr-only">, full size</span>
         </a>
         {loop && <ShotVideo src={loop} poster={src} hover={hoverVideo} active={active} />}
       </div>

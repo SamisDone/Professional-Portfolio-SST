@@ -65,7 +65,7 @@ export default function Research() {
                         )}
                       </Label>
                       {m.authors && <Authors names={m.authors} self={m.selfIndex} />}
-                      {/IEEE/.test(m.venue) && (
+                      {m.peerReviewed && (
                         <span aria-hidden className="peer-stamp">
                           Peer reviewed
                         </span>

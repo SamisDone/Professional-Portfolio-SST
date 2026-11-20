@@ -25,7 +25,9 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
   const [state, setState] = useState({ action: history.action, location: history.location });
   // Where the last navigation was headed, not what is on screen: during a run
   // of fast arrow presses the direction is taken from the previous target.
-  const last = useRef(history.location.pathname + history.location.search);
+  // With the hash, so a link to a place on a page (/certificates#slug) can
+  // land on it; transitions.ts compares paths without it.
+  const last = useRef(history.location.pathname + history.location.search + history.location.hash);
   const latest = useRef(0);
 
   useLayoutEffect(() => {
@@ -34,7 +36,7 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
     window.history.scrollRestoration = "manual";
     return history.listen(({ action, location }) => {
       const from = last.current;
-      const to = location.pathname + location.search;
+      const to = location.pathname + location.search + location.hash;
       last.current = to;
       const id = ++latest.current;
       const go = () => {
@@ -47,7 +49,7 @@ export default function TransitionRouter({ children }: { children: ReactNode }) 
       const loading = loadPage(location.pathname);
       if (!loading) go();
       // A chunk that will not load is usually a new deploy: load the page whole.
-      else loading.then(go, () => window.location.assign(location.pathname + location.search));
+      else loading.then(go, () => window.location.assign(to));
     });
   }, []);
 

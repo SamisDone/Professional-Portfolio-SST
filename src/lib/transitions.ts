@@ -27,7 +27,15 @@ export type Kind = "forward" | "back" | "morph" | "filter" | "instant";
 const CASE = /^\/work\/([^/]+)$/;
 const LISTS = new Set(["/", "/work"]);
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pathOf = (url: string) => url.split("?")[0];
+/** The path alone: no query, and no hash, which names a place on the page
+    and not a different page. */
+const pathOf = (url: string) => url.split(/[?#]/)[0];
+
+/** The element a link's hash points at (/certificates#nasa-space-apps-2026). */
+const hashTarget = (url: string) => {
+  const hash = url.split("#")[1];
+  return hash ? document.getElementById(decodeURIComponent(hash)) : null;
+};
 
 let running: ViewTransition | null = null;
 /** The case study just left, so a list can show its row again. */
@@ -123,7 +131,12 @@ export function transitionTo(from: string, to: string, replace: boolean, pop: bo
     html.dataset.section = sectionFor(toPath);
     if (newPage) applyDocumentMeta(toPath);
     commit();
-    if (newPage) window.scrollTo({ top: pop ? (positions.get(toPath) ?? 0) : 0, left: 0, behavior: "instant" as ScrollBehavior });
+    if (!newPage) return;
+    // A link to a place on the new page lands there; anything else starts at
+    // the top, or back where it was on the browser's back and forward.
+    const target = pop ? null : hashTarget(to);
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
+    else window.scrollTo({ top: pop ? (positions.get(toPath) ?? 0) : 0, left: 0, behavior: "instant" as ScrollBehavior });
   };
 
   // A navigation mid-transition ends the running one where it stands.

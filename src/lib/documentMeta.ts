@@ -37,6 +37,17 @@ export function applyDocumentMeta(pathname: string) {
     }
     canonical.href = url;
   }
+  // The robots tag follows the route too, so arriving at a noindex page (or
+  // leaving one) by a link inside the site leaves the head as the file says.
+  let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (!meta.noindex) robots?.remove();
+  else if (!robots) {
+    robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.append(robots);
+  }
+
   set('meta[property="og:url"]', "content", url);
   const card = `${SITE_URL}/og/${ogKey(known ? pathname : "/")}.png`;
   set('meta[property="og:image"]', "content", card);

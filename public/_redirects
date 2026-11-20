@@ -12,6 +12,11 @@
 # A placeholder page from an early version of the site, removed in September 2026.
 /coming-soon / 301
 
+# Case studies under their old slugs, as full paths. The hash form
+# (/work#finpulse) never reaches the server and is forwarded in the browser.
+/work/finpulse /work/sixpence 301
+/work/financetracker /work/sixpence 301
+
 # The single social card, replaced by one card per page in /og/. Link
 # previews already shared still ask for the old address.
 /og.png /og/home.png 301

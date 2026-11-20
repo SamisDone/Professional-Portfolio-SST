@@ -193,17 +193,22 @@ function cvVersion() {
   }
 }
 
-/** The images in public/certificates, each with its thumbnail if it has one. */
+/**
+ * The images in public/certificates, each with its thumbnails if it has them:
+ * 480px, and 960px for screens that draw a grid cell with two device pixels
+ * or more per CSS pixel.
+ */
 function certificates() {
   const dir = "public/certificates";
   if (!existsSync(dir)) return [];
   const files = readdirSync(dir);
+  const has = (f: string) => (files.includes(f) ? f : undefined);
   return files
-    .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f) && !f.endsWith("-thumb.webp"))
+    .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f) && !/-thumb(-960)?\.webp$/.test(f))
     .sort()
     .map((file) => {
-      const thumb = `${file.replace(/\.\w+$/, "")}-thumb.webp`;
-      return { file, thumb: files.includes(thumb) ? thumb : undefined };
+      const stem = file.replace(/\.\w+$/, "");
+      return { file, thumb: has(`${stem}-thumb.webp`), thumb2x: has(`${stem}-thumb-960.webp`) };
     });
 }
 
@@ -249,6 +254,21 @@ export default defineConfig(({ isSsrBuild }) => ({
     // inlined as a data: URI (Vite inlines anything under 4kB, which the
     // narrow Martian Mono is) would be blocked.
     assetsInlineLimit: (file: string) => (file.endsWith(".woff2") ? false : undefined),
-    ...(isSsrBuild ? { outDir: "dist-ssr", ssr: "src/entry-server.tsx" } : {}),
+    ...(isSsrBuild
+      ? {
+          outDir: "dist-ssr",
+          ssr: "src/entry-server.tsx",
+          rollupOptions: {
+            // The server bundle imports every page statically (pages.server.ts)
+            // so it can render without waiting, while pages.ts imports them
+            // lazily for the browser. Both are meant: in one file there are no
+            // chunks to split, so the warning about it says nothing.
+            onwarn(warning, warn) {
+              if (warning.code === "INEFFECTIVE_DYNAMIC_IMPORT") return;
+              warn(warning);
+            },
+          },
+        }
+      : {}),
   },
 }));

@@ -38,11 +38,15 @@ function validate(f: Fields): Errors {
  * An error never relies on colour: it sits in a 2px ink frame on paper-2
  * under the field, and it starts with "Check this:". Not yellow: yellow is
  * kept for claims with a receipt.
+ *
+ * Not an alert. A failed Send moves focus to the first field that needs
+ * fixing, and the field's aria-describedby reads its error out; three alerts
+ * at once, while focus stayed on the button, said everything and nothing.
  */
 function FieldError({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="t-small mt-2 border-2 border-ink bg-paper-2 px-3 py-2">
+    <p id={id} className="t-small mt-2 border-2 border-ink bg-paper-2 px-3 py-2">
       <strong className="font-semibold">Check this:</strong> {children}
     </p>
   );
@@ -62,16 +66,23 @@ export default function Contact() {
   const [touched, setTouched] = useState(false);
   const errors: Errors = touched ? validate(form) : {};
 
-  useEffect(() => {
-    if (status !== "sent") return;
-    const id = window.setTimeout(() => setStatus("idle"), 8000);
-    return () => window.clearTimeout(id);
-  }, [status]);
+  // "Message sent" stays until the next message is started, rather than
+  // timing out while someone may still be reading it.
+  const edit = (k: keyof Fields, value: string) => {
+    setForm((f) => ({ ...f, [k]: value }));
+    if (status === "sent") setStatus("idle");
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (Object.keys(validate(form)).length > 0) return;
+    const invalid = (["name", "email", "message"] as const).find((k) => validate(form)[k]);
+    if (invalid) {
+      // After the render that draws the errors, so the field's description
+      // is in place when focus lands on it.
+      requestAnimationFrame(() => document.getElementById(`c-${invalid}`)?.focus());
+      return;
+    }
 
     setStatus("sending");
     // A filled honeypot is a bot. It is told the message went, and nothing is
@@ -117,7 +128,7 @@ export default function Contact() {
           rows={6}
           placeholder={placeholder}
           value={form.message}
-          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+          onChange={(e) => edit("message", e.target.value)}
           required
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "c-message-err" : undefined}
@@ -131,7 +142,7 @@ export default function Contact() {
           autoComplete={autoComplete}
           placeholder={placeholder}
           value={form[k]}
-          onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))}
+          onChange={(e) => edit(k, e.target.value)}
           required
           aria-invalid={!!errors[k]}
           aria-describedby={errors[k] ? `c-${k}-err` : undefined}

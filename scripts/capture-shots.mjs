@@ -50,13 +50,15 @@ const TARGETS = [
       await page.waitForTimeout(450);
     },
   },
+  { id: "bloop", url: "https://bloop-ptsd.pages.dev/" },
   { id: "sortnplay", url: "https://sortnplay.netlify.app/" },
   { id: "pixelart", url: "https://pixelartweb.netlify.app/" },
   { id: "hangman", url: "https://hangman-sam.netlify.app/" },
   { id: "glitch", url: "https://glitch-breach-sam.netlify.app/" },
+  // A Cloudflare Worker since its Render service was suspended.
+  { id: "dimsum", url: "https://dimsum.sarker-samonwita.workers.dev/" },
   // Render free tier: the first request can take ~30-60s to wake the service.
   { id: "sixpence", url: "https://sixpence.onrender.com/", wake: true },
-  { id: "dimsum", url: "https://dimsum-y32f.onrender.com/", wake: true },
   { id: "kakertheng", url: "https://kaker-theng-api.onrender.com/", wake: true },
 ];
 

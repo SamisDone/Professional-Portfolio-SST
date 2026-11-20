@@ -4,7 +4,8 @@ scripts/optimise-shots.mjs writes:
 
   <name>.avif, <name>-700.avif   the same two widths, smaller than WebP
   src/data/shot-previews.json    a 20px WebP of each shot as a data: URI
-  public/certificates/*-thumb.webp   480px thumbnails for the /certificates grid
+  public/certificates/*-thumb.webp, *-thumb-960.webp
+                                     480px and 960px thumbnails for the /certificates grid
 
 The preview is what a frame shows while its image downloads. It is a real,
 very small picture of the shot, drawn scaled up, so the frame already has the
@@ -62,11 +63,13 @@ OUT.write_text(json.dumps(previews, indent=2, sort_keys=True) + "\n")
 # Thumbnails for the /certificates grid, written beside each image.
 CERTIFICATES = ROOT / "public" / "certificates"
 for source in sorted(CERTIFICATES.glob("*")):
-    if source.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".avif"} or source.name.endswith("-thumb.webp"):
+    if source.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".avif"} or "-thumb" in source.stem:
         continue
     if only and source.stem not in only:
         continue
-    resized(Image.open(source).convert("RGB"), 480).save(
-        CERTIFICATES / f"{source.stem}-thumb.webp", format="WEBP", quality=78, method=6
-    )
-    print(f"{source.stem:16} thumbnail")
+    image = Image.open(source).convert("RGB")
+    # 480px for one device pixel per CSS pixel, 960px for two and more: a
+    # grid cell is up to 384px wide, so 480px alone is drawn blurry on HiDPI.
+    for width, suffix in ((480, "-thumb"), (960, "-thumb-960")):
+        resized(image, width).save(CERTIFICATES / f"{source.stem}{suffix}.webp", format="WEBP", quality=80, method=6)
+    print(f"{source.stem:16} thumbnails")

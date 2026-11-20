@@ -459,6 +459,19 @@
   html[data-kind="hackathon"] [data-chip="hackathon"] {
     --fill: var(--section);
   }
+  /* Renumbered under a filter: a hidden row (display: none) does not count. */
+  [data-ledger]:has(> [data-kinds]) {
+    counter-reset: row;
+  }
+  [data-kinds] {
+    counter-increment: row;
+  }
+  html[data-kind] [data-kinds] [data-rownum-n] {
+    display: none;
+  }
+  html[data-kind] [data-kinds] [data-rownum]::before {
+    content: counter(row, decimal-leading-zero);
+  }
 
   /*
    * Home's flagship index: from lg the row whose project is in the frame

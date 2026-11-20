@@ -1,4 +1,4 @@
-import { createElement, useEffect, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { playDecode, shouldDecode } from "../lib/decode";
 
@@ -35,5 +35,10 @@ export default function DecodeText({
     if (el?.dataset.decode === "pending") return playDecode(el, pathname);
   }, [pathname]);
 
-  return createElement(as, { ...rest, ref, "data-decode": "" }, children);
+  const Tag = as;
+  return (
+    <Tag {...rest} ref={ref as React.Ref<HTMLHeadingElement & HTMLParagraphElement & HTMLSpanElement>} data-decode="">
+      {children}
+    </Tag>
+  );
 }

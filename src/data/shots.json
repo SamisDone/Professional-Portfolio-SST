@@ -1,7 +1,7 @@
 {
   "dimsum": {
-    "captured": "2026-09-19",
-    "url": "https://dimsum-y32f.onrender.com/"
+    "captured": "2026-11-20",
+    "url": "https://dimsum.sarker-samonwita.workers.dev/"
   },
   "glitch": {
     "captured": "2026-09-11",
@@ -71,5 +71,9 @@
     "captured": "2026-09-11",
     "url": "https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk",
     "kind": "listing"
+  },
+  "bloop": {
+    "captured": "2026-11-20",
+    "url": "https://bloop-ptsd.pages.dev/"
   }
 }

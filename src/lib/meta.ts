@@ -65,7 +65,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   "/": DEFAULT_META,
   "/work": page(
     "Projects",
-    `${workCount} projects, each with its own case study, led by a privacy-first Chrome extension, a paid bilingual client site and a browser-driven robot arm.`,
+    `${workCount} projects, each with its own case study, led by a privacy-first Chrome extension, a paid bilingual client site and NASA imagery played as sound.`,
   ),
   "/experience": page(
     "Experience",
@@ -81,7 +81,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   ),
   "/activities": page(
     "Leadership and competitions",
-    "Vice President (Organizing) of the CUET Computer Club and three more club roles, plus hackathons, a datathon final, a 7th-place shared task and certificates.",
+    "Four club roles at CUET, a NASA Space Apps runner-up place in Chattogram, hackathon and datathon finals, a 7th-place ACL shared task and certificates.",
   ),
   "/contact": page(
     "Contact",
@@ -97,7 +97,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   ),
   "/certificates": page(
     "Certificates",
-    "Certificates from freeCodeCamp and DataCamp in full-stack development, responsive design, JavaScript and data science, each one viewable at full size.",
+    "All 32 of my certificates as images: NASA Space Apps, hackathons and MUN, courses from freeCodeCamp, DataCamp and EDGE, and school olympiads and awards.",
   ),
   "/privacy": page(
     "Privacy",
