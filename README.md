@@ -468,10 +468,11 @@ never shifts (CLS 0).
 | E3 | Then its numbers advance one step per tick, a stamp and a hard pause each | case studies |
 | C3 | Entrances on a new page wait until the page transition has finished | everywhere |
 
-**Three text effects** sit on top of that layer, each once per page per
-session, and together they are over inside a second of a page change:
+**Three text effects** sit on top of that layer, and together they are over
+inside a second of a page change:
 
-- A page's `h1` is read into place (`src/lib/decode.ts`): a reading head three
+- A page's `h1` is read into place (`src/lib/decode.ts`) every time the page
+  is shown, reloads and returns included: a reading head three
   letters wide travels left to right behind the tape, each letter under it a
   guess in Martian Mono, the real letters standing behind it. 320 to 560ms by
   length. What has been read stays read, so a heading is never a field of
@@ -479,7 +480,8 @@ session, and together they are over inside a second of a page change:
 - One mono line, `cd /research`, is typed at the top of the content on a page
   change, in 160ms, and fades after 360ms (`TerminalCrumb.tsx`).
 - On Research a scan bar passes down the list in 420ms, sharp above it and
-  soft below, and then the PEER REVIEWED stamp lands (`OcrScan.tsx`).
+  soft below, and then the PEER REVIEWED stamp lands (`OcrScan.tsx`), once
+  per session.
 
 **How it switches on.** Nothing is hidden in the HTML. Every starting state
 hangs off `html.m-js`, which a one-line inline script in `index.html` adds

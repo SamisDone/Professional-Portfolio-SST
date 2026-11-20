@@ -1368,7 +1368,7 @@ export const privacy = {
       heading: "In short",
       body: [
         "This site sets no cookies. Apart from what any web host receives, the only personal data it handles is what you type into the contact form, and only if you send it.",
-        "It keeps a few small values in your browser's session storage: one for each page you open, and one each for the page tabs and the Research page's scan. They only record that an animation has already played, so it plays once per visit instead of every time. They hold nothing about you, and your browser deletes them when you close the tab.",
+        "It keeps two small values in your browser's session storage, one each for the page tabs and the Research page's scan. They only record that an animation has already played, so it plays once per visit instead of every time. They hold nothing about you, and your browser deletes them when you close the tab.",
       ],
     },
     {

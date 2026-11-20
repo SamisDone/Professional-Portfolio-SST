@@ -22,27 +22,15 @@ const HEAD = 3;
 /** After the highlight starts growing, as the brief sets it. */
 const AFTER_HIGHLIGHT_MS = 80;
 
-const seenKey = (key: string) => `m-seen:${key}`;
 const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
-function seen(key: string) {
-  try {
-    return sessionStorage.getItem(seenKey(key)) === "1";
-  } catch {
-    return true;
-  }
-}
-function markSeen(key: string) {
-  try {
-    sessionStorage.setItem(seenKey(key), "1");
-  } catch {
-    /* it simply plays again */
-  }
-}
-
-/** Once per page per session, and only while the motion layer is on. */
-export function shouldDecode(key: string) {
-  return document.documentElement.classList.contains("m-js") && !seen(key);
+/**
+ * On every page view, whenever the motion layer is on: a first visit, a
+ * reload, and a return to a page already seen all read the heading in. It is
+ * half a second and any press skips it.
+ */
+export function shouldDecode() {
+  return document.documentElement.classList.contains("m-js");
 }
 
 type Letter = { el: HTMLElement; final: string; at: number; locked: boolean };
@@ -80,7 +68,7 @@ function buildLetters(root: HTMLElement, fx: HTMLElement) {
  * done and the highlight has started. Returns the cleanup: every timer stops
  * when the decode ends or the component unmounts.
  */
-export function playDecode(root: HTMLElement, key: string) {
+export function playDecode(root: HTMLElement) {
   let stopped = false;
   let timer = 0;
   let frame = 0;
@@ -99,16 +87,11 @@ export function playDecode(root: HTMLElement, key: string) {
     document.documentElement.classList.remove("m-decode");
   };
 
-  const skip = () => {
-    markSeen(key);
-    finish();
-  };
-  const offSkip = onSkip(skip);
+  const offSkip = onSkip(finish);
 
   const begin = async () => {
     await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]);
     if (stopped) return;
-    markSeen(key);
     const layer = document.createElement("span");
     layer.className = "dt-fx";
     layer.setAttribute("aria-hidden", "true");

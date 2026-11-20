@@ -6,8 +6,7 @@ import { playDecode, shouldDecode } from "../lib/decode";
 const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
 /**
- * Text that decodes into place the first time its page is visited in a
- * session: each letter cycles through random characters in Martian Mono, then
+ * Text that decodes into place each time its page is shown: each letter cycles through random characters in Martian Mono, then
  * locks into its final letter, left to right.
  *
  * The real text is always in the DOM, in its final layout, as the accessible
@@ -27,12 +26,12 @@ export default function DecodeText({
   // Before the page is captured for its transition, so the heading's final
   // text never shows and then scrambles.
   useIsoLayoutEffect(() => {
-    if (ref.current && shouldDecode(pathname)) ref.current.dataset.decode = "pending";
+    if (ref.current && shouldDecode()) ref.current.dataset.decode = "pending";
   }, [pathname]);
 
   useEffect(() => {
     const el = ref.current;
-    if (el?.dataset.decode === "pending") return playDecode(el, pathname);
+    if (el?.dataset.decode === "pending") return playDecode(el);
   }, [pathname]);
 
   const Tag = as;

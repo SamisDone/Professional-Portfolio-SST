@@ -149,7 +149,8 @@ html.m-js .m-a2 .band[data-in="now"]::before {
 /* ---------------------------------------------------------------- C
    Decode: the real text stays, transparent, and the letters sit over it.
    html.m-decode is set before the first paint by the inline script in
-   index.html, only for a page not yet visited this session. */
+   index.html on every page load, so the heading never shows and then
+   scrambles. */
 [data-decode] {
   position: relative;
 }
