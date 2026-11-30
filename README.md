@@ -64,9 +64,12 @@ as an image you can open full size.
   for agentic AI and reviewed other contributors' tasks before they shipped.
 - **Freelance** (2025). The PIERRA site, from brief to deployment.
 
-Away from the keyboard I'm President of the CUET MUN Club and Joint General
-Secretary of the CUET Debating Society, and I debate in inter-university
-parliamentary tournaments.
+On campus I'm Vice President (Organizing) of the CUET Computer Club, where I
+run its workshops, bootcamps and intra-university events, and General
+Secretary of the development wing of IEEE Computer Society CUET. Away from the
+keyboard I'm President of the CUET MUN Club and Joint General Secretary of the
+CUET Debating Society, and I debate in inter-university parliamentary
+tournaments.
 
 ## This site
 
