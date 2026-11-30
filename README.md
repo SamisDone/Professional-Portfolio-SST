@@ -29,13 +29,15 @@ after I graduate.
 | **[RIPHours](https://samonwitasarker.pages.dev/work/riphours)** | A Chrome time tracker that makes no network requests, so your browsing history never leaves your machine. 500+ installs. |
 | **[TabSaver](https://samonwitasarker.pages.dev/work/tabsaver)** | Brings back a whole working session, tab groups intact, in one click. 700+ installs. |
 | **[Bloop](https://samonwitasarker.pages.dev/work/bloop)** | Plays NASA's Earth imagery as live sound, so ocean heat and rain can be explored by ear, by keyboard, or in braille. I built the interface and its accessibility; first runner-up at NASA Space Apps 2026 in Chattogram. |
+| **[Stocktake](https://samonwitasarker.pages.dev/work/stocktake)** | Inventory where every unit on hand traces back to an append-only ledger, and the database refuses any write that would make the two disagree. Ask, its assistant, answers through nine read-only tools, so it can look but never change anything. 484 tests. |
+| **[Parked](https://samonwitasarker.pages.dev/work/parked)** | A desktop app for Windows and Linux that saves where you stopped, so unfinished work is waiting exactly as you left it. Rust and Tauri 2, local-first, no account. |
 | **[Greenlight](https://samonwitasarker.pages.dev/work/greenlight)** | A robot arm you drive in the browser six different ways, from a joystick to your voice. I wrote the software; we were finalists at IUT Techathon 2026. |
 | **[Kaker Theng](https://samonwitasarker.pages.dev/work/kakertheng)** | Turns your handwriting into a Bangla and English font, with vowel signs, reph and conjuncts where they belong. A finished font covers 99.4% of the consonant clusters in 28 million words of Bangla Wikipedia. |
 | **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
 
-There are fifteen on the [work page](https://samonwitasarker.pages.dev/work),
+There are sixteen on the [work page](https://samonwitasarker.pages.dev/work),
 each with the problem, what I built, how it turned out and a link you can
-check, and [28 with their source](https://samonwitasarker.pages.dev/repositories).
+check, and [30 with their source](https://samonwitasarker.pages.dev/repositories).
 Every certificate I hold is on the [certificates page](https://samonwitasarker.pages.dev/certificates),
 as an image you can open full size.
 
@@ -229,6 +231,7 @@ node scripts/capture-shots.mjs sixpence
 node scripts/optimise-shots.mjs sixpence
 python scripts/make-image-variants.py <name>  # AVIF shot sizes, and certificate thumbnails
 node scripts/make-og.mjs           # re-render og.png and apple-touch-icon.png
+node scripts/record-loops.mjs bloop  # re-record a project's looping clip off its live site
 python scripts/subset-fonts.py ... # rebuild the two font files from the upstream TTFs
 node scripts/showcase.mjs          # record the 2 minute showcase video (needs a running preview)
 node scripts/make-readme-media.mjs # re-record docs/, this README's pictures (needs a running preview)
@@ -277,7 +280,7 @@ cv/                 LaTeX source for the CV
 scripts/            prerender, check-bans, check-seo, check-dist,
                     measure-pages, capture-shots, optimise-shots,
                     make-image-variants, make-og, make-banner, subset-fonts,
-                    showcase
+                    record-loops, showcase
 docs/               Banner, screenshots and recordings for this README
 ```
 
@@ -312,6 +315,12 @@ from a guess. `flow` draws a short "How it works" path in the case study. Then:
 2. Run `node scripts/optimise-shots.mjs <name>`. Pass the id here too, so the
    shots that were already optimised are not put through a second re-encode.
 3. Point `shot` at `/shots/<name>.jpg`. Every shot is 16:10.
+4. Optionally, a looping clip: add the project to `LOOPS` in
+   `scripts/record-loops.mjs` and run it with that id. It writes
+   `public/shots/<name>-loop.mp4`, which the site finds at build time and plays
+   over the screenshot, and `.loops/<name>.gif` for the GitHub profile README.
+   Start the clip on the page the still shows, so nothing jumps when the video
+   takes over. Bloop has one.
 A project with no deployment gets no image rather than an invented one. It can
 be run locally and captured, or carry real `figures` instead.
 
@@ -426,6 +435,9 @@ One layer, mechanical in character: things are stamped, slid, snapped into
 place, drawn with a ruler or swept with a highlighter. Crisp starts, hard
 stops, no springs, no bounce, and nothing loops. Each motion runs once, when
 its element first enters the viewport, and then the page is still.
+The one exception is content, not motion: a project's recorded clip
+(`<name>-loop.mp4`) plays over its screenshot while it is on screen, in the
+home and /work frames only while pointed at, and never under reduced motion.
 
 The recordings under [How it moves](#how-it-moves) at the top of this file show
 it running.

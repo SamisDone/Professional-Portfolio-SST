@@ -73,7 +73,16 @@
     "kind": "listing"
   },
   "bloop": {
-    "captured": "2026-11-20",
+    "captured": "2026-11-30",
     "url": "https://bloop-ptsd.pages.dev/"
+  },
+  "stocktake": {
+    "captured": "2026-11-30",
+    "url": "https://stocktake.web-applications.workers.dev/"
+  },
+  "parked": {
+    "captured": "2026-11-28",
+    "url": "https://github.com/SamisDone/Parked",
+    "kind": "readme"
   }
 }

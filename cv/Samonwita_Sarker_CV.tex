@@ -4,7 +4,7 @@
 % https://github.com/jakeryang/resume
 %-------------------------
 
-% 10pt, not 11: with the summary, the skills up top and six projects, 11pt
+% 10pt, not 11: with the summary, the skills up top and seven projects, 11pt
 % runs onto a second page. Check the page count after any edit.
 \documentclass[a4paper,10pt]{article}
 
@@ -108,9 +108,9 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: TypeScript, JavaScript, Python, C++, Java, C, PHP, SQL} $|$ \textbf{Tools}{: Git, Docker, Linux, LaTeX} \\
-     \textbf{Full-Stack}{: React, Next.js, Tailwind CSS, Node.js, Express.js, FastAPI, Bun, REST APIs, PostgreSQL, Firebase} \\
-     \textbf{AI Engineering}{: LLM integration (Gemini API), structured outputs and guardrails, agent evaluation, RAG data pipelines, PyTorch, Hugging Face Transformers, NLP, multimodal deep learning, scikit-learn, SHAP}
+     \textbf{Languages}{: TypeScript, JavaScript, Python, Rust, C++, Java, C, PHP, SQL} $|$ \textbf{Tools}{: Git, Docker, Linux, LaTeX} \\
+     \textbf{Full-Stack}{: React, Next.js, Tailwind CSS, Node.js, FastAPI, Bun, REST APIs, PostgreSQL, SQLite, Cloudflare Workers} \\
+     \textbf{AI Engineering}{: LLM integration (Gemini API, Workers AI), tool calling, structured outputs and guardrails, agent evaluation, RAG data pipelines, PyTorch, Hugging Face Transformers, NLP, multimodal deep learning, scikit-learn, SHAP}
     }}
  \end{itemize}
  \vspace{-14pt}
@@ -139,59 +139,60 @@
       {PIERRA}{2025}
       {Freelance Web Developer $|$ \lnk{https://pierrafinal.vercel.app/}{Website}}{Montreal (Remote)}
       \resumeItemListStart
-        \resumeItem{Shipped a bilingual (EN/FR) site for an exterior design firm, brief to launch, in \textbf{Next.js and Tailwind CSS}.}
-        \resumeItem{Kept all copy in one locale-keyed layer so both languages stay in step; built the gallery and consultation form.}
+        \resumeItem{Shipped a bilingual (EN/FR) site for an exterior design firm, brief to launch, in \textbf{Next.js and Tailwind CSS}, with all copy in one locale-keyed layer so both languages stay in step.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 \vspace{-9pt}
 
 %-----------PROJECTS-----------
-% Ordered for full-stack AI roles: the two with a model in the loop first.
+% Ordered by the skills a full-stack AI role screens for and by reach (installs,
+% awards). Greenlight and DimSum, both hackathon builds, go last.
 \section{Projects}
     \vspace{-5pt}
     \resumeSubHeadingListStart
 
       \resumeProjectHeading
-          {\textbf{DimSum: LLM-Assisted Energy Optimizer (Team of 4)} $|$ \emph{Bun, TypeScript, Gemini API}}{2026 $|$ \lnk{https://dimsum.sarker-samonwita.workers.dev/}{Live} $|$ \lnk{https://github.com/SamisDone/DimSum-BUP-CSE-Fest-Preli-Team-PTSD}{GitHub}}
+          {\textbf{Stocktake: Inventory App with an AI Assistant (Solo)} $|$ \emph{Next.js, Cloudflare D1, Workers AI}}{2026 $|$ \lnk{https://stocktake.web-applications.workers.dev/}{Live} $|$ \lnk{https://github.com/SamisDone/StockTake}{GitHub}}
           \resumeItemListStart
-            \resumeItem{Built the Gemini stage turning plain-English operator notes into structured directives for a 24-hour campus energy plan, and a \textbf{deterministic guardrail layer} that repairs or discards unsafe model output.}
-            \resumeItem{Cut median model latency from \textbf{5.7s to 2.3s}; all ten published scenarios match the organisers' reference cost.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{MediHub: AI Hospital Management Platform} $|$ \emph{React, Node.js, Firebase, Gemini API}}{2026 $|$ \lnk{https://ai-powered-hospital-management-syst.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/AI-Powered-Hospital-Management-System}{GitHub}}
-          \resumeItemListStart
-            \resumeItem{Built a full-stack platform with \textbf{three roles} (admin, doctor, patient) on Firebase Auth; the role gates routes and reads.}
-            \resumeItem{Integrated the \textbf{Gemini API} to summarise an uploaded medical report into findings, test results and recommendations.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Greenlight: Robot Arm Simulator} $|$ \emph{Next.js, Three.js, TypeScript, Zustand}}{2026 $|$ \lnk{https://greenlight-ptsd.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/GreenLight-IUT-Techathon-Hackathon}{GitHub}}
-          \resumeItemListStart
-            \resumeItem{Led development of an \textbf{IUT Techathon 2026 finalist}: a 3D robot arm driven six ways (joystick, keyboard, voice, a Gemini voice agent, PIN entry, natural language) through one motion pipeline.}
-            \resumeItem{Wrote the \textbf{IK planner}, the \textbf{safety gate} that validates every move, the executor, and the input paths.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Kaker Theng: Handwriting to Font (Solo)} $|$ \emph{Python, FastAPI, Next.js, HarfBuzz, fontTools}}{2026 $|$ \lnk{https://kaker-theng-api.onrender.com/}{Live} $|$ \lnk{https://github.com/SamisDone/Kaker-Theng}{GitHub}}
-          \resumeItemListStart
-            \resumeItem{Built a web app that turns handwriting, drawn in the browser or photographed, into a \textbf{Bangla and English font}.}
-            \resumeItem{Kept Noto Sans Bengali's shaping tables and swapped in the writer's outlines, so reph, phala and conjuncts shape correctly; a complete font renders \textbf{99.4\% of consonant clusters} in 28M words of Bangla Wikipedia.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Sixpence: Personal Finance Ledger (Solo)} $|$ \emph{PHP 8, PostgreSQL, Docker}}{2026 $|$ \lnk{https://sixpence.onrender.com/}{Live} $|$ \lnk{https://github.com/SamisDone/SixPence}{GitHub}}
-          \resumeItemListStart
-            \resumeItem{Built and deployed a finance app with \textbf{no framework and no third-party dependencies}, writing the PDF export engine and SMTP client from scratch; budgets, recurring bills, savings goals, and reports in 12 currencies.}
-            \resumeItem{Secured with prepared statements, CSRF tokens, lockout, and a strict CSP; \textbf{68 tests} in CI on PHP 8.1 to 8.4.}
+            \resumeItem{Rebuilt a course project as a full-stack inventory app on an \textbf{append-only stock ledger}: SQLite triggers make the database refuse any write that leaves on-hand off its ledger total; sales and dues, purchase orders, analytics, English and Bangla.}
+            \resumeItem{Built \textbf{Ask}, a streamed LLM assistant that answers through \textbf{nine typed, read-only tools} and never writes SQL; \textbf{484 tests} run the real migrations, and CI deploys to Cloudflare on every push.}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{Chrome Extensions (Solo): RIPHours \& TabSaver} $|$ \emph{JavaScript, Chrome APIs}}{2025 $|$ \lnk{https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb}{RIPHours} $|$ \lnk{https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk}{TabSaver}}
           \resumeItemListStart
-            \resumeItem{RIPHours (\textbf{500+ installs}): privacy-first time tracking with per-site limits and zero network requests.}
-            \resumeItem{TabSaver (\textbf{700+ installs}): restores whole tab groups in one click, freeing memory without losing context.}
+            \resumeItem{RIPHours (\textbf{500+ installs}): time tracking, zero network requests. TabSaver (\textbf{700+ installs}): restores tab groups.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Bloop: NASA Earth Imagery as Live Sound (Team)} $|$ \emph{Next.js, TypeScript, Web Audio}}{2026 $|$ \lnk{https://bloop-ptsd.pages.dev/}{Live} $|$ \lnk{https://github.com/PratikDev/bloop}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{\textbf{First runner-up, NASA Space Apps 2026}: plays NASA's ocean and rain imagery as sound. Owned the \textbf{interface and accessibility} (most commits on the team): keyboard-driven map, captions, low-vision themes, Bangla.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Kaker Theng: Handwriting to Font (Solo)} $|$ \emph{Python, FastAPI, Next.js, HarfBuzz, fontTools}}{2026 $|$ \lnk{https://kaker-theng-api.onrender.com/}{Live} $|$ \lnk{https://github.com/SamisDone/Kaker-Theng}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Turns handwriting into a \textbf{Bangla and English font} that keeps Noto Sans Bengali's shaping tables, so conjuncts shape correctly; a complete font renders \textbf{99.4\% of consonant clusters} in 28M words of Bangla Wikipedia.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Parked: Desktop App for Resuming Work (Solo)} $|$ \emph{Rust, Tauri 2, React, SQLite}}{2026 $|$ \lnk{https://parked2811.pages.dev/}{Download} $|$ \lnk{https://github.com/SamisDone/Parked}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Shipped a local-first Windows and Linux app (exe, MSI, deb, AppImage): a React UI over a \textbf{Rust core} that validates every command, versioned SQLite migrations, a tray and global shortcut; \textbf{89 Rust tests} gate each release.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Greenlight: Robot Arm Simulator} $|$ \emph{Next.js, Three.js, TypeScript, Zustand}}{2026 $|$ \lnk{https://greenlight-ptsd.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/GreenLight-IUT-Techathon-Hackathon}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Led an \textbf{IUT Techathon 2026 finalist}: a 3D robot arm driven six ways, from a joystick to a Gemini voice agent, through one pipeline; wrote the \textbf{IK planner}, the \textbf{safety gate} and the executor.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{DimSum: LLM-Assisted Energy Optimizer (Team of 4)} $|$ \emph{Bun, TypeScript, Gemini API}}{2026 $|$ \lnk{https://dimsum.sarker-samonwita.workers.dev/}{Live} $|$ \lnk{https://github.com/SamisDone/DimSum-BUP-CSE-Fest-Preli-Team-PTSD}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Built the Gemini stage turning plain-English operator notes into structured directives, and a \textbf{deterministic guardrail layer} that repairs or discards unsafe output; cut median model latency from \textbf{5.7s to 2.3s}.}
           \resumeItemListEnd
 
     \resumeSubHeadingListEnd
@@ -209,7 +210,7 @@
 \section{Leadership \& Competitions}
   \begin{itemize}[leftmargin=2.2em]
     \resumeItem{\textbf{Leadership:} President, \emph{CUET MUN Club} $|$ Vice President (Organizing), \emph{CUET Computer Club} $|$ General~Secretary, \emph{IEEE CS CUET Development Wing} $|$ Joint General Secretary, \emph{CUET Debating Society}}
-    \resumeItem{\textbf{Competitions:} \textbf{First runner-up, NASA Space Apps 2026} (Chattogram, \lnk{https://bloop-ptsd.pages.dev/}{Bloop}). Finalist at IUT Techathon 2026, SciBlitz 2.0 AI Hackathon 2026, Infinity AI BuildFest 2026, PoliMemeDecode Datathon (CUET CSE Fest 2025), and MicroOps Hackathon 2025.}
+    \resumeItem{\textbf{Competitions:} Finalist at IUT Techathon 2026, SciBlitz 2.0 AI Hackathon 2026, Infinity AI BuildFest 2026, PoliMemeDecode Datathon (CUET CSE Fest 2025), and MicroOps Hackathon 2025.}
   \end{itemize}
 
 \end{document}

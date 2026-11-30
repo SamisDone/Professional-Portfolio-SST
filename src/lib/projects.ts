@@ -51,12 +51,13 @@ export const WORK_FILTERS: { key: string; label: string; test: (p: Project) => b
   {
     key: "web",
     label: "Web apps",
-    test: (p) => any(p, ["Next.js", "React", "TanStack Start", "PHP 8", "Bun", "Node.js"]),
+    // A desktop app's React interface does not make it a web app.
+    test: (p) => p.kind !== "Desktop app" && any(p, ["Next.js", "React", "TanStack Start", "PHP 8", "Bun", "Node.js"]),
   },
   {
     key: "ai-ml",
     label: "AI and ML",
-    test: (p) => any(p, ["Gemini API", "Claude API", "PyTorch", "YOLO11-OBB", "TFLite", "RAG"]),
+    test: (p) => any(p, ["Gemini API", "Claude API", "Workers AI", "PyTorch", "YOLO11-OBB", "TFLite", "RAG"]),
   },
   { key: "hackathon", label: "Hackathon builds", test: (p) => p.kind === "Hackathon build" },
 ];

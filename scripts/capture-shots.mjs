@@ -51,6 +51,9 @@ const TARGETS = [
     },
   },
   { id: "bloop", url: "https://bloop-ptsd.pages.dev/" },
+  // The front page's first screen: the headline beside the receipt in which
+  // the database refuses an UPDATE that would set on_hand by hand.
+  { id: "stocktake", url: "https://stocktake.web-applications.workers.dev/" },
   { id: "sortnplay", url: "https://sortnplay.netlify.app/" },
   { id: "pixelart", url: "https://pixelartweb.netlify.app/" },
   { id: "hangman", url: "https://hangman-sam.netlify.app/" },

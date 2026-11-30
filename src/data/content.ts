@@ -241,7 +241,7 @@ export const featured: Project[] = [
     liveLabel: "Open the jukebox",
     shot: "/shots/bloop.jpg",
     shotAlt:
-      "The Bloop home page, Hear Earth's ocean and rain, beside a jukebox framing a globe of NASA's ocean temperature frame for 14 Nov 2026.",
+      "The Bloop home page, Hear Earth's ocean and rain, beside a jukebox framing a globe of NASA's ocean temperature frame for 25 Nov 2026.",
     problem:
       "NASA's Earth Information Center publishes its views of the planet as pictures, which leaves out anyone who cannot see them. The Space Apps challenge asked for an Earth jukebox: the same frames, turned into sound as they play. A sonification is only worth trusting if the sound is what NASA measured, not a mood laid over a picture.",
     approach:
@@ -250,39 +250,60 @@ export const featured: Project[] = [
       "First runner-up in the Chattogram round of NASA Space Apps Challenge 2026, as Team PTSD. Deployed and free to use in a browser, with the ocean values checked against NASA MUR SST at a 0.31 degree median error and the data refreshed every day.",
   },
   {
-    slug: "greenlight",
-    title: "Greenlight",
-    kind: "Hackathon build",
+    slug: "tabsaver",
+    title: "TabSaver",
+    kind: "Chrome extension",
+    year: "2025",
+    summary: `Restores a whole working session, tab groups intact, in one click. ${storeFigure("tabsaver")}.`,
+    figureNote: storeNote,
+    stack: ["JavaScript", "Chrome APIs"],
+    role: "Solo developer",
+    repo: "https://github.com/SamisDone/TabSaver-New",
+    live: "https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk",
+    liveLabel: "Chrome Web Store",
+    shot: "/shots/tabsaver.jpg",
+    shotAlt: "The TabSaver panel listing a saved session and its tab count.",
+    problem:
+      "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
+    approach:
+      "A session is captured as a structured snapshot that preserves tab groups rather than a flat list of URLs, so restoring puts the workspace back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
+    outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
+  },
+  {
+    /**
+     * A rebuild, from the schema up, of StockMaster, the PHP and MySQL course
+     * project for CSE 252 (SamisDone/StockMaster-Main). All 81 commits on the
+     * repository are hers. Every figure below is the README's: nine read-only
+     * tools, 484 tests, 11 migrations, the 20 questions a day, and the
+     * nightly reset at midnight in Dhaka.
+     */
+    slug: "stocktake",
+    title: "Stocktake",
+    kind: "Inventory system",
     year: "2026",
     summary:
-      "A robot arm you drive in the browser, six different ways, through one motion pipeline.",
-    stack: ["Next.js", "Three.js", "TypeScript", "Zustand", "Gemini API"],
-    role: "Lead developer",
-    team: true,
-    // From the commit history: 56 of 61 commits, every pipeline module and
-    // input path. The teammate's commits are the electrical schematic and the
-    // architecture write-up.
-    myPart:
-      "I wrote the software: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
+      "Inventory where every unit on hand traces back to a ledger line the database guards, with an assistant that can read the stock but never change it.",
+    stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "Workers AI"],
+    role: "Solo developer",
     flow: [
-      "Six inputs: joystick, keyboard, voice keyword, voice agent, PIN entry, natural language",
-      "One MotionCommand",
-      "Inverse-kinematics planner",
-      "Safety gate validates the move",
-      "Executor animates the arm",
+      "A sale, receipt, return, write-off or count arrives as a Server Action",
+      "It becomes one signed line inserted into the stock ledger; nothing is updated or deleted",
+      "SQLite triggers check the line, then add it to the product's on hand",
+      "A write that would leave on hand off its ledger total is aborted by the database",
+      "Ask answers questions through nine typed, read-only tools over the same domain layer",
     ],
-    repo: "https://github.com/SamisDone/GreenLight-IUT-Techathon-Hackathon",
-    live: "https://greenlight-ptsd.vercel.app/",
-    liveLabel: "Open the simulator",
-    shot: "/shots/greenlight.jpg",
+    repo: "https://github.com/SamisDone/StockTake",
+    live: "https://stocktake.web-applications.workers.dev/",
+    liveLabel: "Open the live demo",
+    shot: "/shots/stocktake.jpg",
     shotAlt:
-      "The Greenlight control suite mid-run: the 3D robot arm moving between keys as it enters the PIN 1536, with key 1 verified, beside jog control, voice input and live joint readouts.",
+      "The Stocktake front page, Stock you can prove, beside an UPDATE that tries to set on_hand to 500 and the database's answer: on_hand must match the stock ledger.",
     problem:
-      "Vantage Robotics tests every software change on a real arm, which is slow, risky and expensive. A motion change should be provable before hardware is involved at all.",
+      "An inventory app usually stores on hand as a number any screen can overwrite, so after a few months nobody can say why the count is what it is. StockMaster, the course project this started from, worked that way. And an AI assistant on top of stock data is only safe to hand to staff if it cannot change anything.",
     approach:
-      "Six input methods, joystick, keyboard, voice keyword, voice agent, autonomous PIN entry and agentic natural language, all resolve to the same MotionCommand and run through one pipeline: an inverse-kinematics planner, a safety gate that validates the move, then an executor that animates it. One pipeline triggered six ways rather than six features bolted together, which is what stops any path from skipping the gate.",
+      "Stock never changes, it moves: receipts, sales, returns, write-offs, count corrections and undos are each a signed line in an append-only ledger, and on hand is only a cached total of it. The rules live in the database as SQLite triggers, so no bug in the app and no hand-written query can get round them; a mistake is fixed by a reversing line, never an edit. Purchase orders follow a state machine and sales settle customer dues the way a shop's credit book does. Ask runs on Workers AI and answers through nine typed, read-only tools; the model never writes SQL, links only to records the tools returned, and an order it proposes is written by a person through the same checks as the rest of the app. Every screen reads in English or Bangla, in dollars or taka.",
     outcome:
-      "Finalist at IUT Techathon 2026. Built for the competition and deployed, drivable in a browser with no hardware in the loop, alongside a Wokwi hardware simulation.",
+      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 484 tests run the real migrations on in-memory SQLite, including one for each ledger rule and for every refusal the front page quotes, and every push to main migrates D1 and deploys.",
   },
   {
     /**
@@ -321,44 +342,40 @@ export const featured: Project[] = [
       "Deployed and free to use on a phone or a computer. With every cell filled, a font it makes renders 99.4% of the consonant clusters in 28.0 million words of Bangla Wikipedia, and the fonts it makes are released under the SIL Open Font License.",
   },
   {
-    slug: "tabsaver",
-    title: "TabSaver",
-    kind: "Chrome extension",
-    year: "2025",
-    summary: `Restores a whole working session, tab groups intact, in one click. ${storeFigure("tabsaver")}.`,
-    figureNote: storeNote,
-    stack: ["JavaScript", "Chrome APIs"],
-    role: "Solo developer",
-    repo: "https://github.com/SamisDone/TabSaver-New",
-    live: "https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk",
-    liveLabel: "Chrome Web Store",
-    shot: "/shots/tabsaver.jpg",
-    shotAlt: "The TabSaver panel listing a saved session and its tab count.",
-    problem:
-      "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
-    approach:
-      "A session is captured as a structured snapshot that preserves tab groups rather than a flat list of URLs, so restoring puts the workspace back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
-    outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
-  },
-  {
-    slug: "resumeforge",
-    title: "ResumeForge",
-    kind: "Free tool",
-    year: "2025",
+    /**
+     * A desktop app, so there is no page to capture: the shot is the
+     * README's own screenshot of the running app, cropped to 16:10 from the
+     * top. All 37 commits are hers. The 89 tests are the #[test] functions in
+     * src-tauri/src, which the release workflow runs, with clippy, before it
+     * builds the installers.
+     */
+    slug: "parked",
+    title: "Parked",
+    kind: "Desktop app",
+    year: "2026",
     summary:
-      "A resume builder with live preview and in-browser PDF export. No account, no upload.",
-    stack: ["React", "Tailwind CSS", "React Router"],
+      "A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it back up without starting over.",
+    stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
     role: "Solo developer",
-    repo: "https://github.com/SamisDone/ResumeForge",
-    live: "https://resumeforge-sam.netlify.app/",
-    liveLabel: "Open the tool",
-    shot: "/shots/resumeforge.jpg",
-    shotAlt: "The ResumeForge landing page for a free browser-based resume builder.",
+    flow: [
+      "Ctrl+Shift+P brings Parked forward from any app, and Ctrl+N parks a task",
+      "A title, where you stopped, what's next, and the files, folders and links you had open",
+      "The React interface calls a typed Rust command, which validates the input first",
+      "One local SQLite database, with versioned migrations; files are kept as references, never copies",
+      "Resume opens each one in its own app, and a file that moved is marked Not found until you locate it",
+    ],
+    repo: "https://github.com/SamisDone/Parked",
+    live: "https://parked2811.pages.dev/",
+    liveLabel: "Download it",
+    shot: "/shots/parked.jpg",
+    shotAlt:
+      "Parked's task list in the Windows 11 style: a Park a task button, and task cards each showing the title, the next action, the status and when it was last updated, with a Resume button.",
     problem:
-      "Most free resume builders make you sign up before you can see what your resume will look like, then watermark the export.",
+      "Work rarely finishes in one sitting, and stopping is the easy part. Starting again means remembering what you were doing, finding the files and pages you had open, and working out what you had already ruled out. People patch this together with sticky notes and forty browser tabs, because a task manager asks for more structure than an interruption deserves.",
     approach:
-      "Editing and preview render from the same state, so the page you are looking at is the page you get. Export runs entirely in the browser, which means no account, no upload, and no copy of your resume sitting on someone else's server.",
-    outcome: "Deployed and free to use, with no sign-up in the way.",
+      "Parked captures only the stopping point: a note on where you are, the very next thing to do, and the files, folders and links you need. It is a Tauri 2 app, a React interface over a Rust core, and the interface never touches the database: every read and write goes through a typed Rust command that validates it first. Tasks live in one local SQLite database whose schema is versioned and migrated in place, and an older Parked refuses to open a database written by a newer one rather than risk damaging it. It keeps references to your files and never moves, copies or deletes them. It waits in the system tray behind a global shortcut, and where Linux cannot do something, such as a global shortcut under Wayland, Settings says so instead of showing an option that does nothing. There is no account, no server and no telemetry, and it works offline.",
+    outcome:
+      "Released as version 0.2.0 for Windows 10 and 11 (a setup program and an MSI) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. Pushing a version tag runs clippy with warnings as errors and 89 Rust tests, then builds every installer on GitHub Actions.",
   },
   {
     /**
@@ -393,6 +410,89 @@ export const featured: Project[] = [
       "Everything is entered by hand, so there is no bank connection to trust and nothing to leak. PHP 8 with no framework and no Composer dependencies, one entry point, prepared statements throughout, per-session CSRF tokens on every form, and five failed sign-ins locking an account for fifteen minutes. Budgets are pace-aware: they answer what is left per day rather than what is left in total, and month-to-date is compared against the same point last month rather than the whole of it. The PDF exporter and the SMTP client are written from scratch for the same reason as the rest, which is that there is then no dependency to audit. The interface works with JavaScript switched off.",
     outcome:
       "Deployed and open to sign up for, with twelve display currencies, CSV and PDF export, and email and in-app alerts. A 68-test suite covers the money arithmetic, recurrence, migrations and the security properties, and runs against PHP 8.1 through 8.4 and PostgreSQL 16 on every push.",
+  },
+  {
+    slug: "resumeforge",
+    title: "ResumeForge",
+    kind: "Free tool",
+    year: "2025",
+    summary:
+      "A resume builder with live preview and in-browser PDF export. No account, no upload.",
+    stack: ["React", "Tailwind CSS", "React Router"],
+    role: "Solo developer",
+    repo: "https://github.com/SamisDone/ResumeForge",
+    live: "https://resumeforge-sam.netlify.app/",
+    liveLabel: "Open the tool",
+    shot: "/shots/resumeforge.jpg",
+    shotAlt: "The ResumeForge landing page for a free browser-based resume builder.",
+    problem:
+      "Most free resume builders make you sign up before you can see what your resume will look like, then watermark the export.",
+    approach:
+      "Editing and preview render from the same state, so the page you are looking at is the page you get. Export runs entirely in the browser, which means no account, no upload, and no copy of your resume sitting on someone else's server.",
+    outcome: "Deployed and free to use, with no sign-up in the way.",
+  },
+  {
+    slug: "medihub",
+    title: "MediHub",
+    kind: "AI healthcare platform",
+    year: "2026",
+    summary:
+      "Hospital management with Gemini-written summaries of medical reports and three separate roles.",
+    stack: ["React", "Node.js", "Firebase", "Gemini API"],
+    role: "Full-stack developer",
+    flow: [
+      "Sign-in through Firebase Auth",
+      "Session resolves to admin, doctor or patient",
+      "Role picks the routes and the reads allowed",
+      "Uploaded report goes to Gemini with a structured prompt",
+      "Summary of findings, tests and recommendations",
+    ],
+    repo: "https://github.com/SamisDone/AI-Powered-Hospital-Management-System",
+    live: "https://ai-powered-hospital-management-syst.vercel.app/",
+    liveLabel: "Open the demo",
+    shot: "/shots/medihub.jpg",
+    shotAlt: "The MediHub landing page, showing the hospital's AI triage product.",
+    problem:
+      "Admins, doctors and patients all need the same hospital records, but each should see a different slice of them. And a medical report is written for specialists, so a patient reading their own, or a doctor going through a new patient's history, has to wade through the whole document to find what matters.",
+    approach:
+      "Every session resolves through Firebase Auth to one of three roles, and the role decides both the route tree the user gets and the reads they are allowed to make. An uploaded report goes to the Gemini API with a structured prompt that returns its key findings, test results and recommendations, so patients and doctors read a short summary before the full record.",
+    outcome:
+      "Deployed and publicly reachable, with the full role-separated flow working end to end.",
+  },
+  {
+    slug: "greenlight",
+    title: "Greenlight",
+    kind: "Hackathon build",
+    year: "2026",
+    summary:
+      "A robot arm you drive in the browser, six different ways, through one motion pipeline.",
+    stack: ["Next.js", "Three.js", "TypeScript", "Zustand", "Gemini API"],
+    role: "Lead developer",
+    team: true,
+    // From the commit history: 56 of 61 commits, every pipeline module and
+    // input path. The teammate's commits are the electrical schematic and the
+    // architecture write-up.
+    myPart:
+      "I wrote the software: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
+    flow: [
+      "Six inputs: joystick, keyboard, voice keyword, voice agent, PIN entry, natural language",
+      "One MotionCommand",
+      "Inverse-kinematics planner",
+      "Safety gate validates the move",
+      "Executor animates the arm",
+    ],
+    repo: "https://github.com/SamisDone/GreenLight-IUT-Techathon-Hackathon",
+    live: "https://greenlight-ptsd.vercel.app/",
+    liveLabel: "Open the simulator",
+    shot: "/shots/greenlight.jpg",
+    shotAlt:
+      "The Greenlight control suite mid-run: the 3D robot arm moving between keys as it enters the PIN 1536, with key 1 verified, beside jog control, voice input and live joint readouts.",
+    problem:
+      "Vantage Robotics tests every software change on a real arm, which is slow, risky and expensive. A motion change should be provable before hardware is involved at all.",
+    approach:
+      "Six input methods, joystick, keyboard, voice keyword, voice agent, autonomous PIN entry and agentic natural language, all resolve to the same MotionCommand and run through one pipeline: an inverse-kinematics planner, a safety gate that validates the move, then an executor that animates it. One pipeline triggered six ways rather than six features bolted together, which is what stops any path from skipping the gate.",
+    outcome:
+      "Finalist at IUT Techathon 2026. Built for the competition and deployed, drivable in a browser with no hardware in the loop, alongside a Wokwi hardware simulation.",
   },
   {
     /**
@@ -433,34 +533,6 @@ export const featured: Project[] = [
       "Six stages, each one distrusting the stage before it. The model never writes the schedule; it only emits flat fields, never a nested object, so a malformed response cannot reach the solver, and the guardrails assemble the structure themselves rather than taking the model's word for whether a directive even applies. A linear program decides the plan, and a final validator written from the problem statement rather than copied from the optimizer replays every check on the result. Where the program is infeasible, the softest families of directive are dropped in order until it is not.",
     outcome:
       "Deployed and runnable on the organisers' published scenarios, all ten reproducing the reference cost exactly, with 22 of 22 guardrail tests, 18 of 18 extractor tests and 53 unit tests across the optimizer and validator.",
-  },
-  {
-    slug: "medihub",
-    title: "MediHub",
-    kind: "AI healthcare platform",
-    year: "2026",
-    summary:
-      "Hospital management with Gemini-written summaries of medical reports and three separate roles.",
-    stack: ["React", "Node.js", "Firebase", "Gemini API"],
-    role: "Full-stack developer",
-    flow: [
-      "Sign-in through Firebase Auth",
-      "Session resolves to admin, doctor or patient",
-      "Role picks the routes and the reads allowed",
-      "Uploaded report goes to Gemini with a structured prompt",
-      "Summary of findings, tests and recommendations",
-    ],
-    repo: "https://github.com/SamisDone/AI-Powered-Hospital-Management-System",
-    live: "https://ai-powered-hospital-management-syst.vercel.app/",
-    liveLabel: "Open the demo",
-    shot: "/shots/medihub.jpg",
-    shotAlt: "The MediHub landing page, showing the hospital's AI triage product.",
-    problem:
-      "Admins, doctors and patients all need the same hospital records, but each should see a different slice of them. And a medical report is written for specialists, so a patient reading their own, or a doctor going through a new patient's history, has to wade through the whole document to find what matters.",
-    approach:
-      "Every session resolves through Firebase Auth to one of three roles, and the role decides both the route tree the user gets and the reads they are allowed to make. An uploaded report goes to the Gemini API with a structured prompt that returns its key findings, test results and recommendations, so patients and doctors read a short summary before the full record.",
-    outcome:
-      "Deployed and publicly reachable, with the full role-separated flow working end to end.",
   },
 ];
 
@@ -601,6 +673,13 @@ export const notable: Project[] = [
     outcome:
       "79 percent accuracy, 0.97 ROC AUC and a 0.75 macro F1, at a size that suits real-time deployment on constrained devices.",
   },
+];
+
+/**
+ * Everything else: coursework, small browser games, and projects with no
+ * deployment. Named only on /repositories, so they do not dilute the work above.
+ */
+export const otherWork: Project[] = [
   {
     slug: "stockmaster",
     title: "StockMaster",
@@ -618,13 +697,6 @@ export const notable: Project[] = [
       "Counts live in one centralized store rather than in per-screen local state, and the UI is assembled from a small typed component set, which is what keeps a new audit screen cheap to add.",
     outcome: "Working application with the component library and state layer built out.",
   },
-];
-
-/**
- * Everything else: coursework, small browser games, and projects with no
- * deployment. Named only on /repositories, so they do not dilute the work above.
- */
-export const otherWork: Project[] = [
   {
     slug: "kandesk",
     title: "KanDesk",

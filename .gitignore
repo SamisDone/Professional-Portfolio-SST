@@ -50,3 +50,18 @@ cv/*
 
 # README media recorder scratch, rebuildable from scripts/make-readme-media.mjs
 .readme-media/
+
+# Output of scripts/record-loops.mjs: GIFs for the profile README, and the raw WebM
+.loops/
+
+# AI agent instruction files and settings: kept local, never committed
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+AGENTS.md
+**/AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.github/copilot-instructions.md

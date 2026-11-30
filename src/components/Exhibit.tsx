@@ -69,6 +69,13 @@ function ShotVideo({ src, poster, hover, active }: { src: string; poster: string
     area?.addEventListener("pointerleave", leave);
     area?.addEventListener("focusin", enter);
     area?.addEventListener("focusout", leave);
+    // A frame's video mounts when its row is picked, by which time the
+    // pointer or focus is already inside the section and no pointerover or
+    // focusin is coming until it moves again.
+    if (area) {
+      state.current.hovering = area.matches(":hover") || area.contains(document.activeElement);
+      sync.current();
+    }
     return () => {
       observer.disconnect();
       motion.removeEventListener("change", onMotion);
