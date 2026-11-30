@@ -447,6 +447,12 @@
   html[data-kind="web"] [data-chip="web"] {
     --fill: var(--section);
   }
+  html[data-kind="desktop"] [data-kinds]:not([data-kinds~="desktop"]) {
+    display: none;
+  }
+  html[data-kind="desktop"] [data-chip="desktop"] {
+    --fill: var(--section);
+  }
   html[data-kind="ai-ml"] [data-kinds]:not([data-kinds~="ai-ml"]) {
     display: none;
   }

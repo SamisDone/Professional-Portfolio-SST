@@ -54,6 +54,7 @@ export const WORK_FILTERS: { key: string; label: string; test: (p: Project) => b
     // A desktop app's React interface does not make it a web app.
     test: (p) => p.kind !== "Desktop app" && any(p, ["Next.js", "React", "TanStack Start", "PHP 8", "Bun", "Node.js"]),
   },
+  { key: "desktop", label: "Desktop apps", test: (p) => p.kind === "Desktop app" },
   {
     key: "ai-ml",
     label: "AI and ML",
