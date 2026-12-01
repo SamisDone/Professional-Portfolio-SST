@@ -1119,18 +1119,20 @@ export const about = {
     // The extensions, the client site and the two papers are on Home and
     // Research with their receipts; saying them again here, unlinked, made
     // About longer than three phone screens.
-    "I am a Computer Science and Engineering undergraduate at CUET, graduating in 2027.",
+    // The first sentence is the CV's summary line, so the two say the same.
+    "I am a full-stack engineer building LLM-backed products end to end: React and Next.js front ends, Node.js and Python back ends, and the guardrails, evaluation and data pipelines around the model. I study Computer Science and Engineering at CUET and graduate in 2027.",
     "Half of my time goes to building software, and the other half to research on explainable AI and NLP, with a thesis in progress on reading Bangla off photographs.",
     "The thread between the two is that I like problems where the engineering and the reasoning both have to hold up. A model whose predictions you can defend. An extension that keeps a promise about your privacy. A schema that stays correct as it grows.",
   ],
+  // The CV's Technical Skills, less what nothing on the site uses: each item
+  // links to the work that uses it (skillReceipts in src/lib/projects.ts), so
+  // Java, C, scikit-learn and the CV's non-tool phrases are left off. The
+  // CV's Full-Stack line is split in two so the four columns fill.
   stack: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "C++", "SQL"] },
-    { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
-    { group: "Backend and data", items: ["Node.js", "PostgreSQL", "Firebase", "REST"] },
-    // Each item links to the work that uses it (skillReceipts in
-    // src/lib/projects.ts). Motion and scikit-learn were listed here with
-    // nothing on the site that uses them, so they are gone.
-    { group: "ML and research", items: ["PyTorch", "SHAP", "Transformers"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "PHP", "SQL"] },
+    { group: "Full-stack", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Bun", "REST"] },
+    { group: "Databases and cloud", items: ["PostgreSQL", "SQLite", "Cloudflare Workers", "Docker"] },
+    { group: "AI engineering", items: ["Gemini API", "Workers AI", "Claude API", "RAG", "PyTorch", "Transformers", "SHAP"] },
   ],
 };
 

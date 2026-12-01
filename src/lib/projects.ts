@@ -68,6 +68,9 @@ export const filtersOf = (p: Project) => WORK_FILTERS.filter((f) => f.test(p)).m
 const SKILL_ALSO: Record<string, string[]> = {
   SQL: ["SQL Server", "PostgreSQL"],
   REST: ["REST API"],
+  PHP: ["PHP 8"],
+  // Cloudflare D1 is SQLite.
+  SQLite: ["D1"],
 };
 
 /**
