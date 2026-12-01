@@ -15,8 +15,9 @@ const CARDS: Card[] = [
   {
     title: cortex.role,
     venue: cortex.org,
-    // The first sentence of the point that says what Cortex is.
-    line: cortex.points[1].split(". ")[0] + ".",
+    // The opening of the first point, up to its colon: the team, and what
+    // Cortex is.
+    line: cortex.points[0].split(": ")[0] + ".",
     href: "/experience",
     internal: true,
   },

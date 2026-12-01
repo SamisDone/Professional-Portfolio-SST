@@ -1079,14 +1079,15 @@ export const experience: Role[] = [
     org: "Cortex, BdREN Innovation",
     role: "Team Lead, crawler team (industrial attachment)",
     period: "September 2026",
+    location: "Bangladesh",
     // Her own 47 commits on the public repository, filtered by author, rather
     // than the repository root, where the teammates' work is mixed in.
     href: "https://github.com/BdREN-Innovation/Cortex/commits/main/?author=SamisDone",
     hrefLabel: "Cortex on GitHub",
     points: [
-      "Lead Team A, the five-person crawler team: split the CUET capture into portions with named owners, and take the team's work through review in its pull requests.",
-      "Cortex crawls a website, embeds it into a vector database and answers questions about it with citations. I built its CUET scraper: cuet.ac.bd is a Next.js app whose pages ship no content, so it reads the public JSON API first and renders only what the API misses, capturing 735 documents, all 382 faculty profiles and 1,106 linked files.",
-      "Traced every document and file back to the page and endpoint it came from, so a citation downstream points at a real source, and added a 26-check verify stage and privacy rules that drop personal fields the site does not show.",
+      "Led the five-person crawler team for Cortex, a RAG assistant that crawls a website into a vector database and answers questions with citations: split the CUET capture into portions with named owners, and took the team's work through review in its pull requests.",
+      "Built the CUET scraper in Python. cuet.ac.bd is a Next.js app whose pages ship no content, so the scraper reads the public JSON API first and falls back to a headless browser only for what the API misses, capturing 735 documents, all 382 faculty profiles and 1,106 linked files.",
+      "Traced every document and file back to the page and endpoint it came from, so a citation downstream points at a real source, and added a 26-check verification stage and privacy rules that drop personal fields the site does not show.",
       "Hardened the team's shared crawler after review, with one rate limiter per host across pages, files and robots.txt, a record of every skipped page and failed download, and 13 new tests. Wrote the data guide the knowledge team builds on.",
     ],
   },
@@ -1098,18 +1099,21 @@ export const experience: Role[] = [
     period: "May to August 2026",
     location: "Remote",
     points: [
-      "Wrote 70+ evaluation tasks for agentic AI: long multi-step workflows inside simulated enterprise software, each grounded in data that genuinely exists in that environment.",
-      "Reviewed other contributors' tasks before they shipped, checking each was solvable, unambiguous, not a repeat, and correct at the edges where an agent goes wrong.",
+      "Authored 70+ long-horizon evaluation tasks for agentic AI across simulated enterprise environments, each a multi-step workflow grounded in data that genuinely exists in that environment.",
+      "QA-reviewed other contributors' tasks before they shipped, for rubric coverage, action counts and the project's rules, and checked that each was solvable, unambiguous, not a repeat, and correct at the edges where an agent goes wrong.",
     ],
   },
   {
-    org: "Freelance",
-    role: "Web developer",
+    // Named and worded as the CV has it. One line; the full case study is the
+    // second card on /work.
+    org: "PIERRA",
+    role: "Freelance web developer",
     period: "2025",
-    location: "Contract",
+    location: "Montreal (remote)",
+    href: "https://pierrafinal.vercel.app/",
+    hrefLabel: "The site",
     points: [
-      // One line. The full case study is the second card on /work.
-      "Built and shipped the English and French site for PIERRA, a Montreal exterior design firm, from brief to deployment.",
+      "Shipped a bilingual English and French site for an exterior design firm, brief to launch, in Next.js and Tailwind CSS, with all copy in one locale-keyed layer so both languages stay in step.",
     ],
   },
 ];
