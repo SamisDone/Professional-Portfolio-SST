@@ -180,9 +180,9 @@ export const featured: Project[] = [
     shotAlt:
       "Three RIPHours panels: time breakdown by site, daily limits, and settings.",
     problem:
-      "Browser time trackers ask you to hand over your full browsing history, usually to a server you cannot inspect. That is a steep price for a bar chart.",
+      "Most browser time trackers send your whole browsing history to a server you cannot inspect. That is a steep price for a bar chart.",
     approach:
-      "The extension makes no network requests at all. State lives in chrome.storage.sync so it follows you between devices without a backend, the idle API stops the clock when you step away so the totals stay honest, and per-site budgets are enforced as a hard block rather than a dismissible nudge.",
+      "The extension makes zero network requests. Your data syncs across devices through Chrome's own storage (chrome.storage.sync) instead of a backend, the clock pauses when you go idle so the totals stay honest, and a site limit is a hard block rather than a reminder you can dismiss.",
     outcome: `${storeFigure("riphours")}. The zero-request claim is the kind you can check yourself in the network panel.`,
   },
   {
@@ -228,7 +228,7 @@ export const featured: Project[] = [
     role: "Interface and accessibility",
     team: true,
     myPart:
-      "I owned the interface and accessibility lane: the pages and their layout down to a 320px phone, Listen's map and controls, Then vs Now and its charts, the storm time-lapse and the guided tour, captions and Describe mode, the low-vision themes, much of the Turntable, and Bangla for every string. The sound engine and the NASA records are my teammates' work.",
+      "I owned the interface and accessibility, with the most commits on the team: the pages and their layout down to a 320px phone, Listen's keyboard-driven map, which a screen reader announces once per move, and its controls, Then vs Now and its charts, the storm time-lapse and the guided tour, captions and Describe mode, the low-vision themes, much of the Turntable, and Bangla for every string. The sound engine and the NASA records are my teammates' work.",
     flow: [
       "The frame NASA's Earth Information Center is showing: ocean temperature and the latest half-hourly rain",
       "Each pixel's colour read back into its value on the frame's own colour bar",
@@ -266,7 +266,7 @@ export const featured: Project[] = [
     problem:
       "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
     approach:
-      "A session is captured as a structured snapshot that preserves tab groups rather than a flat list of URLs, so restoring puts the workspace back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
+      "A working session is saved as a snapshot that keeps its tab groups, which bookmarks flatten, and restores in one click, so the workspace comes back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
     outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
   },
   {
@@ -299,11 +299,11 @@ export const featured: Project[] = [
     shotAlt:
       "The Stocktake front page, Stock you can prove, beside an UPDATE that tries to set on_hand to 500 and the database's answer: on_hand must match the stock ledger.",
     problem:
-      "An inventory app usually stores on hand as a number any screen can overwrite, so after a few months nobody can say why the count is what it is. StockMaster, the course project this started from, worked that way. And an AI assistant on top of stock data is only safe to hand to staff if it cannot change anything.",
+      "I rebuilt my PHP course project, StockMaster, from the schema up. In the original, stock on hand was a number any screen could overwrite, so after a few months nobody could say why a count was what it was. And an AI assistant on top of stock data is only safe to hand to staff if it cannot change anything.",
     approach:
-      "Stock never changes, it moves: receipts, sales, returns, write-offs, count corrections and undos are each a signed line in an append-only ledger, and on hand is only a cached total of it. The rules live in the database as SQLite triggers, so no bug in the app and no hand-written query can get round them; a mistake is fixed by a reversing line, never an edit. Purchase orders follow a state machine and sales settle customer dues the way a shop's credit book does. Ask runs on Workers AI and answers through nine typed, read-only tools; the model never writes SQL, links only to records the tools returned, and an order it proposes is written by a person through the same checks as the rest of the app. Every screen reads in English or Bangla, in dollars or taka.",
+      "Every sale, receipt, return, write-off and count is a signed line in an append-only ledger, and on hand is only a cached total of it. The rules are SQLite triggers, so no app bug or hand-written query can get round them; a mistake is fixed by a reversing line, never an edit. Purchase orders follow a state machine, and sales settle customer dues the way a shop's credit book does. Ask, a streamed LLM assistant on Workers AI, answers through nine typed, read-only tools: the model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app. Every screen works in English and Bangla, in dollars or taka.",
     outcome:
-      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 484 tests run the real migrations on in-memory SQLite, including one for each ledger rule and for every refusal the front page quotes, and every push to main migrates D1 and deploys.",
+      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 484 tests run the real migrations on in-memory SQLite, one for each ledger rule and for every refusal the front page quotes, and every push to main migrates the database and deploys.",
   },
   {
     /**
@@ -337,9 +337,9 @@ export const featured: Project[] = [
     problem:
       "Bangla is not written in the order it is typed. A vowel sign typed after its letter can be written before it or split around it, a ra before a hasanta climbs on top of the next letter, and conjuncts fuse two or three letters into one shape. A font that only maps each key to a picture of a letter gets all of this wrong.",
     approach:
-      "The font keeps the layout tables of Noto Sans Bengali and replaces only the outlines and advance widths with yours, so HarfBuzz, and every browser and word processor, does the reordering, reph, phala and conjuncts exactly as it does for Noto. Which glyph each drawn letter fills is decided by shaping, not by hardcoded glyph names. Conjunct parts are cut from your own letters, and each kind of cut is first replayed on Noto's letters and kept only if it reproduces them. Spacing comes from your ink: the 200 most common clusters are shaped with the new font and widened where they collide. There are no accounts and no database, and a session's drawings are deleted after an hour.",
+      "The font keeps Noto Sans Bengali's shaping tables and replaces only the outlines and widths with yours, so HarfBuzz, and every browser and word processor, shapes it correctly: the reordering, reph, phala and conjuncts come out exactly as they do for Noto. Which glyph each drawn letter fills is decided by shaping, not by hardcoded glyph names. Conjunct parts are cut from your own letters, and each kind of cut is kept only if it reproduces Noto's letters when replayed on them. A photographed template is straightened by its ArUco corners in OpenCV and traced. Spacing comes from your ink: the 200 most common clusters are shaped with the new font and widened where they collide. There are no accounts and no database, and drawings are deleted after an hour.",
     outcome:
-      "Deployed and free to use on a phone or a computer. With every cell filled, a font it makes renders 99.4% of the consonant clusters in 28.0 million words of Bangla Wikipedia, and the fonts it makes are released under the SIL Open Font License.",
+      "Deployed and free to use on a phone or a computer. A finished font, with every cell filled, renders 99.4% of the consonant clusters in 28.0 million words of Bangla Wikipedia, and the fonts it makes are released under the SIL Open Font License.",
   },
   {
     /**
@@ -409,9 +409,9 @@ export const featured: Project[] = [
     problem:
       "Copying files is easy; knowing the copy is complete is not. A backup drive can be missing everything added since last month, a copy can stop halfway through a large video, and a file another program had open may not have been copied at all. Names, sizes and dates can all look right while the contents are wrong.",
     approach:
-      "Fileverge reads both copies of every file that could be the same and compares their SHA-256 hashes, and calls a file identical only when that check succeeded. Everything else gets a status and a reason you can read: different, missing on one side, or unable to compare because of a permission, a lock, a deletion or a change mid-read, caught by checking each file's size and modification time against the scan before and after it is hashed. The engine is a Rust crate with no Tauri dependency, and every sentence explaining a result is written in one place, so an exported report says what the screen said. The React interface only displays and coordinates: the results table and the text diff are virtualised and fetch only the rows they show, and the file system, the clipboard and the shell are reachable only through a small set of Rust commands. Nothing in either location is ever written to, and there is no account, no server and no telemetry.",
+      "Fileverge reads both copies and calls a file identical only when their SHA-256 hashes match. Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder. The engine is a standalone Rust crate and the interface only displays its results. Every sentence explaining a result is written once, in the engine, so an exported report says what the screen said, and the results table and the text diff fetch only the rows they show. The file system, the clipboard and the shell are reachable only through a small set of Rust commands, and there is no account, no server and no telemetry.",
     outcome:
-      "Released as version 0.1.0 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. In a stress run it compared 100,000 files and 5 GB in 4.3 seconds with 208 MB of memory, on a warm cache. 89 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux on every push.",
+      "Released as version 0.1.0 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. In a stress run it compared 100,000 files (5 GB) in 4.3 seconds on a warm cache, using 208 MB of memory. 89 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux in CI.",
   },
   {
     /**
@@ -443,7 +443,7 @@ export const featured: Project[] = [
     problem:
       "Finance apps want a bank login before they will show you anything, and the mid-month figure they show you is usually flattering: a running total this month set against a finished one last month, which always reads as progress. The honest alternative, a spreadsheet, tells you what you spent and never whether you are on pace to overspend.",
     approach:
-      "Everything is entered by hand, so there is no bank connection to trust and nothing to leak. PHP 8 with no framework and no Composer dependencies, one entry point, prepared statements throughout, per-session CSRF tokens on every form, and five failed sign-ins locking an account for fifteen minutes. Budgets are pace-aware: they answer what is left per day rather than what is left in total, and month-to-date is compared against the same point last month rather than the whole of it. The PDF exporter and the SMTP client are written from scratch for the same reason as the rest, which is that there is then no dependency to audit. The interface works with JavaScript switched off.",
+      "Everything is entered by hand, so there is no bank connection to trust and nothing to leak. Budgets are pace-aware: they show what is left per day, and compare this month to the same day last month, not to last month's finished total, which always flatters. It is PHP 8 with no framework and no Composer packages, so there is no back-end dependency to audit: one entry point, prepared statements throughout, CSRF tokens on every form, five failed sign-ins locking an account for fifteen minutes, and a PDF exporter and SMTP client written from scratch. The interface works with JavaScript switched off.",
     outcome:
       "Deployed and open to sign up for, with twelve display currencies, CSV and PDF export, and email and in-app alerts. A 68-test suite covers the money arithmetic, recurrence, migrations and the security properties, and runs against PHP 8.1 through 8.4 and PostgreSQL 16 on every push.",
   },
@@ -509,7 +509,7 @@ export const featured: Project[] = [
     // input path. The teammate's commits are the electrical schematic and the
     // architecture write-up.
     myPart:
-      "I wrote the software: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
+      "I wrote all of the software, 56 of the 61 commits: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
     flow: [
       "Six inputs: joystick, keyboard, voice keyword, voice agent, PIN entry, natural language",
       "One MotionCommand",
@@ -526,7 +526,7 @@ export const featured: Project[] = [
     problem:
       "Vantage Robotics tests every software change on a real arm, which is slow, risky and expensive. A motion change should be provable before hardware is involved at all.",
     approach:
-      "Six input methods, joystick, keyboard, voice keyword, voice agent, autonomous PIN entry and agentic natural language, all resolve to the same MotionCommand and run through one pipeline: an inverse-kinematics planner, a safety gate that validates the move, then an executor that animates it. One pipeline triggered six ways rather than six features bolted together, which is what stops any path from skipping the gate.",
+      "Six inputs, joystick, keyboard, voice keywords, a Gemini voice agent, autonomous PIN entry and natural language, all become one MotionCommand and run through one pipeline: an inverse-kinematics planner, a safety gate that validates the move, then an executor that animates it. It is one pipeline triggered six ways rather than six features bolted together, so no input can skip the gate.",
     outcome:
       "Finalist at IUT Techathon 2026. Built for the competition and deployed, drivable in a browser with no hardware in the loop, alongside a Wokwi hardware simulation.",
   },
