@@ -379,6 +379,42 @@ export const featured: Project[] = [
   },
   {
     /**
+     * A desktop app, so there is no page to capture: the shot is the
+     * README's own screenshot of the results screen, cropped to 16:10 from
+     * the top. All 21 commits are hers. The 89 tests are the #[test]
+     * functions in crates/engine and src-tauri/src, which CI runs on Windows
+     * and Linux. The timing is the stress run recorded in docs/testing.md.
+     */
+    slug: "fileverge",
+    title: "Fileverge",
+    kind: "Desktop app",
+    year: "2026",
+    summary:
+      "A desktop app for Windows and Linux that reads two folders or two files in full and tells you exactly what differs, and why.",
+    stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
+    role: "Solo developer",
+    flow: [
+      "Choose two folders or two files, and a preset: General, Backup verification or Developer project",
+      "Both sides are listed read-only, links are never followed, and entries are paired by relative path",
+      "Files of the same size are read in 256 KiB chunks and hashed with SHA-256, a few pairs at a time",
+      "Every file gets a status and a reason, and one sentence gives the verdict",
+      "The results are kept in a local SQLite history and export as an HTML or CSV report",
+    ],
+    repo: "https://github.com/SamisDone/Fileverge",
+    live: "https://fileverge.pages.dev/",
+    liveLabel: "Download it",
+    shot: "/shots/fileverge.jpg",
+    shotAlt:
+      "Fileverge's results for a backup check of a Documents folder. The verdict reads: the backup does not match the original, 1 file could not be compared, 3 different, 6 missing from the backup. Below are status filters with counts and a table of every file with its status, sizes, dates and the reason for its status.",
+    problem:
+      "Copying files is easy; knowing the copy is complete is not. A backup drive can be missing everything added since last month, a copy can stop halfway through a large video, and a file another program had open may not have been copied at all. Names, sizes and dates can all look right while the contents are wrong.",
+    approach:
+      "Fileverge reads both copies of every file that could be the same and compares their SHA-256 hashes, and calls a file identical only when that check succeeded. Everything else gets a status and a reason you can read: different, missing on one side, or unable to compare because of a permission, a lock, a deletion or a change mid-read, caught by checking each file's size and modification time against the scan before and after it is hashed. The engine is a Rust crate with no Tauri dependency, and every sentence explaining a result is written in one place, so an exported report says what the screen said. The React interface only displays and coordinates: the results table and the text diff are virtualised and fetch only the rows they show, and the file system, the clipboard and the shell are reachable only through a small set of Rust commands. Nothing in either location is ever written to, and there is no account, no server and no telemetry.",
+    outcome:
+      "Released as version 0.1.0 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. In a stress run it compared 100,000 files and 5 GB in 4.3 seconds with 208 MB of memory, on a warm cache. 89 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux on every push.",
+  },
+  {
+    /**
      * Renamed from FinPulse, and rewritten rather than retitled: the MySQL
      * coursework app became a PostgreSQL one with its own PDF engine, its own
      * SMTP client and a test suite. The old repository URL redirects here.
