@@ -169,7 +169,8 @@ export const featured: Project[] = [
     title: "RIPHours",
     kind: "Chrome extension",
     year: "2025",
-    summary: `A time tracker that makes no network requests, so your browsing history stays on your machine. ${storeFigure("riphours")}.`,
+    summary: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${storeFigure("riphours")}.`,
+    metaDescription: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${chromeStore.riphours.installs} installs.`,
     figureNote: storeNote,
     stack: ["JavaScript", "Chrome APIs", "Storage Sync"],
     role: "Solo developer",
@@ -223,7 +224,7 @@ export const featured: Project[] = [
     kind: "Hackathon build",
     year: "2026",
     summary:
-      "Plays NASA's Earth imagery as live sound, so ocean heat and rain can be explored by ear, by keyboard, or in braille.",
+      "Plays NASA's ocean temperature and rainfall imagery as live sound, so people who cannot see the maps can explore them by ear, by keyboard or in braille.",
     stack: ["Next.js", "TypeScript", "Web Audio", "TanStack Router"],
     role: "Interface and accessibility",
     team: true,
@@ -254,7 +255,8 @@ export const featured: Project[] = [
     title: "TabSaver",
     kind: "Chrome extension",
     year: "2025",
-    summary: `Restores a whole working session, tab groups intact, in one click. ${storeFigure("tabsaver")}.`,
+    summary: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${storeFigure("tabsaver")}.`,
+    metaDescription: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${chromeStore.tabsaver.installs} installs.`,
     figureNote: storeNote,
     stack: ["JavaScript", "Chrome APIs"],
     role: "Solo developer",
@@ -282,7 +284,7 @@ export const featured: Project[] = [
     kind: "Inventory system",
     year: "2026",
     summary:
-      "Inventory where every unit on hand traces back to a ledger line the database guards, with an assistant that can read the stock but never change it.",
+      "An inventory app where every stock change is a ledger line the database guards, with an AI assistant that can read the stock but never change it.",
     stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "Workers AI"],
     role: "Solo developer",
     flow: [
@@ -317,7 +319,7 @@ export const featured: Project[] = [
     kind: "Handwriting to font",
     year: "2026",
     summary:
-      "Turns your handwriting into a Bangla and English font, with vowel signs, reph and conjuncts placed correctly.",
+      "Turns handwriting, drawn in the browser or a photographed template, into a Bangla and English font that shapes vowel signs and conjuncts correctly.",
     stack: ["Python", "FastAPI", "Next.js", "HarfBuzz", "fontTools", "OpenCV"],
     role: "Solo developer",
     flow: [
@@ -354,7 +356,7 @@ export const featured: Project[] = [
     kind: "Desktop app",
     year: "2026",
     summary:
-      "A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it back up without starting over.",
+      "A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it up without rebuilding the context.",
     stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
     role: "Solo developer",
     flow: [
@@ -390,7 +392,7 @@ export const featured: Project[] = [
     kind: "Desktop app",
     year: "2026",
     summary:
-      "A desktop app for Windows and Linux that reads two folders or two files in full and tells you exactly what differs, and why.",
+      "A desktop app for Windows and Linux that checks whether a copy, such as a backup, really matches its original, and gives every difference a reason.",
     stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
     role: "Solo developer",
     flow: [
@@ -424,7 +426,7 @@ export const featured: Project[] = [
     kind: "Personal finance app",
     year: "2026",
     summary:
-      "A ledger for income, budgets and savings goals that never asks for a bank login.",
+      "Budgets and savings goals without a bank login, with budgets that show what is left per day against the same day last month.",
     stack: ["PHP 8", "PostgreSQL", "Chart.js", "Docker"],
     role: "Solo developer",
     flow: [
@@ -501,7 +503,7 @@ export const featured: Project[] = [
     kind: "Hackathon build",
     year: "2026",
     summary:
-      "A robot arm you drive in the browser, six different ways, through one motion pipeline.",
+      "Lets a robotics team test a motion change on a 3D arm in the browser, driven six ways through one safety-gated pipeline, before it reaches real hardware.",
     stack: ["Next.js", "Three.js", "TypeScript", "Zustand", "Gemini API"],
     role: "Lead developer",
     team: true,
@@ -543,7 +545,7 @@ export const featured: Project[] = [
     kind: "Hackathon build",
     year: "2026",
     summary:
-      "Turns a campus operator's plain-English notes into the cheapest 24-hour power plan that provably breaks no rules.",
+      "Turns a campus operator's plain-English notes into the cheapest 24-hour power plan that breaks no rules.",
     stack: ["Bun", "TypeScript", "Gemini API", "HiGHS", "Zod"],
     role: "Interpreter and guardrails",
     team: true,
