@@ -1208,7 +1208,7 @@ export const competitions: { result: string; event: string; period: string; note
     result: "First runner-up",
     event: "NASA Space Apps Challenge 2026, Chattogram",
     period: "2026",
-    note: "Team PTSD. Built Bloop, which plays NASA's Earth imagery as live sound for people who cannot see it.",
+    note: "Team PTSD. Our entry, Bloop, plays NASA's ocean temperature and rainfall imagery as live sound, so people who cannot see the maps can explore them. I owned the interface and accessibility.",
     receipts: [
       { label: "Bloop's case study", to: "/work/bloop" },
       { label: "Bloop, live", href: "https://bloop-ptsd.pages.dev/" },
@@ -1240,7 +1240,7 @@ export const competitions: { result: string; event: string; period: string; note
     result: "Finalist",
     event: "IUT Techathon",
     period: "2026",
-    note: "Built Greenlight, a robot arm driven from the browser six ways through one motion pipeline.",
+    note: "Team PTSD. Greenlight lets a robotics team test a motion change on a 3D arm in the browser before it reaches real hardware. I was the lead developer and wrote all of the software.",
     receipts: [
       { label: "Greenlight's case study", to: "/work/greenlight" },
       { label: "Certificate", to: "/certificates#iut-techathon-2026" },
