@@ -1,4 +1,4 @@
-<p><img src="docs/banner.svg" width="100%" alt="Samonwita Sarker, on an orange band, over the line: I build software that ships, and I research how to make a model's predictions explainable."></p>
+<p><img src="docs/banner.svg" width="100%" alt="Samonwita Sarker, on an orange band, over the line: I build LLM-backed products end to end, and I research how to make a model's predictions explainable."></p>
 
 # Hi, I'm Samonwita.
 

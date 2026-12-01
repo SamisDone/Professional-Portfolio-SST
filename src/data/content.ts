@@ -45,7 +45,7 @@ export const profile = {
   workMode: "Remote, or on site after graduating in 2027",
   // Hero subtext. Kept under 20 words so the hero always fits one viewport.
   positioning:
-    "I build software that ships, and I research how to make a model's predictions explainable.",
+    "I build LLM-backed products end to end, and I research how to make a model's predictions explainable.",
 };
 
 /**
