@@ -58,7 +58,7 @@ export const WORK_FILTERS: { key: string; label: string; test: (p: Project) => b
   {
     key: "ai-ml",
     label: "AI and ML",
-    test: (p) => any(p, ["Gemini API", "Claude API", "Workers AI", "PyTorch", "YOLO11-OBB", "TFLite", "RAG"]),
+    test: (p) => any(p, ["Gemini API", "Claude API", "Workers AI", "PyTorch", "TensorFlow", "scikit-learn", "YOLO11-OBB", "TFLite", "RAG"]),
   },
   { key: "hackathon", label: "Hackathon builds", test: (p) => p.kind === "Hackathon build" },
 ];

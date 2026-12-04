@@ -193,7 +193,7 @@ export const featured: Project[] = [
     year: "2025",
     summary:
       "A bilingual site for a Montreal exterior design firm. My first paid engagement.",
-    stack: ["Next.js", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     role: "Frontend developer, freelance",
     repo: "https://github.com/SamisDone/Pierra",
     live: "https://pierrafinal.vercel.app/",
@@ -203,7 +203,7 @@ export const featured: Project[] = [
     problem:
       "The firm sells into a market where English and French customers are equally common, so a translated afterthought would have quietly cost them half their audience.",
     approach:
-      "Both languages are first class. Copy is lifted into a shared layer keyed by locale rather than duplicated per page, so the gallery, the testimonial carousel and the booking form all stay in step when either language changes.",
+      "One scrolling page, French by default with English one click away. Almost every string lives in one typed English dictionary, so a missing string is a type error rather than a blank space. French comes in two layers: Google Translate in the browser, and hand-written overrides deep-merged on top wherever the wording matters, such as the tagline and the service names.",
     outcome:
       "Delivered end to end in both languages, from brief to deployed site. My first paid engagement.",
   },
@@ -456,7 +456,7 @@ export const featured: Project[] = [
     year: "2025",
     summary:
       "A resume builder with live preview and in-browser PDF export. No account, no upload.",
-    stack: ["React", "Tailwind CSS", "React Router"],
+    stack: ["React", "Tailwind CSS", "React Router", "react-pdf"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/ResumeForge",
     live: "https://resumeforge-sam.netlify.app/",
@@ -464,10 +464,10 @@ export const featured: Project[] = [
     shot: "/shots/resumeforge.jpg",
     shotAlt: "The ResumeForge landing page for a free browser-based resume builder.",
     problem:
-      "Most free resume builders make you sign up before you can see what your resume will look like, then watermark the export.",
+      "Most online resume builders ask for an account before you can download anything, and some keep your work history on their servers.",
     approach:
-      "Editing and preview render from the same state, so the page you are looking at is the page you get. Export runs entirely in the browser, which means no account, no upload, and no copy of your resume sitting on someone else's server.",
-    outcome: "Deployed and free to use, with no sign-up in the way.",
+      "Six sections, one step at a time, with a live preview beside the form. Editing and preview render from the same state, and each of the three templates has a matching PDF layout drawn with react-pdf, so the download is real text that looks like the preview. Work is saved to local storage as you type and the PDF is built on your machine: no account, no upload, and no copy of your resume on someone else's server.",
+    outcome: "Deployed and free to use, with no sign-up in the way. Released under the MIT License.",
   },
   {
     slug: "medihub",
@@ -476,8 +476,13 @@ export const featured: Project[] = [
     year: "2026",
     summary:
       "Hospital management with Gemini-written summaries of medical reports and three separate roles.",
-    stack: ["React", "Node.js", "Firebase", "Gemini API"],
+    stack: ["React", "Node.js", "Firebase", "Supabase", "Gemini API"],
     role: "Full-stack developer",
+    team: true,
+    // 16 of the 19 commits are hers; the teammate's three set up Firebase
+    // and the first dashboards.
+    myPart:
+      "16 of the 19 commits are mine: Gemini 2.5 support with fallback between models, moving the AI proxy to a Vercel serverless function for deployment, payment fixes, and the codebase guide.",
     flow: [
       "Sign-in through Firebase Auth",
       "Session resolves to admin, doctor or patient",
@@ -493,7 +498,7 @@ export const featured: Project[] = [
     problem:
       "Admins, doctors and patients all need the same hospital records, but each should see a different slice of them. And a medical report is written for specialists, so a patient reading their own, or a doctor going through a new patient's history, has to wade through the whole document to find what matters.",
     approach:
-      "Every session resolves through Firebase Auth to one of three roles, and the role decides both the route tree the user gets and the reads they are allowed to make. An uploaded report goes to the Gemini API with a structured prompt that returns its key findings, test results and recommendations, so patients and doctors read a short summary before the full record.",
+      "Every session resolves through Firebase Auth to one of three roles, and the role decides both the route tree the user gets and the reads they are allowed to make. An uploaded report goes to the Gemini API with a structured prompt that returns its key findings, results against their reference ranges and recommendations, so patients and doctors read a short summary before the full record. Models are tried in order, so one being unavailable does not break the feature, and a server-side proxy is the fallback after that.",
     outcome:
       "Deployed and publicly reachable, with the full role-separated flow working end to end.",
   },
@@ -700,16 +705,18 @@ export const notable: Project[] = [
       { value: "79%", label: "Accuracy" },
       { value: "0.97", label: "ROC AUC" },
       { value: "0.75", label: "Macro F1" },
-      { value: "~11M", label: "Parameters" },
+      { value: "0.97", label: "Incident recall" },
     ],
-    // All four are in the README's results table and its first paragraph.
+    // All four are in the README's results section. It no longer gives a
+    // parameter count: the notebook's prose claimed 11 million beside a ROC
+    // AUC of 0.99 that the measured run does not show.
     figuresSource: { href: "https://github.com/SamisDone/Violence-Detection#readme", label: "Results in the README" },
     problem:
       "Anomaly detection on surveillance footage usually means a model too heavy to run anywhere near the camera, so the video has to travel to the compute instead.",
     approach:
-      "MobileNetV2 handles the spatial features and an LSTM handles the temporal ones, which keeps the whole network to roughly 11 million parameters. Trained on the UCF-Crime dataset across 14 classes, from abuse and arson through to normal video.",
+      "32 frames from each clip go through MobileNetV2 for the spatial features, and an LSTM over the sequence models how they change, which keeps the network small enough for constrained hardware. Trained on the UCF-Crime dataset across 14 classes, from abuse and arson through to normal video. Normal clips outnumber every other class about five to one, so the loss is weighted by inverse class frequency.",
     outcome:
-      "79 percent accuracy, 0.97 ROC AUC and a 0.75 macro F1, at a size that suits real-time deployment on constrained devices.",
+      "79 percent accuracy and a 0.75 macro F1 across 14 classes, and 0.97 ROC AUC for normal against any incident. As a detector it flagged 392 of 404 incident clips; its weaker side is false alarms, 110 of 375 normal clips.",
   },
 ];
 
@@ -723,17 +730,20 @@ export const otherWork: Project[] = [
     title: "StockMaster",
     kind: "Inventory tracker",
     year: "2025",
-    summary: "Real-time stock auditing on one centralized store, so every view agrees.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    role: "Full-stack developer",
+    summary:
+      "An inventory dashboard for a small shop: products, suppliers, stock levels, orders and analytics, running entirely in the browser.",
+    stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
+    // The README credits three students; the commits are a single upload.
+    role: "Developer, in a team of three",
+    team: true,
     repo: "https://github.com/SamisDone/StockMaster",
     shot: "/shots/stockmaster.jpg",
     shotAlt: "The StockMaster landing page for its inventory management system.",
     problem:
-      "Stock audits run from spreadsheets drift the moment two people count at once, and the disagreement surfaces weeks later when it is expensive to reconcile.",
+      "A small shop needs to know what is running low, what has been ordered and what is actually selling, and a spreadsheet answers each of those on a different tab.",
     approach:
-      "Counts live in one centralized store rather than in per-screen local state, and the UI is assembled from a small typed component set, which is what keeps a new audit screen cheap to add.",
-    outcome: "Working application with the component library and state layer built out.",
+      "A service layer reads and writes each kind of record in local storage, and one Zustand store per feature shares the result with every page, so the dashboard, the analytics and the tables always show the same numbers. Moving to a real backend means replacing the services; the stores and pages would not change. Revenue and best sellers count completed sale orders only, so purchases and cancelled orders do not inflate them.",
+    outcome: "Working in the browser with no backend: low-stock alerts, purchase and sale orders, supplier reviews, six months of revenue, and admin and user roles.",
   },
   {
     slug: "kandesk",
@@ -749,7 +759,7 @@ export const otherWork: Project[] = [
     problem:
       "Most Kanban demos stop at dragging a card between three columns and skip everything that makes one usable past the first day.",
     approach:
-      "Three columns with counts, create, edit and delete with confirmation, colour-coded priority that can be filtered across every column at once, and routing that keeps the board behind an auth check.",
+      "Three columns with counts, create, edit, move and delete with confirmation, colour-coded priority that can be filtered across every column at once, search, and light and dark themes. The board is a reducer over five actions, saved to local storage, and routing keeps it behind a sign-in check; the sign-in is a mock, so the app runs without a server.",
     outcome: "Working board with the full task lifecycle and protected routing in place.",
   },
   {
@@ -757,7 +767,7 @@ export const otherWork: Project[] = [
     title: "SortnPlay",
     kind: "Algorithm visualizer",
     year: "2024",
-    summary: "Merge, Quick and Bubble sort running on the same input, side by side.",
+    summary: "Eight sorting algorithms animated one comparison and swap at a time, with live counts and their complexity.",
     stack: ["Vanilla JS"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/Sorting-Algorithm-Simulator",
@@ -768,8 +778,8 @@ export const otherWork: Project[] = [
     problem:
       "Sorting complexity is taught as a table of Big-O values, which gives you the answer without ever showing the behaviour behind it.",
     approach:
-      "No framework and no animation library, so every comparison and swap is a deliberate DOM write on a timed loop. Running all three over the same input makes the difference in their access patterns the thing you actually watch.",
-    outcome: "Deployed and open to try in a browser.",
+      "No framework and no animation library. Each algorithm, from bubble sort to counting and radix sort, is an async function that recolours the bars and awaits a short sleep before every comparison and swap, which is what turns an ordinary sort into an animation. Speed, array size and pause are controls, and counters show the comparisons, swaps and elapsed time beside the algorithm's best, average and worst case.",
+    outcome: "Deployed and open to try in a browser, with eight algorithms.",
   },
   {
     slug: "pixelart",
@@ -796,7 +806,7 @@ export const otherWork: Project[] = [
     kind: "Browser game",
     year: "2026",
     summary:
-      "Hangman on a programming word list, with the figure drawn a stroke at a time.",
+      "Hangman on nearly 700 words in 25 categories, with the figure drawn a stroke at a time.",
     stack: ["JavaScript", "Local storage"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/HangMan",
@@ -807,8 +817,8 @@ export const otherWork: Project[] = [
     problem:
       "A guessing game gives away nothing about how close you are to losing unless the state is visible at a glance.",
     approach:
-      "The figure is drawn one stroke per wrong guess, so the remaining margin is the picture rather than a counter. Guesses come from the on-screen keyboard or the physical one, there is a hint for when a word stalls, and the running record persists in local storage.",
-    outcome: "Deployed and playable, on a programming and technology word list.",
+      "The figure is drawn one stroke per wrong guess, so the remaining margin is the picture rather than a counter. Guesses come from the on-screen keyboard or the physical one, there is a hint for when a word stalls, and the win and loss count persists in local storage.",
+    outcome: "Deployed and playable, on 697 words in 25 categories, from animals to space.",
   },
   {
     slug: "glitch",
@@ -817,7 +827,7 @@ export const otherWork: Project[] = [
     year: "2026",
     summary:
       "A cyberpunk typing game: fix corrupted terminal commands before the clock runs out.",
-    stack: ["JavaScript", "Local storage"],
+    stack: ["React", "JavaScript", "Local storage"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/GLITCH-BREACH",
     live: "https://glitch-breach-sam.netlify.app/",
@@ -827,8 +837,8 @@ export const otherWork: Project[] = [
     problem:
       "Typing games mostly test speed on ordinary prose. Almost none of them make you read what you are typing closely enough to spot what is wrong with it.",
     approach:
-      "Sixty-odd corrupted shell commands, and the player has to type the corrected version before the timer runs out. Three difficulty levels change the clock rather than the words, a combo multiplier rewards streaks, and answering faster scores higher, so speed and accuracy are both worth something.",
-    outcome: "Deployed and playable, with a leaderboard and three lives per run.",
+      "105 corrupted terminal commands, 35 per difficulty level, and the player has to type the corrected version before the timer runs out. Harder levels have longer commands, more time and a higher multiplier, a streak bonus rewards runs of correct answers, and seconds left add to the score, so speed and accuracy are both worth something.",
+    outcome: "Deployed and playable, with three lives per run and a top-ten leaderboard kept in the browser.",
   },
   {
     slug: "task-scheduling",
@@ -837,14 +847,14 @@ export const otherWork: Project[] = [
     year: "2026",
     summary:
       "Traditional CPU schedulers benchmarked against learned ones on the same simulated workload.",
-    stack: ["Python", "PyTorch", "Jupyter"],
+    stack: ["Python", "scikit-learn", "TensorFlow", "Jupyter"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/Task-Scheduling-using-Traditional-ML-DL-DRL",
     problem:
       "Learned schedulers are usually reported against their own baselines, which makes it hard to tell whether they beat first-come-first-served by a margin worth the complexity.",
     approach:
-      "A simulated multi-tasking environment runs FCFS, shortest job first and shortest remaining time first alongside machine learning, deep learning and deep reinforcement learning approaches, all measured on the same average waiting time and turnaround time.",
-    outcome: "A like-for-like comparison across every paradigm on one workload.",
+      "Six classic algorithms, from FCFS and shortest remaining time first to round robin and preemptive priority, run on simulated workloads. A Random Forest, an SVM and a Keras network learn to pick the best algorithm for a workload from six features, and a DQN agent picks the next task directly. All nine are measured on average waiting time over the same 300 fresh workloads.",
+    outcome: "Shortest remaining time first stayed the scheduler to beat. The learned selectors tied with it, because it is the best choice in 165 of 200 test workloads and they learned to almost always pick it, and the DQN agent did not learn a useful policy in 200 episodes.",
   },
   {
     slug: "page-replacement",
@@ -858,39 +868,39 @@ export const otherWork: Project[] = [
     problem:
       "Page replacement is taught as three rules and a hit-rate table, which hides how differently the policies behave on the same reference string.",
     approach:
-      "Each policy implemented from scratch in C++ and run over shared reference strings so the fault counts can be compared directly.",
-    outcome: "Runnable comparison of the standard replacement policies.",
+      "Each policy is its own C++ program that prints the frames after every reference and marks each hit or fault. LRU keeps a linked list in order of use with a hash map into it, so each reference is O(1). Optimal needs to know the future, so it is there as the lower bound.",
+    outcome: "On the textbook reference string with three frames: 15 faults for FIFO, 12 for LRU and 9 for optimal.",
   },
   {
     slug: "roundrobin",
     title: "Adaptive Round Robin",
     kind: "OS scheduling simulator",
     year: "2025",
-    summary: "A priority-aware scheduler where the quantum adapts instead of staying fixed.",
-    stack: ["C++", "React"],
-    role: "Systems programmer",
+    summary: "A round robin scheduler that picks the next process by remaining time and waiting time, compared with six classic schedulers.",
+    stack: ["C++"],
+    role: "Solo developer",
     repo: "https://github.com/SamisDone/Adaptive-Priority-Round-Robin",
     problem:
       "Round robin is easy to state and hard to feel. A fixed quantum punishes short jobs, and a table of numbers does not show you why.",
     approach:
-      "Implemented the adaptive variant in C++, then drove a live process queue from the simulation so the starvation and turnaround trade-offs are visible while they happen.",
-    outcome: "Runnable simulator pairing the scheduling core with a visual front end.",
+      "A command-line simulator in C++ with seven algorithms, or all of them on the same input, each printing a Gantt chart and response, waiting and turnaround times. The adaptive variant keeps round robin's quantum but recalculates a priority before every slice, one over the remaining time plus a tenth of the time spent waiting, so short jobs finish quickly and long ones still age their way to the front.",
+    outcome: "On the worked example it cut average waiting time by about 28% against plain round robin, keeping a response time close to it.",
   },
   {
     slug: "microops",
     title: "Microops",
     kind: "Hackathon build",
     year: "2025",
-    summary: "A full-stack MVP taken end to end inside a 24 hour deadline.",
-    stack: ["REST API", "React"],
+    summary: "A slow file download API given S3 storage, CI/CD and observability inside a 24 hour hackathon.",
+    stack: ["Hono", "MinIO", "Docker", "OpenTelemetry", "React"],
     role: "Team build",
     team: true,
     repo: "https://github.com/SamisDone/Microops-Hackathon",
     problem:
-      "A 24 hour hackathon rewards scope control more than it rewards code. The failure mode is a beautiful half of a product.",
+      "The starting point was a download API whose requests take from 10 seconds to over two minutes, longer than Cloudflare, nginx or a load balancer will hold a request open.",
     approach:
-      "Cut the feature set to the one path that had to work, then built the API and the client against it in parallel so integration was continuous instead of a panic in the last hour.",
-    outcome: "Complete working MVP submitted inside the deadline.",
+      "MinIO as self-hosted S3 storage, a GitHub Actions pipeline that lints, runs the end-to-end tests and builds the Docker image, and OpenTelemetry traces to Jaeger, Sentry error tracking, Prometheus and Grafana, and a React dashboard. For the long downloads, a design that returns a job ID at once, queues the work for workers, streams progress back and hands out a presigned URL when the file is ready.",
+    outcome: "Three of the four challenges built and the fourth designed, in 24 hours. Finalists at the Micro-Ops Hackathon, CUET CSE Fest 2025.",
   },
   {
     slug: "ems",
@@ -940,14 +950,14 @@ export const otherWork: Project[] = [
     kind: "Tournament tool",
     year: "2025",
     summary:
-      "A Bangla scoresheet for parliamentary debate that totals the round and exports it as a PDF.",
+      "A Bangla adjudicator's marksheet for parliamentary debate that exports the round as an A4 PDF.",
     stack: ["HTML", "JavaScript", "html2pdf"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/Debate-Marksheet-Bangla",
     problem:
       "Inter-departmental rounds are scored on paper, and the adjudicator adds the columns by hand between speeches while the next speaker is already standing up.",
     approach:
-      "One self-contained HTML file, in Bangla, laid out the way the format actually runs: government and opposition, prime minister through whip, the rebuttal round, with totals computed as marks are entered. It exports the finished sheet to PDF, so the record survives the evening without anyone photographing a piece of paper.",
+      "One HTML file, in Bangla with English alongside, laid out the way the format actually runs: government and opposition, prime minister through whip, the reply speeches, the result and the adjudicators' sign-off. It exports the finished sheet to an A4 PDF, so the record survives the evening without anyone photographing a piece of paper.",
     outcome:
       "Used for inter-departmental rounds. One file, no build step, no install, which is what makes it usable by whoever is adjudicating.",
   },
@@ -957,16 +967,16 @@ export const otherWork: Project[] = [
     kind: "Data engineering",
     year: "2026",
     summary:
-      "An SSIS package that moves and cleans the data, and an SSRS report that reads the result.",
+      "An SSIS package that copies a customer table into a backup database, and an SSRS report that lists the customers.",
     stack: ["SSIS", "SSRS", "SQL Server"],
     role: "Solo developer",
     repo: "https://github.com/SamisDone/SSIS-SSRS-ETL-Reporting",
     problem:
-      "Reporting built straight on top of an operational database is reporting that breaks whenever the operational schema moves, and that competes with the application for the same rows.",
+      "A small Microsoft BI exercise: move a table between two SQL Server databases with Integration Services, and report on it with Reporting Services.",
     approach:
-      "The extract, transform and load runs as an Integration Services package, so the shaping happens once on a schedule rather than inside every query. The Reporting Services report reads what the package produced, which keeps the report's definition of a figure in one place instead of in each person's spreadsheet.",
+      "One data flow task with an ADO.NET source and destination copies the customer table from one database into a backup table in another, column for column, with bulk insert where possible. The report reads the customers through a shared data source and lists one row per customer.",
     outcome:
-      "Working package and report, built against SQL Server.",
+      "Working package and report in two Visual Studio projects, built against SQL Server.",
   },
 ];
 

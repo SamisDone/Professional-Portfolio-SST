@@ -279,7 +279,7 @@
    * it sits 1184px wide on a case study and 300px wide in the /work frame.
    * Two by two until it has 36rem, four across after. The figure keeps
    * 2.5rem where the cell has room for it and steps down with the panel
-   * where it does not, so "~11M" never runs into the cell beside it.
+   * where it does not, so a figure never runs into the cell beside it.
    */
   .figures {
     container-type: inline-size;
