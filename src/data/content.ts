@@ -347,7 +347,7 @@ export const featured: Project[] = [
     /**
      * A desktop app, so there is no page to capture: the shot is the
      * README's own screenshot of the running app, cropped to 16:10 from the
-     * top. All 37 commits are hers. The 89 tests are the #[test] functions in
+     * top. All 44 commits are hers. The 94 tests are the #[test] functions in
      * src-tauri/src, which the release workflow runs, with clippy, before it
      * builds the installers.
      */
@@ -360,7 +360,7 @@ export const featured: Project[] = [
     stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
     role: "Solo developer",
     flow: [
-      "Ctrl+Shift+P brings Parked forward from any app, and Ctrl+N parks a task",
+      "Ctrl+Alt+Shift+P brings Parked forward from any app, and Ctrl+N parks a task",
       "A title, where you stopped, what's next, and the files, folders and links you had open",
       "The React interface calls a typed Rust command, which validates the input first",
       "One local SQLite database, with versioned migrations; files are kept as references, never copies",
@@ -375,9 +375,9 @@ export const featured: Project[] = [
     problem:
       "Work rarely finishes in one sitting, and stopping is the easy part. Starting again means remembering what you were doing, finding the files and pages you had open, and working out what you had already ruled out. People patch this together with sticky notes and forty browser tabs, because a task manager asks for more structure than an interruption deserves.",
     approach:
-      "Parked captures only the stopping point: a note on where you are, the very next thing to do, and the files, folders and links you need. It is a Tauri 2 app, a React interface over a Rust core, and the interface never touches the database: every read and write goes through a typed Rust command that validates it first. Tasks live in one local SQLite database whose schema is versioned and migrated in place, and an older Parked refuses to open a database written by a newer one rather than risk damaging it. It keeps references to your files and never moves, copies or deletes them. It waits in the system tray behind a global shortcut, and where Linux cannot do something, such as a global shortcut under Wayland, Settings says so instead of showing an option that does nothing. There is no account, no server and no telemetry, and it works offline.",
+      "Parked captures only the stopping point: a note on where you are, the very next thing to do, and the files, folders and links you need. It is a Tauri 2 app, a React interface over a Rust core, and the interface never touches the database: every read and write goes through a typed Rust command that validates it first. Tasks live in one local SQLite database whose schema is versioned and migrated in place, and an older Parked refuses to open a database written by a newer one rather than risk damaging it. It keeps references to your files and never moves, copies or deletes them. It waits in the system tray behind a global shortcut, Ctrl+Alt+Shift+P by default, because a global shortcut takes its keys from every app and Ctrl+Shift+P is VS Code's command palette. Where Linux cannot do something, such as a global shortcut under Wayland, Settings says so instead of showing an option that does nothing. There is no account, no server and no telemetry, and it works offline.",
     outcome:
-      "Released as version 0.2.0 for Windows 10 and 11 (a setup program and an MSI) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. Pushing a version tag runs clippy with warnings as errors and 89 Rust tests, then builds every installer on GitHub Actions.",
+      "Released as version 0.2.2 for Windows 10 and 11 (a setup program and an MSI) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. Pushing a version tag runs clippy with warnings as errors and 94 Rust tests, then builds every installer on GitHub Actions.",
   },
   {
     /**
