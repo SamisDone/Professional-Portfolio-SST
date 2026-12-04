@@ -211,7 +211,8 @@ export const featured: Project[] = [
     /**
      * NASA Space Apps Challenge 2026, challenge 14 (Earth Information
      * Jukebox), as Team PTSD. The repository is PratikDev's, but by commits
-     * the work is mostly hers: 273 of the 733, the most on the team. The
+     * the largest share is hers: 273, the most on the team (the total keeps
+     * growing with a data bot's daily refreshes). The
      * team plan (docs/TEAM_BUILD_PLAN.md) splits it into four lanes, and she
      * owned L3, Interface and Accessibility; her commits are scoped L3, i18n,
      * low-vision, turntable and a11y. The sound engine (L2) is PratikDev's,
@@ -565,7 +566,7 @@ export const featured: Project[] = [
       "Totals recomputed from the hourly plan, never carried over",
     ],
     repo: "https://github.com/SamisDone/DimSum-BUP-CSE-Fest-Preli-Team-PTSD",
-    live: "https://dimsum.sarker-samonwita.workers.dev/",
+    live: "https://dimsum.web-applications.workers.dev/",
     liveLabel: "Open the console",
     shot: "/shots/dimsum.jpg",
     shotAlt:

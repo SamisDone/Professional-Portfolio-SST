@@ -59,7 +59,7 @@ const TARGETS = [
   { id: "hangman", url: "https://hangman-sam.netlify.app/" },
   { id: "glitch", url: "https://glitch-breach-sam.netlify.app/" },
   // A Cloudflare Worker since its Render service was suspended.
-  { id: "dimsum", url: "https://dimsum.sarker-samonwita.workers.dev/" },
+  { id: "dimsum", url: "https://dimsum.web-applications.workers.dev/" },
   // Render free tier: the first request can take ~30-60s to wake the service.
   { id: "sixpence", url: "https://sixpence.onrender.com/", wake: true },
   { id: "kakertheng", url: "https://kaker-theng-api.onrender.com/", wake: true },

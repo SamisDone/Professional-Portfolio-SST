@@ -613,7 +613,7 @@ Each of these was a real bug.
   answers 200 with its own "waking up" page while an instance starts.
   `capture-shots.mjs` waits that page out; a capture taken during it is a
   picture of Render. DimSum moved to a Cloudflare Worker
-  (dimsum.sarker-samonwita.workers.dev) after its Render service was
+  (dimsum.web-applications.workers.dev) after its Render service was
   suspended, so it answers at once and needs no wait.
 - **Tailwind emits `.relative` after `.absolute`,** so an element with both is
   `relative`.
