@@ -36,9 +36,9 @@ after I graduate.
 | **[Kaker Theng](https://samonwitasarker.pages.dev/work/kakertheng)** | Turns handwriting, drawn in the browser or a photographed template, into a Bangla and English font that shapes vowel signs and conjuncts correctly, because it keeps Noto Sans Bengali's shaping tables. A finished font renders 99.4% of the consonant clusters in 28 million words of Bangla Wikipedia. |
 | **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
 
-There are seventeen on the [work page](https://samonwitasarker.pages.dev/work),
+There are eighteen on the [work page](https://samonwitasarker.pages.dev/work),
 each with the problem, what I built, how it turned out and a link you can
-check, and [31 with their source](https://samonwitasarker.pages.dev/repositories).
+check, and [32 with their source](https://samonwitasarker.pages.dev/repositories).
 Every certificate I hold is on the [certificates page](https://samonwitasarker.pages.dev/certificates),
 as an image you can open full size.
 
