@@ -383,7 +383,7 @@ export const featured: Project[] = [
     /**
      * A desktop app, so there is no page to capture: the shot is the
      * README's own screenshot of the results screen, cropped to 16:10 from
-     * the top. All 21 commits are hers. The 89 tests are the #[test]
+     * the top. All 37 commits are hers. The 99 tests are the #[test]
      * functions in crates/engine and src-tauri/src, which CI runs on Windows
      * and Linux. The timing is the stress run recorded in docs/testing.md.
      */
@@ -411,9 +411,9 @@ export const featured: Project[] = [
     problem:
       "Copying files is easy; knowing the copy is complete is not. A backup drive can be missing everything added since last month, a copy can stop halfway through a large video, and a file another program had open may not have been copied at all. Names, sizes and dates can all look right while the contents are wrong.",
     approach:
-      "Fileverge reads both copies and calls a file identical only when their SHA-256 hashes match. Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder. The engine is a standalone Rust crate and the interface only displays its results. Every sentence explaining a result is written once, in the engine, so an exported report says what the screen said, and the results table and the text diff fetch only the rows they show. The file system, the clipboard and the shell are reachable only through a small set of Rust commands, and there is no account, no server and no telemetry.",
+      "Fileverge reads both copies and calls a file identical only when their SHA-256 hashes match. Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder. The engine is a standalone Rust crate and the interface only displays its results. Every sentence explaining a result is written once, in the engine, so an exported report says what the screen said, and the results table and the text diff fetch only the rows they show. The file system, the clipboard and the shell are reachable only through a small set of Rust commands. There is no account, no server and no telemetry: it goes online only to check for a new version, and only if the user allows it, and installs an update only after verifying its signature.",
     outcome:
-      "Released as version 0.1.0 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. In a stress run it compared 100,000 files (5 GB) in 4.3 seconds on a warm cache, using 208 MB of memory. 89 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux in CI.",
+      "Released as version 0.2.1 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site, and it installs its own signed updates. In a stress run it compared 100,000 files (5 GB) in 4.3 seconds on a warm cache, using 208 MB of memory. 99 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux in CI.",
   },
   {
     /**

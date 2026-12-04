@@ -189,8 +189,8 @@
           {\textbf{Fileverge: Folder Comparison Desktop App (Solo)} $|$ \emph{Rust, Tauri 2, React, SQLite}}{2026 $|$ \lnk{https://fileverge.pages.dev/}{Download} $|$ \lnk{https://github.com/SamisDone/Fileverge}{GitHub}}
           \resumeItemListStart
             \resumeItem{Checks whether a copy, such as a backup, really matches its original. Names, sizes and dates can look right while the contents are wrong, so it reads both copies and calls a file identical only when their \textbf{SHA-256} hashes match.}
-            \resumeItem{Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder.}
-            \resumeItem{The engine is a \textbf{standalone Rust crate} and the interface only displays its results. It compared \textbf{100k files (5 GB) in 4.3s} on a warm cache, using 208 MB of memory; \textbf{89 Rust tests} run on Windows and Linux in CI.}
+            \resumeItem{Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder, and installs only \textbf{signed updates}, checked for only with permission.}
+            \resumeItem{The engine is a \textbf{standalone Rust crate} and the interface only displays its results. It compared \textbf{100k files (5 GB) in 4.3s} on a warm cache, using 208 MB of memory; \textbf{99 Rust tests} run on Windows and Linux in CI.}
           \resumeItemListEnd
 
       \resumeProjectHeading
