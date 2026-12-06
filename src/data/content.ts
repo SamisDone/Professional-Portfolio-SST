@@ -310,6 +310,43 @@ export const featured: Project[] = [
   },
   {
     /**
+     * Done, and live since 2026-12-05. All 110 commits are hers. Every claim
+     * is from the repository: the README, DECISIONS.md, docs/BUILD_PLAN.md,
+     * docs/AI_PROMPTS.md (the validator and fix loop), docs/ATS_SCORING.md
+     * and docs/JOB_SOURCES.md. "About 130 companies" is the figure the live
+     * front page states. The test counts are from CI run 47595876682 on
+     * 2026-12-06: 591 Vitest tests and 69 Playwright tests passed.
+     */
+    slug: "ourjob",
+    title: "OurJob",
+    kind: "Job search app",
+    year: "2026",
+    summary:
+      "A free, self-hostable job search app: one master profile, a CV tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Gemini API", "Zod"],
+    role: "Solo developer",
+    flow: [
+      "A CV in LaTeX, PDF, Word or Markdown, a LinkedIn export, a GitHub profile and a portfolio merge into one master profile",
+      "Gemini parses a pasted job post into must-have and nice-to-have keywords",
+      "A deterministic matcher splits them into what the profile proves and what it lacks",
+      "Gemini rewrites the CV, and code checks every bullet against the profile items it cites",
+      "LaTeX to open in Overleaf, with an estimated ATS match that shows its working",
+    ],
+    repo: "https://github.com/SamisDone/OurJob",
+    live: "https://ourjob-kappa.vercel.app/",
+    liveLabel: "Try the demo",
+    shot: "/shots/ourjob.jpg",
+    shotAlt:
+      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored CV's estimated ATS match of 79 out of 100 with its required keywords counted.",
+    problem:
+      "Tailoring a CV to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
+    approach:
+      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the CV, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a CV goes to Google under its owner's account and the deployment pays nothing.",
+    outcome:
+      "Live, with a demo that needs no account: it tailors a made-up engineer's CV to any pasted job post. The daily search checks about 130 companies' own job boards. 591 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
+  },
+  {
+    /**
      * From the repository's own README and history: 24 of 24 commits are
      * hers. Every figure below is the README's: the 99.4% conjunct coverage
      * over 28.0 million words of Bangla Wikipedia, the one-hour deletion, and
@@ -587,44 +624,6 @@ export const featured: Project[] = [
  * link to.
  */
 export const notable: Project[] = [
-  {
-    /**
-     * In progress, and listed as such at the owner's direction (2026-12-05).
-     * All 47 commits are hers. Every claim is from the repository: the README,
-     * docs/PRD.md, docs/AI_PROMPTS.md (the validator and fix loop),
-     * docs/ATS_SCORING.md, and the adapters in src/lib/sources. The deployment
-     * admits only allowlisted Google accounts, so there is no live link.
-     */
-    slug: "ourjob",
-    title: "OurJob",
-    kind: "Job search app, in progress",
-    year: "2026",
-    summary:
-      "A self-hostable job search workspace: one master profile, a CV tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Gemini API", "Zod"],
-    role: "Solo developer",
-    flow: [
-      "A CV in LaTeX, PDF, Word or Markdown, a GitHub profile and a portfolio merge into one master profile",
-      "Gemini parses a pasted job post into must-have and nice-to-have keywords",
-      "A deterministic matcher splits them into what the profile proves and what it lacks",
-      "Gemini rewrites the CV, and code checks every bullet against the profile items it cites",
-      "LaTeX to open in Overleaf, with an estimated ATS match that shows its working",
-    ],
-    figures: [
-      { value: "4", label: "CV formats it reads" },
-      { value: "6", label: "Job sources" },
-      { value: "Daily", label: "Job feed run" },
-      { value: "3/5", label: "Build phases reached" },
-    ],
-    figuresSource: { href: "https://github.com/SamisDone/OurJob/blob/main/docs/BUILD_PLAN.md", label: "The build plan" },
-    repo: "https://github.com/SamisDone/OurJob",
-    problem:
-      "Tailoring a CV to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
-    approach:
-      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the CV, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run collects jobs from Greenhouse, Lever and Ashby boards and from Himalayas, Remotive and Jobicy, and scores each against the profile.",
-    outcome:
-      "In progress, in phase 3 of 5: profile import, tailoring and the ATS estimate work, and the daily job feed is being built. Lint, type checks, Vitest unit tests and Playwright end-to-end tests run in CI on every push. Sign-in is limited to the owner's Google account, so there is no public demo yet.",
-  },
   {
     /**
      * The repo is Huntrix_friction, after the team; the product is Unread, and

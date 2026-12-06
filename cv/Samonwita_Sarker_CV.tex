@@ -68,7 +68,9 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
+% No page break inside an entry's bullets, nor between its heading and them,
+% so an entry never starts on one page and ends on the next.
+\newcommand{\resumeItemListStart}{\begin{itemize}[beginpenalty=10000, midpenalty=10000, before={\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000}]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
 
 % A link shown as underlined text
@@ -161,6 +163,15 @@
             \resumeItem{Made every sale, receipt, return, write-off and count a signed line in an \textbf{append-only ledger}, with on hand only a cached total of it. The rules are \textbf{SQLite triggers}, so no app bug or hand-written query can get round them; a mistake is fixed by a reversing line, never an edit.}
             \resumeItem{Built \textbf{Ask}, a streamed LLM assistant that answers through \textbf{nine typed, read-only tools}: the model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app.}
             \resumeItem{\textbf{484 tests} run the real migrations, one for each ledger rule; every push to main migrates the database and deploys. Every screen works in English and Bangla.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{OurJob: Job Search App with CV Tailoring (Solo)} $|$ \emph{Next.js, PostgreSQL, Drizzle, Gemini API, Zod}}{2026 $|$ \lnk{https://ourjob-kappa.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/OurJob}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Tailors a CV to each pasted job post and lists fresh remote jobs every morning. Asked to tailor a CV, an LLM pastes the job's requirements in as experience you do not have, so here \textbf{the model writes and code decides}.}
+            \resumeItem{A deterministic matcher splits the job's keywords into what the profile proves and what it lacks. A \textbf{validator} checks every rewritten bullet against the profile items it cites: each number and tool must come from them, and a missing keyword may not appear. Failing bullets go back to Gemini twice, then fall back to the original wording; every LLM output is checked with Zod.}
+            \resumeItem{A daily \textbf{GitHub Actions} run reads about 130 companies' own job boards (Greenhouse, Lever, Ashby and three more) and remote job boards, keeps the last 7 days' posts open to where you live, and scores each against the profile. Each user brings their own Gemini key, stored encrypted.}
+            \resumeItem{A public demo needs no account. \textbf{591 unit and 69 end-to-end tests} run in CI on every push, and axe finds no WCAG 2.2 AA violations on any page.}
           \resumeItemListEnd
 
       \resumeProjectHeading

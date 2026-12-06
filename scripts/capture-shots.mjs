@@ -54,6 +54,9 @@ const TARGETS = [
   // The front page's first screen: the headline beside the receipt in which
   // the database refuses an UPDATE that would set on_hand by hand.
   { id: "stocktake", url: "https://stocktake.web-applications.workers.dev/" },
+  // The signed-out front page: what it does, beside a real tailored CV's
+  // estimated ATS match with its working shown.
+  { id: "ourjob", url: "https://ourjob-kappa.vercel.app/" },
   { id: "sortnplay", url: "https://sortnplay.netlify.app/" },
   { id: "pixelart", url: "https://pixelartweb.netlify.app/" },
   { id: "hangman", url: "https://hangman-sam.netlify.app/" },
