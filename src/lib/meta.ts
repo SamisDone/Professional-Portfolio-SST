@@ -97,7 +97,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   ),
   "/certificates": page(
     "Certificates",
-    "All 32 of my certificates as images: NASA Space Apps, hackathons and MUN, courses from freeCodeCamp, DataCamp and EDGE, and school olympiads and awards.",
+    "All 33 of my certificates as images: NASA Space Apps, hackathons and MUN, courses from freeCodeCamp, DataCamp and EDGE, and school olympiads and awards.",
   ),
   "/privacy": page(
     "Privacy",

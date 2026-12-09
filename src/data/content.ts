@@ -1260,7 +1260,7 @@ export const competitions: { result: string; event: string; period: string; note
     receipts: [
       { label: "Bloop's case study", to: "/work/bloop" },
       { label: "Bloop, live", href: "https://bloop-ptsd.pages.dev/" },
-      { label: "Certificate", to: "/certificates#nasa-space-apps-2026" },
+      { label: "Certificate", to: "/certificates#nasa-space-apps-chattogram-2026" },
     ],
   },
   {
@@ -1374,7 +1374,8 @@ export const certificates: Certificate[] = [
   { slug: "ieee-cuet-cv-webinar", group: "course", title: "Level Up Your Skill: CV Making and Social Communication", issuer: "IEEE CUET Student Branch", date: "Dec 2024", note: "Webinar, certificate of appreciation." },
 
   // Competitions and events, newest first.
-  { slug: "nasa-space-apps-2026", group: "event", title: "NASA Space Apps Challenge 2026", issuer: "NASA", date: "14 to 15 Nov 2026", note: "Galactic Problem Solver. Team PTSD, first runner-up in Chattogram with Bloop." },
+  { slug: "nasa-space-apps-chattogram-2026", group: "event", title: "First runner-up, NASA Space Apps Chattogram 2026", issuer: "NASA Space Apps Chattogram", date: "13 to 14 Nov 2026", note: "Certificate of achievement, as Team PTSD with Bloop." },
+  { slug: "nasa-space-apps-2026", group: "event", title: "NASA Space Apps Challenge 2026", issuer: "NASA", date: "14 to 15 Nov 2026", note: "Galactic Problem Solver, for taking part as Team PTSD with Bloop." },
   { slug: "cuetmunc-talk-like-a-pro-2026", group: "event", title: "Talk Like a Pro 2026, Director of DISEC", issuer: "CUET MUN Club", date: "2026", note: "Certificate of recognition for directing the Disarmament and International Security Committee." },
   { slug: "iut-techathon-2026", group: "event", title: "Techathon Nationals and Rover Summit 2026", issuer: "IUT Robotics Society", date: "10 to 11 Jul 2026", note: "Finalist, as Team PTSD in the Techathon segment, with Greenlight. Certificate of participation." },
   { slug: "sciblitz-ai-hackathon-2026", group: "event", title: "AI Hackathon, SciBlitz 2.0", issuer: "IEEE CUET Student Branch with SheSTEM", date: "2026", note: "Finalist, as Team PTSD, with KilnWatch. Certificate of achievement." },

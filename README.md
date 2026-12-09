@@ -153,7 +153,7 @@ or an email to [sarker.samonwita@gmail.com](mailto:sarker.samonwita@gmail.com).
 | `/activities` | Leadership roles, competitions (each placing linked to its certificate) and courses |
 | `/contact` | Email, profiles and a contact form |
 | `/repositories` | Every project in one table with source and live links, including work on other people's repositories |
-| `/certificates` | All 32 certificates as images in three groups (courses, competitions and events, school), each opening full size; the paper ones scanned from photographs |
+| `/certificates` | All 33 certificates as images in three groups (courses, competitions and events, school), each opening full size; the paper ones scanned from photographs |
 | `/privacy` | What the site stores and sends, and who hosts it |
 
 The seven in `ROUTES` are a reading sequence, numbered 01 to 07: the file tabs
