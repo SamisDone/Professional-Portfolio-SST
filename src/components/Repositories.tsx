@@ -4,8 +4,8 @@ import { ALL_PROJECTS, caseStudyPath, WORK_INDEX } from "../lib/projects";
 import { Label, ProofMark, TextLink } from "./ui";
 import DecodeText from "./DecodeText";
 
-const owner = (repo: string) => {
-  const m = repo.match(/github\.com\/([^/]+)\/([^/]+)/);
+const owner = (repo?: string) => {
+  const m = repo?.match(/github\.com\/([^/]+)\/([^/]+)/);
   return m ? { user: m[1], name: m[2] } : null;
 };
 
@@ -50,9 +50,11 @@ function Row({ project, n }: { project: Project; n: number }) {
               Live
             </ProofMark>
           )}
-          <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
-            Code
-          </TextLink>
+          {project.repo && (
+            <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
+              Code
+            </TextLink>
+          )}
         </span>
       </td>
     </tr>
@@ -79,7 +81,7 @@ export default function Repositories() {
         </DecodeText>
         <p className="t-lead mt-4 max-w-[58ch]">
           {ALL_PROJECTS.length} projects, {live} with something running you can open. The work page shows{" "}
-          {WORK_INDEX.length} of them, {WORK_INDEX.filter((p) => p.live).length} of those live. Source on every row.
+          {WORK_INDEX.length} of them, {WORK_INDEX.filter((p) => p.live).length} of those live. Every row has its source, except client work in a private repository.
           Where a repository is not mine, the row says whose it is and what I did on it.
         </p>
       </section>
@@ -88,7 +90,7 @@ export default function Repositories() {
         <div>
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">
-              Every project, with its source repository and live demo where one exists.
+              Every project, with its public source repository and live demo where they exist.
             </caption>
             {/* On a phone the rows are stacked, so the column headings are
                 for screen readers only; the table keeps its semantics. */}

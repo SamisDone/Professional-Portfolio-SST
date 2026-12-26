@@ -93,5 +93,9 @@
   "ourjob": {
     "captured": "2026-12-06",
     "url": "https://ourjob-kappa.vercel.app/"
+  },
+  "fastlane": {
+    "captured": "2026-12-26",
+    "url": "https://fast-lane-financials.qn-ef.workers.dev/"
   }
 }

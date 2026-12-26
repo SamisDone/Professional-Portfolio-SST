@@ -35,10 +35,11 @@ after I graduate.
 | **[Greenlight](https://samonwitasarker.pages.dev/work/greenlight)** | Lets a robotics team test a motion change on a 3D arm in the browser before it reaches real hardware. Six inputs, from a joystick to a Gemini voice agent, run through one pipeline, so none can skip the safety gate. I wrote all of the software; we were finalists at IUT Techathon 2026. |
 | **[Kaker Theng](https://samonwitasarker.pages.dev/work/kakertheng)** | Turns handwriting, drawn in the browser or a photographed template, into a Bangla and English font that shapes vowel signs and conjuncts correctly, because it keeps Noto Sans Bengali's shaping tables. A finished font renders 99.4% of the consonant clusters in 28 million words of Bangla Wikipedia. |
 | **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
+| **[Fast Lane Financials](https://samonwitasarker.pages.dev/work/fastlane)** | Client work: a landing page in English and French for a Canadian company that sells financial education plans. A missing French text fails the build, and a test fails if any number differs between the two languages. |
 
-There are eighteen on the [work page](https://samonwitasarker.pages.dev/work),
+There are twenty-one on the [work page](https://samonwitasarker.pages.dev/work),
 each with the problem, what I built, how it turned out and a link you can
-check, and [32 with their source](https://samonwitasarker.pages.dev/repositories).
+check, and [34 with their source](https://samonwitasarker.pages.dev/repositories).
 Every certificate I hold is on the [certificates page](https://samonwitasarker.pages.dev/certificates),
 as an image you can open full size.
 
@@ -63,7 +64,8 @@ as an image you can open full size.
   from so the answers Cortex gives can cite a real source.
 - **Fleet AI, Inc.** (May to August 2026, remote). I wrote 70+ evaluation tasks
   for agentic AI and reviewed other contributors' tasks before they shipped.
-- **Freelance** (2025). The PIERRA site, from brief to deployment.
+- **Freelance** (2025 and 2026). The PIERRA site, from brief to deployment, and
+  the Fast Lane Financials landing page, both in English and French.
 
 On campus I'm Vice President (Organizing) of the CUET Computer Club, where I
 run its workshops, bootcamps and intra-university events, and General
@@ -147,7 +149,7 @@ or an email to [sarker.samonwita@gmail.com](mailto:sarker.samonwita@gmail.com).
 | `/` | The name at poster scale, one line on what she does, four proof figures, and the three flagships as an index beside one exhibit frame that shows the row you point at |
 | `/work` | One index table of every project, flagships first, each row opening its case study; filter chips by kind, and from 1024px a sticky frame showing the row you point at |
 | `/work/<slug>` | A case study per project: problem, what was built, her part on team work, how it works, the result, with a sticky index of those sections from 1024px |
-| `/experience` | Team lead at BdREN Innovation (Cortex), Fleet AI, Inc., and a freelance client site |
+| `/experience` | Team lead at BdREN Innovation (Cortex), Fleet AI, Inc., and two freelance client sites |
 | `/research` | An IEEE ICECTE 2026 paper, a first-author ACL 2026 system paper, and the thesis in progress |
 | `/about` | Introduction, education with the CGPA and a term-by-term trend chart, and the stack |
 | `/activities` | Leadership roles, competitions (each placing linked to its certificate) and courses |

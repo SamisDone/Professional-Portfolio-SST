@@ -92,9 +92,11 @@ export function Row({ project, n, onPick }: { project: Project; n: number; onPic
               Live
             </ProofMark>
           )}
-          <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
-            Code
-          </TextLink>
+          {project.repo && (
+            <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
+              Code
+            </TextLink>
+          )}
         </div>
       </div>
     </li>
@@ -201,7 +203,7 @@ export default function Work() {
         </nav>
         {/* The way on to every project, here rather than under the table. */}
         <TextLink to="/repositories" className="t-small">
-          All {ALL_PROJECTS.length} projects, with source
+          All {ALL_PROJECTS.length} projects
         </TextLink>
         </div>
 

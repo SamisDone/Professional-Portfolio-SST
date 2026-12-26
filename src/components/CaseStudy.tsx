@@ -151,9 +151,11 @@ export default function CaseStudy({ project }: { project: Project }) {
                 {project.liveLabel ?? "Open it"}
               </ProofMark>
             )}
-            <TextLink href={project.repo} label={`${project.title} source code`} className={project.live ? "t-small" : "t-body font-semibold"}>
-              Code
-            </TextLink>
+            {project.repo && (
+              <TextLink href={project.repo} label={`${project.title} source code`} className={project.live ? "t-small" : "t-body font-semibold"}>
+                Code
+              </TextLink>
+            )}
           </div>
         </div>
       </header>

@@ -29,6 +29,8 @@ const TARGETS = [
   { id: "kilnwatch", url: "https://sciblitz-ptsd-ibkd.vercel.app" },
   { id: "huntrix", url: "https://huntrix-friction.vercel.app/" },
   { id: "pierra", url: "https://pierrafinal.vercel.app/" },
+  // The client's own deployment, not the preview on her account.
+  { id: "fastlane", url: "https://fast-lane-financials.qn-ef.workers.dev/" },
   { id: "resumeforge", url: "https://resumeforge-sam.netlify.app/" },
   // At rest the arm stands straight up over an empty floor. So the capture
   // zooms the scene in on the arm, runs the autonomous PIN 1536 and takes the

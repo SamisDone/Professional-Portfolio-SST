@@ -45,7 +45,7 @@ export function caseDescription(p: Project) {
     p.summary,
     `${p.kind}, ${p.year}.`,
     `Built with ${list(p.stack.slice(0, 3))}.`,
-    p.live ? "Live, with the source on GitHub." : "Source on GitHub.",
+    !p.repo ? "Live." : p.live ? "Live, with the source on GitHub." : "Source on GitHub.",
   ];
   let out = parts[0];
   for (const part of parts.slice(1)) {
@@ -69,7 +69,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   ),
   "/experience": page(
     "Experience",
-    "Team lead on a crawler team at BdREN Innovation (Cortex), AI evaluation contracting at Fleet AI, and freelance web development for a Montreal design firm.",
+    "Team lead on a crawler team at BdREN Innovation (Cortex), AI evaluation contracting at Fleet AI, and freelance web development for two Canadian clients.",
   ),
   "/research": page(
     "Research and publications",
@@ -93,7 +93,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
    */
   "/repositories": page(
     "All projects and source",
-    "Every project in one table, with the source repository for each and a live demo where one exists, including the ones built on other people's repositories.",
+    "Every project in one table, with its source where that is public and a live demo where one exists, including the ones built on other people's repositories.",
   ),
   "/certificates": page(
     "Certificates",

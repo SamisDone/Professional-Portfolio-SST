@@ -72,9 +72,11 @@ function FlagRow({
               {project.liveLabel ?? "Live"}
             </ProofMark>
           )}
-          <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
-            Code
-          </TextLink>
+          {project.repo && (
+            <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
+              Code
+            </TextLink>
+          )}
         </div>
       </div>
     </li>

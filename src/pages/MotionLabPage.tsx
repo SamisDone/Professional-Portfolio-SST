@@ -5,7 +5,7 @@ import { Flow } from "../components/CaseStudy";
 import { Exhibit } from "../components/Exhibit";
 import { Row } from "../components/Work";
 import { Button, Label, ProofMark, TextLink } from "../components/ui";
-import { featured, research } from "../data/content";
+import { featured, profile, research } from "../data/content";
 import { ROUTES } from "../lib/routes";
 import { replay } from "../lib/motion";
 
@@ -160,7 +160,7 @@ export default function MotionLabPage() {
               </p>
             ))}
             <p className="t-small">
-              <ProofMark href={flagship.live ?? flagship.repo}>{flagship.liveLabel ?? "Live"}</ProofMark>
+              <ProofMark href={flagship.live ?? flagship.repo ?? profile.github}>{flagship.liveLabel ?? "Live"}</ProofMark>
             </p>
           </div>
         </Specimen>

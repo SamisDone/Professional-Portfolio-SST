@@ -102,7 +102,9 @@ export type Project = {
    * project's own description, never invented for the diagram.
    */
   flow?: string[];
-  repo: string;
+  /** Left unset when the repository is private, such as a client's: a Code
+      link would only give a visitor a 404. */
+  repo?: string;
   live?: string;
   liveLabel?: string;
   /** Real screenshot of the running product. No mockups, no illustrations. */
@@ -252,6 +254,33 @@ export const featured: Project[] = [
       "First runner-up in the Chattogram round of NASA Space Apps Challenge 2026, as Team PTSD. Deployed and free to use in a browser, with the ocean values checked against NASA MUR SST at a 0.31 degree median error and the data refreshed every day.",
   },
   {
+    /**
+     * Client work, all 16 commits hers. The repository is private, so there is
+     * no Code link. The live URL is the client's own deployment, given by the
+     * owner on 2026-12-26. The page still carries sample reviews, a sample
+     * customer count and a sample phone number, so none of those are quoted.
+     */
+    slug: "fastlane",
+    title: "Fast Lane Financials",
+    kind: "Client work",
+    year: "2026",
+    summary:
+      "A landing page in English and French for a Canadian company that sells financial education plans, with a picker to compare its five plans.",
+    stack: ["React", "TypeScript", "Vite", "Cloudflare Workers"],
+    role: "Web developer, freelance",
+    live: "https://fast-lane-financials.qn-ef.workers.dev/",
+    liveLabel: "Open the site",
+    shot: "/shots/fastlane.jpg",
+    shotAlt:
+      "The Fast Lane Financials landing page: a headline about learning about money, over a city expressway at dusk with gold light trails.",
+    problem:
+      "The company sells five education plans that differ in price, number of payments and cashback, to customers who read English or French. The numbers have to be easy to compare, and they have to be the same in both languages.",
+    approach:
+      "One page per language, English at the root and Canadian French at /fr/, each with its own title and description for search engines. A picker shows one plan at a time with its cashback, starting price and number of payments. The plan figures live in one file that both languages read, and every other text sits in a typed copy file per language, so a missing French text fails the build and a test fails if any number differs between the two. Behind the headline, headlights and tail lights move along the road in the photo, with a button to pause them. The client can change the plans, contact details and wording without touching a component.",
+    outcome:
+      "Deployed on Cloudflare Workers as static files, in both languages, at the address the client uses.",
+  },
+  {
     slug: "tabsaver",
     title: "TabSaver",
     kind: "Chrome extension",
@@ -310,12 +339,12 @@ export const featured: Project[] = [
   },
   {
     /**
-     * Done, and live since 2026-12-05. All 110 commits are hers. Every claim
+     * Done, and live since 2026-12-05. All 111 commits are hers. Every claim
      * is from the repository: the README, DECISIONS.md, docs/BUILD_PLAN.md,
      * docs/AI_PROMPTS.md (the validator and fix loop), docs/ATS_SCORING.md
      * and docs/JOB_SOURCES.md. "About 130 companies" is the figure the live
-     * front page states. The test counts are from CI run 47595876682 on
-     * 2026-12-06: 591 Vitest tests and 69 Playwright tests passed.
+     * front page states. The test counts are from CI run 47826407010 on
+     * 2026-12-07: 597 Vitest tests and 69 Playwright tests passed.
      */
     slug: "ourjob",
     title: "OurJob",
@@ -341,9 +370,9 @@ export const featured: Project[] = [
     problem:
       "Tailoring a CV to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
     approach:
-      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the CV, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a CV goes to Google under its owner's account and the deployment pays nothing.",
+      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the CV, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. A newer CV can be uploaded at any time: the app lists what is new, changed or missing against the profile and saves only the changes you tick. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a CV goes to Google under its owner's account and the deployment pays nothing.",
     outcome:
-      "Live, with a demo that needs no account: it tailors a made-up engineer's CV to any pasted job post. The daily search checks about 130 companies' own job boards. 591 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
+      "Live, with a demo that needs no account: it tailors a made-up engineer's CV to any pasted job post. The daily search checks about 130 companies' own job boards. 597 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
   },
   {
     /**
@@ -385,7 +414,7 @@ export const featured: Project[] = [
     /**
      * A desktop app, so there is no page to capture: the shot is the
      * README's own screenshot of the running app, cropped to 16:10 from the
-     * top. All 44 commits are hers. The 94 tests are the #[test] functions in
+     * top. All 48 commits are hers. The 94 tests are the #[test] functions in
      * src-tauri/src, which the release workflow runs, with clippy, before it
      * builds the installers.
      */
@@ -620,10 +649,90 @@ export const featured: Project[] = [
 /**
  * The next tier, after `featured` in the /work index, each with its own case
  * study. Everything here is either team work where her share
- * is small or not visible in the commits, or solo work with no deployment to
- * link to.
+ * is small or not visible in the commits, or work with no page to open: solo
+ * work that is not deployed, or a service that only answers requests.
  */
 export const notable: Project[] = [
+  {
+    /**
+     * All 27 commits are hers. There is no deployment, so the panel carries
+     * the README's race demo in place of a screenshot. Both demo runs and the
+     * test count (14) were reproduced from a clean copy on 2026-12-26.
+     */
+    slug: "holdfast",
+    title: "Holdfast",
+    kind: "Ordering API",
+    year: "2026",
+    summary:
+      "An ordering API that never sells stock it does not have: of 20 orders placed at once for the last 5 units, exactly 5 are accepted.",
+    stack: ["Django", "Django REST Framework", "PostgreSQL", "Celery", "Redis", "Docker"],
+    role: "Solo developer",
+    flow: [
+      "A partner places an order, signed in with a token",
+      "The product rows are locked, always in id order, and only then is the free stock counted",
+      "Enough stock holds the units for 15 minutes; if any item is short, the whole order gets a 409",
+      "Confirming takes the units out of stock once, however many times it is sent",
+      "Celery makes the PDF invoice, and marks holds that ran out as expired",
+    ],
+    repo: "https://github.com/SamisDone/holdfast",
+    figures: [
+      { value: "20", label: "Orders at once" },
+      { value: "5", label: "Units in stock" },
+      { value: "5", label: "Accepted" },
+      { value: "15", label: "Refused (409)" },
+    ],
+    figuresSource: { href: "https://github.com/SamisDone/holdfast#see-the-problem", label: "Race demo in the README" },
+    problem:
+      "When many partners order the last few units at the same moment, checking the stock and then saving the order can accept them all and sell units that do not exist. Each request reads the same free stock before any of the others has saved.",
+    approach:
+      "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever. A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired. Invoices are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice, and running the invoice task twice still makes one invoice. A partner who asks for another partner's order gets a 404, because a 403 would say that it exists.",
+    outcome:
+      "A command in the repository shows the difference. With the lock, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with the lock switched off, all 20 are accepted and the product is oversold by 15. 14 tests cover that race, double confirmation, expiry, invoices and keeping partners apart. It runs with Docker Compose and has not been deployed.",
+  },
+  {
+    /**
+     * RUET CSE Fest 2K27, as team curl-marx, four people. The repository is
+     * PratikDev's. Her commits are Part B: src/facts.ts, src/evaluate.ts,
+     * src/subjects.ts, src/time.ts, their tests, scripts/replay.mjs and most
+     * of the README. The Durable Object, sequencer and money pipeline are
+     * PratikDev's and the compiler is walee94's; neither is claimed below.
+     * The 245 tests were run on 2026-12-26. No placing is stated, because the
+     * repository does not give one. The live URL is a JSON service with no
+     * page to capture, so the panel shows figures from the README.
+     */
+    slug: "nightwatch",
+    title: "Night Watch",
+    kind: "Hackathon build",
+    year: "2026",
+    summary:
+      "Compiles a bank's fraud rules from plain English, then answers approve, hold or decline for every payment in a night of events.",
+    stack: ["TypeScript", "Hono", "Cloudflare Workers", "Durable Objects", "Workers AI"],
+    role: "Rule engine",
+    team: true,
+    myPart:
+      "I built the rule engine: the facts and 49 fraud features a rule can read, such as failed logins in the last 45 minutes, and the evaluator that runs the rules in order and combines their decisions. I also wrote the matcher that maps a rule's wording to one of those features, which the compiler uses as its second opinion, the tests for all three, a script that replays a sample night against the live service, and most of the README. The event sequencer, the money pipeline and the compiler are my teammates' work.",
+    flow: [
+      "One night's bank events arrive over HTTP, sometimes out of order, twice or not at all",
+      "A Durable Object per night puts them back in order and repeats its first answer to a duplicate",
+      "The fraud desk's English rules are parsed into condition trees; a model is asked only about a phrase the parser cannot map",
+      "Each payment is checked against the balance, then against the rules in force",
+      "Approve, hold or decline, with the rules that matched and the facts they read",
+    ],
+    repo: "https://github.com/PratikDev/curl-marx-night-watch",
+    figures: [
+      { value: "49", label: "Fraud features" },
+      { value: "72", label: "Keywords matched" },
+      { value: "100+", label: "Wordings tested" },
+      { value: "245", label: "Tests" },
+    ],
+    figuresSource: { href: "https://github.com/PratikDev/curl-marx-night-watch#tests", label: "Tests in the README" },
+    problem:
+      "A fraud desk changes its rules during the night and writes them in English. The service has to turn each sentence into something it can run, apply it from that moment on, and keep every account's balance right while events arrive late, twice or never.",
+    approach:
+      "The rules are compiled by a deterministic parser, so the same sentence always gives the same condition tree. A Workers AI model sees only a subject phrase the parser cannot map, and its answer counts only if it is a keyword from the table. The 49 features are written as data, one row each for the events counted, the key they share, the time window and the aggregation, and one function computes them all. A missing value makes a condition false rather than an error, and when several rules match, the most severe decision wins. Every decision comes back with the rules that matched and the facts they read.",
+    outcome:
+      "Built for RUET CSE Fest 2K27 as team curl-marx and deployed on Cloudflare Workers, as a service with no web page. 245 tests pass, including both of the organisers' sample rulesets compiled to their published answers.",
+  },
   {
     /**
      * The repo is Huntrix_friction, after the team; the product is Unread, and
@@ -1119,6 +1228,19 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    // Every commit on the private repository is hers, all in December 2026.
+    org: "Fast Lane Financials",
+    role: "Freelance web developer",
+    period: "December 2026",
+    location: "Canada (remote)",
+    href: "https://fast-lane-financials.qn-ef.workers.dev/",
+    hrefLabel: "The site",
+    points: [
+      "Built and deployed a landing page in English and Canadian French for a company that sells financial education plans, in React and TypeScript on Cloudflare Workers, with a picker to compare its five plans.",
+      "Kept the two languages in step by design: a missing French text fails the build, and a test fails if any number differs between them.",
+    ],
+  },
+  {
     // From the BdREN-Innovation/Cortex repository: her 47 of the 84 commits on
     // Team A's branch, and her two pull requests. The BDREN crawl, the
     // Crawl4AI crawler and the CUET general-portion builders are teammates'
@@ -1179,11 +1301,13 @@ export const about = {
   // The CV's Technical Skills, less what nothing on the site uses: each item
   // links to the work that uses it (skillReceipts in src/lib/projects.ts), so
   // Java, C, scikit-learn and the CV's non-tool phrases are left off. The
-  // CV's Full-Stack line is split in two so the four columns fill.
+  // CV's Full-Stack line is split in two so the four columns fill. Django and
+  // Redis are here and not on the CV: Holdfast uses them, and the CV has no
+  // room for its entry.
   stack: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "PHP", "SQL"] },
-    { group: "Full-stack", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Bun", "REST"] },
-    { group: "Databases and cloud", items: ["PostgreSQL", "SQLite", "Cloudflare Workers", "Docker"] },
+    { group: "Full-stack", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Django", "Bun", "REST"] },
+    { group: "Databases and cloud", items: ["PostgreSQL", "SQLite", "Redis", "Cloudflare Workers", "Docker"] },
     { group: "AI engineering", items: ["Gemini API", "Workers AI", "Claude API", "RAG", "PyTorch", "Transformers", "SHAP"] },
   ],
 };

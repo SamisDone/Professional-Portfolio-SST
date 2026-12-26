@@ -74,7 +74,7 @@ export function caseStudy(p: Project) {
         name: p.title,
         description: p.summary,
         url,
-        codeRepository: p.repo,
+        ...(p.repo ? { codeRepository: p.repo } : {}),
         programmingLanguage: p.stack,
         dateCreated: p.year,
         ...(p.shot ? { image: `${SITE_URL}${p.shot.replace(/\.(jpg|jpeg|png)$/i, ".webp")}` } : {}),
