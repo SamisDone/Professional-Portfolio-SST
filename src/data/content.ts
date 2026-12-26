@@ -398,7 +398,7 @@ export const featured: Project[] = [
       "A TTF and WOFF2 to download, with a font sheet and a share card",
     ],
     repo: "https://github.com/SamisDone/Kaker-Theng",
-    live: "https://kaker-theng-api.onrender.com/",
+    live: "https://kaker-theng.web-applications.workers.dev/",
     liveLabel: "Make a font",
     shot: "/shots/kakertheng.jpg",
     shotAlt:
@@ -504,7 +504,7 @@ export const featured: Project[] = [
       "Schema migrations run on the first database connection",
     ],
     repo: "https://github.com/SamisDone/SixPence",
-    live: "https://sixpence.onrender.com/",
+    live: "https://sixpence.web-applications.workers.dev/",
     liveLabel: "Open the app",
     shot: "/shots/sixpence.jpg",
     shotAlt:

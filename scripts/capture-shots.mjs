@@ -66,8 +66,8 @@ const TARGETS = [
   // A Cloudflare Worker since its Render service was suspended.
   { id: "dimsum", url: "https://dimsum.web-applications.workers.dev/" },
   // Render free tier: the first request can take ~30-60s to wake the service.
-  { id: "sixpence", url: "https://sixpence.onrender.com/", wake: true },
-  { id: "kakertheng", url: "https://kaker-theng-api.onrender.com/", wake: true },
+  { id: "sixpence", url: "https://sixpence.web-applications.workers.dev/", wake: true },
+  { id: "kakertheng", url: "https://kaker-theng.web-applications.workers.dev/", wake: true },
 ];
 
 const LOG = "src/data/shots.json";
