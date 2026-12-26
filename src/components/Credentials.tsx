@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { experience, research } from "../data/content";
+import { breakable } from "../lib/breakable";
 import { domainOf } from "../lib/projects";
 import Arrow from "./Arrow";
 
@@ -22,14 +23,6 @@ const CARDS: Card[] = [
     internal: true,
   },
 ];
-
-/**
- * A place to break after an "@". The ACL paper's title carries
- * "Loading@DravidianLangTech", one unbreakable run that reached the rule of
- * its cell at 1024px; now it can turn the line at the sign.
- */
-const breakable = (title: string) =>
-  title.split("@").flatMap((part, i) => (i === 0 ? [part] : ["@", <wbr key={i} />, part]));
 
 /**
  * The end of Home on a desktop: the two papers and the Cortex role, drawn like

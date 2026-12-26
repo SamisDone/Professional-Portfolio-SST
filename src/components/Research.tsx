@@ -1,4 +1,5 @@
 import { currentResearch, research } from "../data/content";
+import { breakable } from "../lib/breakable";
 import { Label, ProofMark, TextLink } from "./ui";
 import OcrScan from "./OcrScan";
 import DecodeText from "./DecodeText";
@@ -50,7 +51,7 @@ export default function Research() {
                   .map((m) => (
                     <li key={m.title} className="tint-row border-t border-ink py-6 first:border-t-0">
                       <h3 className="t-h3">
-                        {m.href ? <ProofMark href={m.href}>{m.title}</ProofMark> : m.title}
+                        {m.href ? <ProofMark href={m.href}>{breakable(m.title)}</ProofMark> : breakable(m.title)}
                       </h3>
                       <div className="relative">
                       <Label className="mt-3">
