@@ -99,6 +99,9 @@ const CASE = {
   next: "main article > div.tier-b, main article > dl",
   extra: { role: "main header dl > div:first-child", "Code link": 'main header a.link[href*="github.com"]' },
 };
+/** Case studies whose repository is private, so they have no Code link. */
+const PRIVATE = new Set(["/work/fastlane"]);
+const PRIVATE_CASE = { ...CASE, extra: { role: CASE.extra.role } };
 
 const cases = readdirSync(join(root, "dist/work"))
   .filter((f) => f.endsWith(".html"))
@@ -126,9 +129,13 @@ try {
       const page = await ctx.newPage();
       for (const route of ROUTES) {
         const url = route === "/404" ? `${BASE}/this-page-does-not-exist` : BASE + route;
-        await page.goto(url, { waitUntil: "networkidle" });
+        // Not "networkidle": a page with a looping video, such as Bloop's, may
+        // never go quiet, and the wait times out. The pause lets the layout
+        // settle once the page has loaded.
+        await page.goto(url, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
-        const spec = route.startsWith("/work/") ? CASE : FIRST_SCREEN[route];
+        await page.waitForTimeout(500);
+        const spec = PRIVATE.has(route) ? PRIVATE_CASE : route.startsWith("/work/") ? CASE : FIRST_SCREEN[route];
         const m = await page.evaluate(
           ({ spec, margin }) => {
             const vh = innerHeight;
