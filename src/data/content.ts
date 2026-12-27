@@ -1285,7 +1285,7 @@ export const experience: Role[] = [
     href: "https://pierrafinal.vercel.app/",
     hrefLabel: "The site",
     points: [
-      "Shipped a bilingual English and French site for an exterior design firm, brief to launch, in Next.js and Tailwind CSS, with all copy in one locale-keyed layer so both languages stay in step.",
+      "Shipped a bilingual English and French site for an exterior design firm, brief to launch, in Next.js and Tailwind CSS, with copy in one typed dictionary and French hand-written over machine translation where the wording matters.",
     ],
   },
 ];

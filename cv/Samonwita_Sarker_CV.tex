@@ -16,6 +16,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Samonwita Sarker, CV}, pdfauthor={Samonwita Sarker}}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -142,7 +143,7 @@
       {Clients: \lnk{https://fast-lane-financials.qn-ef.workers.dev/}{Fast Lane Financials} $|$ \lnk{https://pierrafinal.vercel.app/}{PIERRA}}{Canada (Remote)}
       \resumeItemListStart
         \resumeItem{\textbf{Fast Lane Financials} (2026): built a bilingual landing page for financial education plans in \textbf{React and TypeScript}; the build fails if a French text is missing.}
-        \resumeItem{\textbf{PIERRA} (2025): shipped a bilingual (EN/FR) site for an exterior design firm, brief to launch, in \textbf{Next.js and Tailwind CSS}, with all copy in one locale-keyed layer so both languages stay in step.}
+        \resumeItem{\textbf{PIERRA} (2025): shipped a bilingual (EN/FR) site for an exterior design firm, brief to launch, in \textbf{Next.js and Tailwind CSS}, with copy in one typed dictionary and French hand-written over machine translation where the wording matters.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -167,7 +168,7 @@
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{OurJob: Job Search App with CV Tailoring (Solo)} $|$ \emph{Next.js, PostgreSQL, Drizzle, Gemini API, Zod}}{2026 $|$ \lnk{https://ourjob-kappa.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/OurJob}{GitHub}}
+          {\textbf{OurJob: Job Search App with CV Tailoring (Solo)} $|$ \emph{Next.js, PostgreSQL, Drizzle, Gemini API}}{2026 $|$ \lnk{https://ourjob-kappa.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/OurJob}{GitHub}}
           \resumeItemListStart
             \resumeItem{Tailors a CV to each pasted job post and lists fresh remote jobs every morning. Asked to tailor a CV, an LLM pastes the job's requirements in as experience you do not have, so here \textbf{the model writes and code decides}.}
             \resumeItem{A deterministic matcher splits the job's keywords into what the profile proves and what it lacks. A \textbf{validator} checks every rewritten bullet against the profile items it cites: each number and tool must come from them, and a missing keyword may not appear. Failing bullets go back to Gemini twice, then fall back to the original wording; every LLM output is checked with Zod.}
