@@ -514,7 +514,7 @@ export const featured: Project[] = [
     approach:
       "Everything is entered by hand, so there is no bank connection to trust and nothing to leak. Budgets are pace-aware: they show what is left per day, and compare this month to the same day last month, not to last month's finished total, which always flatters. It is PHP 8 with no framework and no Composer packages, so there is no back-end dependency to audit: one entry point, prepared statements throughout, CSRF tokens on every form, five failed sign-ins locking an account for fifteen minutes, and a PDF exporter and SMTP client written from scratch. The interface works with JavaScript switched off.",
     outcome:
-      "Deployed and open to sign up for, with twelve display currencies, CSV and PDF export, and email and in-app alerts. A 68-test suite covers the money arithmetic, recurrence, migrations and the security properties, and runs against PHP 8.1 through 8.4 and PostgreSQL 16 on every push.",
+      "Deployed and open to sign up for, with twelve display currencies, CSV and PDF export, and email and in-app alerts. A 70-test suite covers the money arithmetic, recurrence, migrations and the security properties, and runs against PHP 8.1 through 8.4 and PostgreSQL 16 on every push.",
   },
   {
     slug: "resumeforge",
@@ -546,10 +546,10 @@ export const featured: Project[] = [
     stack: ["React", "Node.js", "Firebase", "Supabase", "Gemini API"],
     role: "Full-stack developer",
     team: true,
-    // 16 of the 19 commits are hers; the teammate's three set up Firebase
+    // 18 of the 21 commits are hers; the teammate's three set up Firebase
     // and the first dashboards.
     myPart:
-      "16 of the 19 commits are mine: Gemini 2.5 support with fallback between models, moving the AI proxy to a Vercel serverless function for deployment, payment fixes, and the codebase guide.",
+      "18 of the 21 commits are mine: Gemini 2.5 support with fallback between models, moving the AI proxy to a Vercel serverless function for deployment, payment fixes, and the codebase guide.",
     flow: [
       "Sign-in through Firebase Auth",
       "Session resolves to admin, doctor or patient",
@@ -579,11 +579,11 @@ export const featured: Project[] = [
     stack: ["Next.js", "Three.js", "TypeScript", "Zustand", "Gemini API"],
     role: "Lead developer",
     team: true,
-    // From the commit history: 56 of 61 commits, every pipeline module and
+    // From the commit history: 57 of 62 commits, every pipeline module and
     // input path. The teammate's commits are the electrical schematic and the
     // architecture write-up.
     myPart:
-      "I wrote all of the software, 56 of the 61 commits: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
+      "I wrote all of the software, 57 of the 62 commits: forward and inverse kinematics, the safety gate, the planner and executor, and every input path from the joystick to agentic voice control. A teammate drew the electrical schematic.",
     flow: [
       "Six inputs: joystick, keyboard, voice keyword, voice agent, PIN entry, natural language",
       "One MotionCommand",
@@ -889,7 +889,7 @@ export const otherWork: Project[] = [
     problem:
       "A small shop needs to know what is running low, what has been ordered and what is actually selling, and a spreadsheet answers each of those on a different tab.",
     approach:
-      "A service layer reads and writes each kind of record in local storage, and one Zustand store per feature shares the result with every page, so the dashboard, the analytics and the tables always show the same numbers. Moving to a real backend means replacing the services; the stores and pages would not change. Revenue and best sellers count completed sale orders only, so purchases and cancelled orders do not inflate them.",
+      "A service layer reads and writes each kind of record in local storage, and one Zustand store per feature shares the result with every page, so the dashboard, the analytics and the tables always show the same numbers. Moving to a real backend means replacing the services; the stores and pages would not change. Completing a purchase adds its items to stock and completing a sale takes them out, and a sale for more than is on hand is refused. Revenue and best sellers count completed sale orders only, so purchases and cancelled orders do not inflate them.",
     outcome: "Working in the browser with no backend: low-stock alerts, purchase and sale orders, supplier reviews, six months of revenue, and admin and user roles.",
   },
   {
@@ -985,7 +985,7 @@ export const otherWork: Project[] = [
       "Typing games mostly test speed on ordinary prose. Almost none of them make you read what you are typing closely enough to spot what is wrong with it.",
     approach:
       "105 corrupted terminal commands, 35 per difficulty level, and the player has to type the corrected version before the timer runs out. Harder levels have longer commands, more time and a higher multiplier, a streak bonus rewards runs of correct answers, and seconds left add to the score, so speed and accuracy are both worth something.",
-    outcome: "Deployed and playable, with three lives per run.",
+    outcome: "Deployed and playable, with three lives per run and a top-ten leaderboard kept in the browser.",
   },
   {
     slug: "task-scheduling",
