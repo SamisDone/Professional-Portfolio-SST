@@ -185,7 +185,7 @@ export const featured: Project[] = [
     problem:
       "Most browser time trackers send your whole browsing history to a server you cannot inspect. That is a steep price for a bar chart.",
     approach:
-      "The extension makes zero network requests. Your data syncs across devices through Chrome's own storage (chrome.storage.sync) instead of a backend, the clock pauses when you go idle so the totals stay honest, and a site limit is a hard block rather than a reminder you can dismiss.",
+      "The extension makes zero network requests. Your tracked sites, limits and settings sync across devices through Chrome's own storage (chrome.storage.sync) instead of a backend, while your time history stays on the device, the clock pauses when you go idle so the totals stay honest, and a site limit is a hard block rather than a reminder you can dismiss.",
     outcome: `${storeFigure("riphours")}. The zero-request claim is the kind you can check yourself in the network panel.`,
   },
   {
@@ -306,7 +306,7 @@ export const featured: Project[] = [
      * A rebuild, from the schema up, of StockMaster, the PHP and MySQL course
      * project for CSE 252 (SamisDone/StockMaster-Main). All 81 commits on the
      * repository are hers. Every figure below is the README's: nine read-only
-     * tools, 484 tests, 11 migrations, the 20 questions a day, and the
+     * tools, 495 tests, 11 migrations, the 20 questions a day, and the
      * nightly reset at midnight in Dhaka.
      */
     slug: "stocktake",
@@ -335,7 +335,7 @@ export const featured: Project[] = [
     approach:
       "Every sale, receipt, return, write-off and count is a signed line in an append-only ledger, and on hand is only a cached total of it. The rules are SQLite triggers, so no app bug or hand-written query can get round them; a mistake is fixed by a reversing line, never an edit. Purchase orders follow a state machine, and sales settle customer dues the way a shop's credit book does. Ask, a streamed LLM assistant on Workers AI, answers through nine typed, read-only tools: the model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app. Every screen works in English and Bangla, in dollars or taka.",
     outcome:
-      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 484 tests run the real migrations on in-memory SQLite, one for each ledger rule and for every refusal the front page quotes, and every push to main migrates the database and deploys.",
+      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 495 tests run the real migrations on in-memory SQLite, one for each ledger rule and for every refusal the front page quotes, and every push to main migrates the database and deploys.",
   },
   {
     /**
@@ -567,7 +567,7 @@ export const featured: Project[] = [
     approach:
       "Every session resolves through Firebase Auth to one of three roles, and the role decides both the route tree the user gets and the reads they are allowed to make. An uploaded report goes to the Gemini API with a structured prompt that returns its key findings, results against their reference ranges and recommendations, so patients and doctors read a short summary before the full record. Models are tried in order, so one being unavailable does not break the feature, and a server-side proxy is the fallback after that.",
     outcome:
-      "Deployed and publicly reachable, with the full role-separated flow working end to end.",
+      "Deployed and publicly reachable, with a separate workspace for each role. The hosted demo has no Gemini key set, so the report summaries work only when you run it with your own.",
   },
   {
     slug: "greenlight",
@@ -687,7 +687,7 @@ export const notable: Project[] = [
     approach:
       "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever. A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired. Invoices are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice, and running the invoice task twice still makes one invoice. A partner who asks for another partner's order gets a 404, because a 403 would say that it exists.",
     outcome:
-      "A command in the repository shows the difference. With the lock, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with the lock switched off, all 20 are accepted and the product is oversold by 15. 14 tests cover that race, double confirmation, expiry, invoices and keeping partners apart. It runs with Docker Compose and has not been deployed.",
+      "A command in the repository shows the difference. With the lock, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with the lock switched off, all 20 are accepted and the product is oversold by 15. 18 tests cover that race, double confirmation, expiry, invoices, stock edits in the admin and keeping partners apart. It runs with Docker Compose and has not been deployed.",
   },
   {
     /**
@@ -863,7 +863,7 @@ export const notable: Project[] = [
     approach:
       "32 frames from each clip go through MobileNetV2 for the spatial features, and an LSTM over the sequence models how they change, which keeps the network small enough for constrained hardware. Trained on the UCF-Crime dataset across 14 classes, from abuse and arson through to normal video. Normal clips outnumber every other class about five to one, so the loss is weighted by inverse class frequency.",
     outcome:
-      "79 percent accuracy and a 0.75 macro F1 across 14 classes, and 0.97 ROC AUC for normal against any incident. As a detector it flagged 392 of 404 incident clips; its weaker side is false alarms, 110 of 375 normal clips.",
+      "Measured on the validation split, which also decided when training stopped, not on a separate test set: 79 percent accuracy and a 0.75 macro F1 across 14 classes, and 0.97 ROC AUC for normal against any incident. As a detector it flagged 392 of 404 incident clips; its weaker side is false alarms, 110 of 375 normal clips.",
   },
 ];
 
@@ -985,7 +985,7 @@ export const otherWork: Project[] = [
       "Typing games mostly test speed on ordinary prose. Almost none of them make you read what you are typing closely enough to spot what is wrong with it.",
     approach:
       "105 corrupted terminal commands, 35 per difficulty level, and the player has to type the corrected version before the timer runs out. Harder levels have longer commands, more time and a higher multiplier, a streak bonus rewards runs of correct answers, and seconds left add to the score, so speed and accuracy are both worth something.",
-    outcome: "Deployed and playable, with three lives per run and a top-ten leaderboard kept in the browser.",
+    outcome: "Deployed and playable, with three lives per run.",
   },
   {
     slug: "task-scheduling",
@@ -1078,11 +1078,13 @@ export const otherWork: Project[] = [
     summary:
       "Properties, units, leases, payments and utilities, with landlords and tenants seeing different halves of it.",
     stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL"],
-    role: "Contributor",
+    role: "Landlord front end",
     team: true,
-    // Her 6 commits on the repository.
+    // She built Frontend/Landlord, which a teammate uploaded to the shared
+    // repository, so its history shows only her 6 commits: the logout fix and
+    // the documentation.
     myPart:
-      "I fixed the tenant logout redirect and wrote the project and codebase documentation.",
+      "I built the landlord portal's front end in React and TypeScript: the dashboard, properties, tenants, leases, payments, utilities and analytics. I also fixed the tenant logout redirect and wrote the project and codebase documentation.",
     repo: "https://github.com/maha-shweta/Rent_Ease",
     problem:
       "A landlord and a tenant need the same lease, the same payment record and the same utility bill, and almost none of the same controls over any of them.",
@@ -1247,7 +1249,7 @@ export const experience: Role[] = [
     // work and are not claimed here. PR #3 is still in review. She leads the
     // team; five people commit to its branch.
     org: "Cortex, BdREN Innovation",
-    role: "Team Lead, crawler team (industrial attachment)",
+    role: "Team Lead, crawler team (3-week industrial attachment)",
     period: "September 2026",
     location: "Bangladesh",
     // Her own 47 commits on the public repository, filtered by author, rather
@@ -1301,9 +1303,7 @@ export const about = {
   // The CV's Technical Skills, less what nothing on the site uses: each item
   // links to the work that uses it (skillReceipts in src/lib/projects.ts), so
   // Java, C, scikit-learn and the CV's non-tool phrases are left off. The
-  // CV's Full-Stack line is split in two so the four columns fill. Django and
-  // Redis are here and not on the CV: Holdfast uses them, and the CV has no
-  // room for its entry.
+  // CV's Full-Stack line is split in two so the four columns fill.
   stack: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "PHP", "SQL"] },
     { group: "Full-stack", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Django", "Bun", "REST"] },

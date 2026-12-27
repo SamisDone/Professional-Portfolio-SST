@@ -58,8 +58,8 @@ as an image you can open full size.
 
 ## Where I've worked
 
-- **Cortex, BdREN Innovation** (September 2026). I led the five-person crawler
-  team and built the scraper for CUET's website: 735 documents, all 382
+- **Cortex, BdREN Innovation** (September 2026, a three-week industrial
+  attachment). I led the five-person crawler team and built the scraper for CUET's website: 735 documents, all 382
   faculty profiles and 1,106 linked files, each traced back to where it came
   from so the answers Cortex gives can cite a real source.
 - **Fleet AI, Inc.** (May to August 2026, remote). I wrote 70+ evaluation tasks

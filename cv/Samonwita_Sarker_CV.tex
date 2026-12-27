@@ -111,7 +111,7 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Languages}{: TypeScript, JavaScript, Python, Rust, C++, Java, C, PHP, SQL} $|$ \textbf{Tools}{: Git, Docker, Linux, LaTeX} \\
-     \textbf{Full-Stack}{: React, Next.js, Tailwind CSS, Node.js, FastAPI, Bun, REST APIs, PostgreSQL, SQLite, Cloudflare Workers} \\
+     \textbf{Full-Stack}{: React, Next.js, Tailwind CSS, Node.js, Django, FastAPI, Celery, Bun, REST APIs, system integrations, asynchronous workflows, PostgreSQL, SQLite, Redis, Cloudflare Workers} \\
      \textbf{AI Engineering}{: LLM integration (Gemini API, Workers AI), tool calling, structured outputs and guardrails, agent evaluation, RAG data pipelines, PyTorch, Hugging Face Transformers, NLP, multimodal deep learning, scikit-learn, SHAP}
     }}
  \end{itemize}
@@ -123,7 +123,7 @@
 
     \resumeSubheading
       {BdREN Innovation (Cortex)}{Sep 2026}
-      {Team Lead, Crawler Team (Industrial Attachment) $|$ \lnk{https://github.com/BdREN-Innovation/Cortex}{GitHub}}{Bangladesh}
+      {Team Lead, Crawler Team (3-Week Industrial Attachment) $|$ \lnk{https://github.com/BdREN-Innovation/Cortex}{GitHub}}{Bangladesh}
       \resumeItemListStart
         \resumeItem{Led the five-person crawler team for Cortex, a \textbf{RAG assistant} that crawls a website into a vector database and answers questions with citations; split the work into owned portions and took it through review.}
         \resumeItem{Built the CUET scraper in \textbf{Python} (JSON API first, headless-browser fallback, 26-check verification), capturing \textbf{735 documents, 382 faculty profiles, and 1,106 linked files} with source provenance.}
@@ -163,7 +163,7 @@
             \resumeItem{Rebuilt my PHP course project from the schema up. In the original, stock on hand was a number any screen could overwrite, so after a few months nobody could say why a count was what it was.}
             \resumeItem{Made every sale, receipt, return, write-off and count a signed line in an \textbf{append-only ledger}, with on hand only a cached total of it. The rules are \textbf{SQLite triggers}, so no app bug or hand-written query can get round them; a mistake is fixed by a reversing line, never an edit.}
             \resumeItem{Built \textbf{Ask}, a streamed LLM assistant that answers through \textbf{nine typed, read-only tools}: the model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app.}
-            \resumeItem{\textbf{484 tests} run the real migrations, one for each ledger rule; every push to main migrates the database and deploys. Every screen works in English and Bangla.}
+            \resumeItem{\textbf{495 tests} run the real migrations, one for each ledger rule; every push to main migrates the database and deploys. Every screen works in English and Bangla.}
           \resumeItemListEnd
 
       \resumeProjectHeading
@@ -176,9 +176,16 @@
           \resumeItemListEnd
 
       \resumeProjectHeading
+          {\textbf{Holdfast: Partner Ordering API (Solo)} $|$ \emph{Django, PostgreSQL, Celery, Redis, Docker}}{2026 $|$ \lnk{https://github.com/SamisDone/holdfast}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{A REST API for a company's partners to order its stock. Checking stock and then saving lets simultaneous orders sell units that do not exist, so it \textbf{locks the product rows in PostgreSQL} before counting: of 20 orders placed at once for 5 units, exactly 5 are accepted.}
+            \resumeItem{\textbf{Celery} makes the PDF invoices and expires unconfirmed holds; if Redis is down, the order still confirms and its invoice is queued later. \textbf{18 tests} cover the race, double confirmation, expiry and partner isolation.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
           {\textbf{Chrome Extensions (Solo): RIPHours \& TabSaver} $|$ \emph{JavaScript, Chrome Extension APIs}}{2025 $|$ \lnk{https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb}{RIPHours} $|$ \lnk{https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk}{TabSaver}}
           \resumeItemListStart
-            \resumeItem{\textbf{RIPHours} (\textbf{500+ installs}): a browsing-time tracker that makes \textbf{zero network requests}, because most trackers send your whole history to a server. Data syncs across devices through Chrome's own storage instead of a backend, the clock pauses when you go idle, and site limits are a hard block.}
+            \resumeItem{\textbf{RIPHours} (\textbf{500+ installs}): a browsing-time tracker that makes \textbf{zero network requests}, because most trackers send your whole history to a server. Tracked sites, limits and settings sync through Chrome's own storage instead of a backend, the clock pauses when you go idle, and site limits are a hard block.}
             \resumeItem{\textbf{TabSaver} (\textbf{700+ installs}): saves a working session as a snapshot that \textbf{keeps its tab groups}, which bookmarks flatten, and restores it in one click; sessions are named, searchable and exportable.}
           \resumeItemListEnd
 
@@ -186,14 +193,14 @@
           {\textbf{Bloop: NASA Earth Imagery as Live Sound (Team)} $|$ \emph{Next.js, TypeScript, Web Audio}}{2026 $|$ \lnk{https://bloop-ptsd.pages.dev/}{Live} $|$ \lnk{https://github.com/PratikDev/bloop}{GitHub}}
           \resumeItemListStart
             \resumeItem{\textbf{First runner-up, NASA Space Apps Challenge 2026 (Chattogram).} Plays NASA's ocean temperature and rainfall imagery as live sound, so people who cannot see the maps can explore them by ear, by keyboard or in braille.}
-            \resumeItem{Owned the \textbf{interface and accessibility} (most commits on the team): a keyboard-driven map that a screen reader announces once per move, captions and a Describe mode, low-vision themes, layouts down to a 320px phone, and Bangla for every string.}
+            \resumeItem{Owned the \textbf{interface and accessibility} (most commits on the team): a keyboard-driven map that a screen reader announces once per move, captions and a Describe mode, low-vision themes, 320px phone layouts, and Bangla throughout.}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{Kaker Theng: Handwriting to Font (Solo)} $|$ \emph{Python, FastAPI, Next.js, OpenCV, HarfBuzz, fontTools}}{2026 $|$ \lnk{https://kaker-theng.web-applications.workers.dev/}{Live} $|$ \lnk{https://github.com/SamisDone/Kaker-Theng}{GitHub}}
           \resumeItemListStart
-            \resumeItem{Turns handwriting, drawn in the browser or a photographed template, into a \textbf{Bangla and English font}. Bangla is not written in the order it is typed (vowel signs move around their letter, conjuncts fuse letters), so mapping each key to a picture of a letter breaks.}
-            \resumeItem{Kept \textbf{Noto Sans Bengali's shaping tables} and replaced only the outlines and widths, so every browser and word processor shapes the font correctly. Conjunct parts are cut from the user's own letters, and each kind of cut is kept only if it reproduces Noto's letters when replayed on them.}
+            \resumeItem{Turns handwriting, drawn in the browser or a photographed template, into a \textbf{Bangla and English font}. Bangla is not written in the order it is typed (vowel signs move, conjuncts fuse letters), so mapping each key to one picture breaks.}
+            \resumeItem{Kept \textbf{Noto Sans Bengali's shaping tables} and replaced only the outlines and widths, so every browser and word processor shapes the font correctly. Conjunct parts are cut from the user's own letters, checked against Noto's.}
             \resumeItem{A finished font renders \textbf{99.4\% of consonant clusters} in 28M words of Bangla Wikipedia. Photos are straightened by their ArUco corners in OpenCV; no accounts, and drawings are deleted after an hour.}
           \resumeItemListEnd
 
@@ -209,8 +216,8 @@
           {\textbf{Parked: Desktop App for Resuming Work (Solo)} $|$ \emph{Rust, Tauri 2, React, SQLite}}{2026 $|$ \lnk{https://parked2811.pages.dev/}{Download} $|$ \lnk{https://github.com/SamisDone/Parked}{GitHub}}
           \resumeItemListStart
             \resumeItem{Saves where you stopped on a piece of work (a note, the next action, and the files and links you had open) so you can pick it up without rebuilding the context; a task manager asks for more structure than an interruption deserves.}
-            \resumeItem{The React interface never touches the database: every read and write goes through a \textbf{typed Rust command} that validates it first. The SQLite schema is versioned and migrated in place, and an older Parked refuses to open a newer database rather than risk damaging it.}
-            \resumeItem{Released for Windows and Linux with a tray icon and a global shortcut; a version tag runs clippy and \textbf{94 Rust tests} before building the installers.}
+            \resumeItem{The React interface never touches the database: every read and write goes through a \textbf{typed Rust command} that validates it first. The SQLite schema is versioned, and an older Parked refuses to open a newer database.}
+            \resumeItem{Released for Windows and Linux with a tray icon and a global shortcut; each release passes clippy and \textbf{94 Rust tests}.}
           \resumeItemListEnd
 
       \resumeProjectHeading
@@ -223,16 +230,22 @@
       \resumeProjectHeading
           {\textbf{Greenlight: Robot Arm Simulator (Lead Developer)} $|$ \emph{Next.js, Three.js, Gemini API}}{2026 $|$ \lnk{https://greenlight-ptsd.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/GreenLight-IUT-Techathon-Hackathon}{GitHub}}
           \resumeItemListStart
-            \resumeItem{\textbf{IUT Techathon 2026 finalist.} Lets a robotics team test a motion change on a 3D arm in the browser before it reaches real, expensive hardware.}
+            \resumeItem{\textbf{IUT Techathon 2026 finalist.} Lets a robotics team test a motion change on a 3D arm in the browser first.}
             \resumeItem{Six inputs (joystick, keyboard, voice keywords, a \textbf{Gemini voice agent}, autonomous PIN entry, natural language) all become one command and run through one pipeline: an \textbf{inverse-kinematics planner}, a \textbf{safety gate}, then the executor, so no input can skip the gate. Wrote all of the software, 56 of 61 commits.}
           \resumeItemListEnd
 
       \resumeProjectHeading
           {\textbf{DimSum: LLM-Assisted Energy Optimizer (Team of 4)} $|$ \emph{Bun, TypeScript, Gemini API, Zod}}{2026 $|$ \lnk{https://dimsum.web-applications.workers.dev/}{Live} $|$ \lnk{https://github.com/SamisDone/DimSum-BUP-CSE-Fest-Preli-Team-PTSD}{GitHub}}
           \resumeItemListStart
-            \resumeItem{Turns a campus operator's plain-English notes into the cheapest 24-hour power plan that breaks no rules. An LLM asked for the plan returns one that looks right and quietly breaks a constraint, so the model only reads the notes and a linear-program solver writes the plan.}
-            \resumeItem{Built the \textbf{Gemini interpreter} and the \textbf{deterministic guardrail layer}: the model may only return flat fields, so malformed output cannot reach the solver, and the guardrails repair each directive or discard it, with retries and a regex fallback when the API is rate limited.}
+            \resumeItem{Turns a campus operator's plain-English notes into the cheapest 24-hour power plan that breaks no rules. An LLM's own plan can quietly break a constraint, so the model only reads the notes and a linear-program solver writes the plan.}
+            \resumeItem{Built the \textbf{Gemini interpreter} and the \textbf{deterministic guardrail layer}: the model may only return flat fields, so malformed output cannot reach the solver, and the guardrails repair or discard each directive, with a regex fallback.}
             \resumeItem{Cut median model latency from \textbf{5.7s to 2.3s} without losing accuracy; 22 of 22 guardrail tests pass, and all ten published scenarios reproduce the reference cost exactly.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{RentEase: Property Management System (Team)} $|$ \emph{React, TypeScript, Express, PostgreSQL}}{2026 $|$ \lnk{https://github.com/maha-shweta/Rent_Ease}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Built the \textbf{landlord portal's front end}: dashboard, properties, tenants, leases, payments, utilities and analytics. Also fixed the tenant logout redirect and documented the codebase.}
           \resumeItemListEnd
 
     \resumeSubHeadingListEnd
