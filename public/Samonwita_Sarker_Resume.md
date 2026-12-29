@@ -63,10 +63,10 @@ Clients: [Fast Lane Financials](https://fast-lane-financials.qn-ef.workers.dev/)
 
 ### Holdfast: Partner Ordering API (Solo)
 
-*Django, PostgreSQL, Celery, Redis, Docker* | 2026 | [GitHub](https://github.com/SamisDone/holdfast)
+*Django, Next.js, PostgreSQL, Celery, Redis, Docker* | 2026 | [Live](https://p01--holdfast--vt7f976qdfrm.code.run/) | [GitHub](https://github.com/SamisDone/holdfast)
 
-- A REST API for a company's partners to order its stock. Checking stock and then saving lets simultaneous orders sell units that do not exist, so it **locks the product rows in PostgreSQL** before counting: of 20 orders placed at once for 5 units, exactly 5 are accepted.
-- **Celery** makes the PDF invoices and expires unconfirmed holds; if Redis is down, the order still confirms and its invoice is queued later. **18 tests** cover the race, double confirmation, expiry and partner isolation.
+- A REST API and **Next.js** site for a company's partners to order its stock. Checking stock and then saving lets simultaneous orders sell units that do not exist, so it **locks the product rows in PostgreSQL** before counting: of 20 orders placed at once for 5 units, exactly 5 are accepted.
+- **Celery** makes the PDF invoices and expires unconfirmed holds; if Redis is down, the order still confirms and its invoice is queued later. **46 Django and 24 browser tests** run on every push, one with two browsers ordering the last units at once.
 
 ### Chrome Extensions (Solo): RIPHours & TabSaver
 

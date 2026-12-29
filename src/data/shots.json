@@ -97,5 +97,10 @@
   "fastlane": {
     "captured": "2026-12-26",
     "url": "https://fast-lane-financials.qn-ef.workers.dev/"
+  },
+  "holdfast": {
+    "captured": "2026-12-29",
+    "url": "https://github.com/SamisDone/holdfast",
+    "kind": "readme"
   }
 }

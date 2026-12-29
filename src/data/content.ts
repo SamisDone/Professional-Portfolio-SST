@@ -568,6 +568,59 @@ export const featured: Project[] = [
       "Released as version 0.2.1 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site, and it installs its own signed updates. In a stress run it compared 100,000 files (5 GB) in 4.3 seconds on a warm cache, using 208 MB of memory. 99 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux in CI.",
   },
   {
+    /**
+     * All 69 commits are hers. The shot is the last frame of the README's
+     * recording of two partners ordering the same 5 ladders, with its grey
+     * ground extended to 16:10. The demo login is printed on the live login
+     * page. Test counts are from the CI run on f93e173 (29 Dec 2026): 46 in
+     * pytest, 15 front-end unit tests, and 24 in Playwright, which reports 26
+     * because it counts the two logins that set up the others.
+     */
+    slug: "holdfast",
+    title: "Holdfast",
+    kind: "Ordering API",
+    year: "2026",
+    summary:
+      "An ordering API that never sells stock it does not have: of 20 orders placed at once for the last 5 units, exactly 5 are accepted.",
+    stack: ["Django", "Django REST Framework", "PostgreSQL", "Celery", "Redis", "Next.js", "TypeScript", "Docker"],
+    role: "Solo developer",
+    flow: [
+      "A partner logs in to the Next.js site and orders, or calls the API with a token",
+      "The product rows are locked, always in id order, and only then is the free stock counted",
+      "Enough stock holds the units for 15 minutes; if any item is short, the whole order gets a 409",
+      "Confirming takes the units out of stock once, however many times it is sent",
+      "Celery makes the PDF invoice, and marks holds that ran out as expired",
+    ],
+    repo: "https://github.com/SamisDone/holdfast",
+    live: "https://p01--holdfast--vt7f976qdfrm.code.run/",
+    liveLabel: "Try the demo",
+    shot: "/shots/holdfast.jpg",
+    shotAlt:
+      "Two partners after ordering the last 5 ladders at the same moment. Bob's order is held, with 14:57 left to confirm it. Alice's page says that nothing was ordered, because 0 are available.",
+    problem:
+      "When many partners order the last few units at the same moment, checking the stock and then saving the order can accept them all and sell units that do not exist. Each request reads the same free stock before any of the others has saved.",
+    approach: [
+      {
+        lead: "Lock, then count",
+        text: "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever.",
+      },
+      {
+        lead: "Holds that end on time",
+        text: "A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired. The countdown on the page runs from the server's time, so a wrong clock on the partner's computer does not change it.",
+      },
+      {
+        lead: "Invoices that survive an outage",
+        text: "They are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice. Running the invoice task twice still makes one invoice.",
+      },
+      {
+        lead: "Partners kept apart",
+        text: "A partner who asks for another partner's order gets a 404, because a 403 would say that it exists. The site keeps the login token in a cookie that scripts on the page cannot read.",
+      },
+    ],
+    outcome:
+      "Live on Northflank, with a demo account shown on the login page. A command in the repository shows what the lock does: with it, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with it switched off, all 20 are accepted and the product is oversold by 15. Every push runs 46 Django tests, 15 front-end unit tests and 24 browser tests, one of which has two browsers order the last units at the same moment.",
+  },
+  {
     slug: "tabsaver",
     title: "TabSaver",
     kind: "Chrome extension",
@@ -899,58 +952,6 @@ export const featured: Project[] = [
  * work that is not deployed, or a service that only answers requests.
  */
 export const notable: Project[] = [
-  {
-    /**
-     * All 27 commits are hers. There is no deployment, so the panel carries
-     * the README's race demo in place of a screenshot. Both demo runs and the
-     * test count (14) were reproduced from a clean copy on 2026-12-26.
-     */
-    slug: "holdfast",
-    title: "Holdfast",
-    kind: "Ordering API",
-    year: "2026",
-    summary:
-      "An ordering API that never sells stock it does not have: of 20 orders placed at once for the last 5 units, exactly 5 are accepted.",
-    stack: ["Django", "Django REST Framework", "PostgreSQL", "Celery", "Redis", "Docker"],
-    role: "Solo developer",
-    flow: [
-      "A partner places an order, signed in with a token",
-      "The product rows are locked, always in id order, and only then is the free stock counted",
-      "Enough stock holds the units for 15 minutes; if any item is short, the whole order gets a 409",
-      "Confirming takes the units out of stock once, however many times it is sent",
-      "Celery makes the PDF invoice, and marks holds that ran out as expired",
-    ],
-    repo: "https://github.com/SamisDone/holdfast",
-    figures: [
-      { value: "20", label: "Orders at once" },
-      { value: "5", label: "Units in stock" },
-      { value: "5", label: "Accepted" },
-      { value: "15", label: "Refused (409)" },
-    ],
-    figuresSource: { href: "https://github.com/SamisDone/holdfast#see-the-problem", label: "Race demo in the README" },
-    problem:
-      "When many partners order the last few units at the same moment, checking the stock and then saving the order can accept them all and sell units that do not exist. Each request reads the same free stock before any of the others has saved.",
-    approach: [
-      {
-        lead: "Lock, then count",
-        text: "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever.",
-      },
-      {
-        lead: "Holds that end on time",
-        text: "A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired.",
-      },
-      {
-        lead: "Invoices that survive an outage",
-        text: "They are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice. Running the invoice task twice still makes one invoice.",
-      },
-      {
-        lead: "Partners kept apart",
-        text: "A partner who asks for another partner's order gets a 404, because a 403 would say that it exists.",
-      },
-    ],
-    outcome:
-      "A command in the repository shows the difference. With the lock, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with the lock switched off, all 20 are accepted and the product is oversold by 15. 18 tests cover that race, double confirmation, expiry, invoices, stock edits in the admin and keeping partners apart. It runs with Docker Compose and has not been deployed.",
-  },
   {
     /**
      * RUET CSE Fest 2K27, as team curl-marx, four people. The repository is
