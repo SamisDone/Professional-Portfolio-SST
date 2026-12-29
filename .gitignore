@@ -41,9 +41,9 @@ showcase/
 # Font source archives
 *.zip
 
-# LaTeX build output for the CV; the PDF that ships is public/Samonwita_Sarker_CV.pdf
-cv/*
-!cv/*.tex
+# LaTeX build output for the resume; the PDF that ships is public/Samonwita_Sarker_Resume.pdf
+resume/*
+!resume/*.tex
 
 # Output of scripts/measure-pages.mjs
 .measure/

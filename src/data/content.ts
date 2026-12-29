@@ -1,9 +1,9 @@
 /** Defined by vite.config.ts. Declared here as well as in vite-env.d.ts
     because the config imports this file, where that declaration is not in scope. */
-declare const __CV_VERSION__: string;
+declare const __RESUME_VERSION__: string;
 
 // Every string a visitor reads lives here. Links were taken from the link
-// annotations inside the CV PDF, not from the visible link text, so each one
+// annotations inside the resume PDF, not from the visible link text, so each one
 // resolves to the real destination.
 
 export const profile = {
@@ -27,11 +27,14 @@ export const profile = {
   /**
    * The `?v=` is a content hash stamped in by vite.config.ts, not decoration.
    * The path is stable so pasted links keep working; the token is what stops a
-   * browser serving a CV it cached before the last rebuild.
+   * browser serving a resume it cached before the last rebuild.
    */
   // Guarded because vite.config.ts imports this file, through lib/meta.ts, to
   // name the case study routes, and the define does not exist in the config.
-  resumeUrl: `/Samonwita_Sarker_CV.pdf?v=${typeof __CV_VERSION__ === "undefined" ? "dev" : __CV_VERSION__}`,
+  resumeUrl: `/Samonwita_Sarker_Resume.pdf?v=${typeof __RESUME_VERSION__ === "undefined" ? "dev" : __RESUME_VERSION__}`,
+  /** The same resume as Markdown, written from the LaTeX by
+      scripts/make-resume-md.mjs. */
+  resumeMdUrl: `/Samonwita_Sarker_Resume.md?v=${typeof __RESUME_VERSION__ === "undefined" ? "dev" : __RESUME_VERSION__}`,
   standfirst: "CSE '27, CUET",
   /** The second half of the label line over the name on the home page. */
   openTo: "Open to SWE and ML roles",
@@ -77,7 +80,7 @@ export type Project = {
   figureNote?: string;
   stack: string[];
   /**
-   * Who I was on it. Set on every project, in the CV's words where the CV
+   * Who I was on it. Set on every project, in the resume's words where the resume
    * states it and from the owner otherwise: a portfolio that implies solo work
    * on a team project is the one mistake here worth avoiding. On a repository
    * that is not hers, this is what the card and the repositories table show
@@ -351,14 +354,14 @@ export const featured: Project[] = [
     kind: "Job search app",
     year: "2026",
     summary:
-      "A free, self-hostable job search app: one master profile, a CV tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
+      "A free, self-hostable job search app: one master profile, a resume tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Gemini API", "Zod"],
     role: "Solo developer",
     flow: [
-      "A CV in LaTeX, PDF, Word or Markdown, a LinkedIn export, a GitHub profile and a portfolio merge into one master profile",
+      "A resume in LaTeX, PDF, Word or Markdown, a LinkedIn export, a GitHub profile and a portfolio merge into one master profile",
       "Gemini parses a pasted job post into must-have and nice-to-have keywords",
       "A deterministic matcher splits them into what the profile proves and what it lacks",
-      "Gemini rewrites the CV, and code checks every bullet against the profile items it cites",
+      "Gemini rewrites the resume, and code checks every bullet against the profile items it cites",
       "LaTeX to open in Overleaf, with an estimated ATS match that shows its working",
     ],
     repo: "https://github.com/SamisDone/OurJob",
@@ -366,13 +369,13 @@ export const featured: Project[] = [
     liveLabel: "Try the demo",
     shot: "/shots/ourjob.jpg",
     shotAlt:
-      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored CV's estimated ATS match of 79 out of 100 with its required keywords counted.",
+      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored resume's estimated ATS match of 79 out of 100 with its required keywords counted.",
     problem:
-      "Tailoring a CV to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
+      "Tailoring a resume to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
     approach:
-      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the CV, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. A newer CV can be uploaded at any time: the app lists what is new, changed or missing against the profile and saves only the changes you tick. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a CV goes to Google under its owner's account and the deployment pays nothing.",
+      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the resume, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. A newer resume can be uploaded at any time: the app lists what is new, changed or missing against the profile and saves only the changes you tick. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a resume goes to Google under its owner's account and the deployment pays nothing.",
     outcome:
-      "Live, with a demo that needs no account: it tailors a made-up engineer's CV to any pasted job post. The daily search checks about 130 companies' own job boards. 597 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
+      "Live, with a demo that needs no account: it tailors a made-up engineer's resume to any pasted job post. The daily search checks about 130 companies' own job boards. 597 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
   },
   {
     /**
@@ -1276,7 +1279,7 @@ export const experience: Role[] = [
     ],
   },
   {
-    // Named and worded as the CV has it. One line; the full case study is the
+    // Named and worded as the resume has it. One line; the full case study is the
     // second card on /work.
     org: "PIERRA",
     role: "Freelance web developer",
@@ -1295,15 +1298,15 @@ export const about = {
     // The extensions, the client site and the two papers are on Home and
     // Research with their receipts; saying them again here, unlinked, made
     // About longer than three phone screens.
-    // The first sentence is the CV's summary line, so the two say the same.
+    // The first sentence is the resume's summary line, so the two say the same.
     "I am a full-stack engineer building LLM-backed products end to end: React and Next.js front ends, Node.js and Python back ends, and the guardrails, evaluation and data pipelines around the model. I study Computer Science and Engineering at CUET and graduate in 2027.",
     "Half of my time goes to building software, and the other half to research on explainable AI and NLP, with a thesis in progress on reading Bangla off photographs.",
     "The thread between the two is that I like problems where the engineering and the reasoning both have to hold up. A model whose predictions you can defend. An extension that keeps a promise about your privacy. A schema that stays correct as it grows.",
   ],
-  // The CV's Technical Skills, less what nothing on the site uses: each item
+  // The resume's Technical Skills, less what nothing on the site uses: each item
   // links to the work that uses it (skillReceipts in src/lib/projects.ts), so
-  // Java, C, scikit-learn and the CV's non-tool phrases are left off. The
-  // CV's Full-Stack line is split in two so the four columns fill.
+  // Java, C, scikit-learn and the resume's non-tool phrases are left off. The
+  // resume's Full-Stack line is split in two so the four columns fill.
   stack: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "PHP", "SQL"] },
     { group: "Full-stack", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI", "Django", "Bun", "REST"] },
@@ -1313,7 +1316,7 @@ export const about = {
 };
 
 /**
- * Off the CV, and on the site for the first time. A portfolio that never says
+ * Off the resume, and on the site for the first time. A portfolio that never says
  * where someone studies sends a recruiter looking for it, and the only copy
  * was a PDF download away.
  */
@@ -1323,10 +1326,10 @@ export const education = [
     award: "B.Sc. in Computer Science and Engineering",
     period: "2023 to 2027",
     /**
-     * The same line the CV prints, so a reader who has both sees one figure.
+     * The same line the resume prints, so a reader who has both sees one figure.
      * The site used to plot term GPAs instead and print no cumulative at all,
      * which put the Level 2 dip front and centre and still disagreed with the
-     * CV. Confirm 3.51 against the transcript before changing it.
+     * resume. Confirm 3.51 against the transcript before changing it.
      */
     note: "CGPA 3.51 after six of eight terms, latest term 3.85.",
   },
@@ -1547,7 +1550,7 @@ export const trajectoryNote =
 
 /**
  * The education entry above the chart carries the cumulative 3.51, the same
- * figure the CV prints, so this caption only has to say what each point is.
+ * figure the resume prints, so this caption only has to say what each point is.
  */
 /** Pinned to the chart: its y axis starts at 3.0, not 0. */
 export const trajectoryAxisNote = "Axis zoomed to 3.0 to 4.0";

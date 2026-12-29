@@ -57,7 +57,7 @@ function Skill({ name }: { name: string }) {
  *
  * The markup is in phone order: the heading, the first paragraph, the two
  * buttons, Education, then the rest of the paragraphs, so a phone reaches the
- * CV and the degree before the longer story. From `lg` the grid puts the
+ * resume and the degree before the longer story. From `lg` the grid puts the
  * buttons straight under the heading and the paragraphs below them, with
  * Education spanning the right column. The last row takes any spare height,
  * so a tall right column never opens gaps between the paragraphs.
@@ -73,9 +73,12 @@ export default function About() {
         <p className="t-lead mt-8 max-w-measure lg:col-span-7 lg:row-start-3">{first}</p>
         <div className="mt-8 flex flex-wrap gap-4 lg:col-span-7 lg:row-start-2">
           <Button href={profile.resumeUrl} variant="primary">
-            Download the CV
+            Download the resume
           </Button>
           <Button href={profile.linkedin}>LinkedIn</Button>
+          <TextLink href={profile.resumeMdUrl} label="Resume in Markdown" className="t-small self-center">
+            Resume in Markdown
+          </TextLink>
         </div>
 
         <section

@@ -181,13 +181,13 @@ function routeMetaPlugin(): Plugin {
 }
 
 /**
- * A short content hash of the CV, stamped onto the link the site renders as
- * `?v=`, so an updated CV is never served from a stale cache while its path,
+ * A short content hash of the resume, stamped onto the link the site renders as
+ * `?v=`, so an updated resume is never served from a stale cache while its path,
  * which people paste into applications, stays the same.
  */
-function cvVersion() {
+function resumeVersion() {
   try {
-    return createHash("sha1").update(readFileSync("public/Samonwita_Sarker_CV.pdf")).digest("hex").slice(0, 8);
+    return createHash("sha1").update(readFileSync("public/Samonwita_Sarker_Resume.pdf")).digest("hex").slice(0, 8);
   } catch {
     return "dev";
   }
@@ -240,7 +240,7 @@ function shotLoops() {
 export default defineConfig(({ isSsrBuild }) => ({
   define: {
     __SHOT_LOOPS__: JSON.stringify(shotLoops()),
-    __CV_VERSION__: JSON.stringify(cvVersion()),
+    __RESUME_VERSION__: JSON.stringify(resumeVersion()),
     __CERTIFICATES__: JSON.stringify(certificates()),
     __BUILD__: JSON.stringify(buildStamp()),
   },

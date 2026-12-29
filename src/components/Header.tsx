@@ -63,7 +63,7 @@ function ReadProgress() {
  * section colour, like a divider in a ring binder; the active tab is filled
  * with it and covers the header's rule, so it joins the page under it.
  *
- * Seven tabs, the wordmark and the CV need about 900px, so the tabs show from
+ * Seven tabs, the wordmark and the resume need about 900px, so the tabs show from
  * `lg` up and a "Menu" button stands in below that.
  */
 export default function Header() {
@@ -161,7 +161,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="btn btn-secondary press hidden sm:inline-flex"
           >
-            CV (PDF) <Arrow dir="out" />
+            Resume (PDF) <Arrow dir="out" />
           </a>
           <button
             ref={menuButton}
@@ -227,7 +227,7 @@ export default function Header() {
             ))}
             <li className="pt-4 sm:hidden">
               <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary press">
-                CV (PDF) <Arrow dir="out" />
+                Resume (PDF) <Arrow dir="out" />
               </a>
             </li>
           </ul>

@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
-/** Content hash of public/Samonwita_Sarker_CV.pdf, defined in vite.config.ts. */
-declare const __CV_VERSION__: string;
+/** Content hash of public/Samonwita_Sarker_Resume.pdf, defined in vite.config.ts. */
+declare const __RESUME_VERSION__: string;
 
 /** The *-loop.mp4 files in public/shots, listed by vite.config.ts at build time. */
 declare const __SHOT_LOOPS__: string[];

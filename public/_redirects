@@ -17,6 +17,10 @@
 /work/finpulse /work/sixpence 301
 /work/financetracker /work/sixpence 301
 
+# The resume was served as a CV until December 2026, and that address is in
+# applications already sent.
+/Samonwita_Sarker_CV.pdf /Samonwita_Sarker_Resume.pdf 301
+
 # The single social card, replaced by one card per page in /og/. Link
 # previews already shared still ask for the old address.
 /og.png /og/home.png 301

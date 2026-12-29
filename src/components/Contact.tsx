@@ -155,7 +155,7 @@ export default function Contact() {
 
   /*
    * The markup is in phone order: the heading, the lead, the email address and
-   * the CV, then the form, then the details and the profiles, so a phone
+   * the resume, then the form, then the details and the profiles, so a phone
    * reaches both ways to write before anything else. From `lg` the form takes
    * the right column from the top with the profiles under it, and the details
    * sit under the email in the left one. The profiles used to follow the
@@ -177,7 +177,7 @@ export default function Contact() {
           <a href={`mailto:${profile.email}`} className="link tap t-body font-semibold">
             {profile.email}
           </a>
-          <Button href={profile.resumeUrl}>Download the CV</Button>
+          <Button href={profile.resumeUrl}>Download the resume</Button>
         </div>
       </section>
 

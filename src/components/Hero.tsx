@@ -32,7 +32,7 @@ export default function Hero() {
           <Button to="/work" variant="primary">
             See the work
           </Button>
-          <Button href={profile.resumeUrl}>CV (PDF)</Button>
+          <Button href={profile.resumeUrl}>Resume (PDF)</Button>
         </div>
       </div>
     </section>

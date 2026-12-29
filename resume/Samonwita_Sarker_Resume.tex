@@ -16,7 +16,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Samonwita Sarker, CV}, pdfauthor={Samonwita Sarker}}
+\hypersetup{pdftitle={Samonwita Sarker, Resume}, pdfauthor={Samonwita Sarker}}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -168,9 +168,9 @@
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{OurJob: Job Search App with CV Tailoring (Solo)} $|$ \emph{Next.js, PostgreSQL, Drizzle, Gemini API}}{2026 $|$ \lnk{https://ourjob-kappa.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/OurJob}{GitHub}}
+          {\textbf{OurJob: Job Search and Resume Tailoring (Solo)} $|$ \emph{Next.js, PostgreSQL, Drizzle, Gemini API}}{2026 $|$ \lnk{https://ourjob-kappa.vercel.app/}{Live} $|$ \lnk{https://github.com/SamisDone/OurJob}{GitHub}}
           \resumeItemListStart
-            \resumeItem{Tailors a CV to each pasted job post and lists fresh remote jobs every morning. Asked to tailor a CV, an LLM pastes the job's requirements in as experience you do not have, so here \textbf{the model writes and code decides}.}
+            \resumeItem{Tailors a resume to each pasted job post and lists fresh remote jobs every morning. Asked to tailor a resume, an LLM pastes the job's requirements in as experience you do not have, so here \textbf{the model writes and code decides}.}
             \resumeItem{A deterministic matcher splits the job's keywords into what the profile proves and what it lacks. A \textbf{validator} checks every rewritten bullet against the profile items it cites: each number and tool must come from them, and a missing keyword may not appear. Failing bullets go back to Gemini twice, then fall back to the original wording; every LLM output is checked with Zod.}
             \resumeItem{A daily \textbf{GitHub Actions} run reads about 130 companies' own job boards (Greenhouse, Lever, Ashby and three more) and remote job boards, keeps the last 7 days' posts open to where you live, and scores each against the profile. Each user brings their own Gemini key, stored encrypted.}
             \resumeItem{A public demo needs no account. \textbf{597 unit and 69 end-to-end tests} run in CI on every push, and axe finds no WCAG 2.2 AA violations on any page.}

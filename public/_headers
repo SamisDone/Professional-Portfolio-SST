@@ -3,7 +3,7 @@
 #
 # Cache-Control is set only where it differs from Pages' default. Pages
 # already sends HTML and other files "public, max-age=0, must-revalidate"
-# with an ETag, which is the short cache wanted for pages, the CV and the
+# with an ETag, which is the short cache wanted for pages, the resume and the
 # images with stable names. Two matching rules have their values joined with
 # a comma, so a site-wide Cache-Control here would contradict this one.
 
@@ -21,6 +21,10 @@
 
 /certificates/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# As plain text, so a browser shows it: some download text/markdown instead.
+/Samonwita_Sarker_Resume.md
+  Content-Type: text/plain; charset=utf-8
 
 /*
   X-Content-Type-Options: nosniff

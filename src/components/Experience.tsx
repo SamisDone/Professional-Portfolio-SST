@@ -1,5 +1,5 @@
 import { experience, profile } from "../data/content";
-import { Button, Label, ProofMark } from "./ui";
+import { Button, Label, ProofMark, TextLink } from "./ui";
 import DecodeText from "./DecodeText";
 
 /**
@@ -15,10 +15,13 @@ export default function Experience() {
           Experience.
         </DecodeText>
         <p className="t-lead mt-4 max-w-[46ch]">Industrial attachment, contract and freelance work.</p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button href={profile.resumeUrl} variant="primary">
-            Download the CV
+            Download the resume
           </Button>
+          <TextLink href={profile.resumeMdUrl} label="Resume in Markdown" className="t-small">
+            Resume in Markdown
+          </TextLink>
         </div>
       </section>
 

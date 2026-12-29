@@ -107,7 +107,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
      by posting the form, so it is kept out of search and the sitemap. */
   "/contact/sent": page(
     "Message sent",
-    "Your message is on its way. This is the page the contact form returns to after a successful send, with the ways back to the work, the research and the CV.",
+    "Your message is on its way. This is the page the contact form returns to after a successful send, with the ways back to the work, the research and the resume.",
     { noindex: true },
   ),
 };

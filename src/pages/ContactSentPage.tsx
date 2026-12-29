@@ -23,7 +23,7 @@ export default function ContactSentPage() {
           <Button to="/work" variant="primary">
             See the work
           </Button>
-          <Button href={profile.resumeUrl}>CV (PDF)</Button>
+          <Button href={profile.resumeUrl}>Resume (PDF)</Button>
         </div>
         <p className="t-small mt-8">
           <TextLink to="/contact" arrow="left">
