@@ -23,6 +23,7 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   ContactPage: () => import("../pages/ContactPage"),
   RepositoriesPage: () => import("../pages/RepositoriesPage"),
   PrivacyPage: () => import("../pages/PrivacyPage"),
+  DevelopersPage: () => import("../pages/DevelopersPage"),
   CertificatesPage: () => import("../pages/CertificatesPage"),
   ContactSentPage: () => import("../pages/ContactSentPage"),
   NotFoundPage: () => import("../pages/NotFoundPage"),
@@ -38,6 +39,7 @@ const NAMED: Record<string, string> = {
   "/contact": "ContactPage",
   "/repositories": "RepositoriesPage",
   "/privacy": "PrivacyPage",
+  "/developers": "DevelopersPage",
   "/certificates": "CertificatesPage",
   "/contact/sent": "ContactSentPage",
 };

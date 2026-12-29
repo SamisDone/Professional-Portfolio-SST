@@ -1,12 +1,15 @@
 /*
- * Renders public/favicon.svg into public/favicon.ico, at 16, 32 and 48px, and
- * into icon-192.png and icon-512.png for public/site.webmanifest.
+ * Draws the mark (src/lib/logo.ts) into public/: favicon.svg, favicon.ico at
+ * 16, 32 and 48px, and for public/site.webmanifest icon-192.png, icon-512.png
+ * and icon-maskable-512.png. A phone may cut the last one to a circle, so the
+ * mark is smaller on it, inside the middle 80% that is always kept.
  *
  * Browsers that read the SVG never ask for this file, but crawlers, feed
  * readers and older browsers ask for /favicon.ico by name. Each size is a PNG
  * inside the ICO container, which every browser since IE11 reads.
  *
- * Run by hand after changing the SVG, never during a build:
+ * Run by hand after changing the mark, never during a build, and then
+ * scripts/make-og.mjs, which draws it on the social cards:
  *
  *   node scripts/make-favicon.mjs
  */
@@ -14,9 +17,14 @@ import { chromium } from "playwright";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { logoSvg } from "../src/lib/logo.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const svg = readFileSync(resolve(root, "public/favicon.svg"), "utf8");
+const css = readFileSync(resolve(root, "src/index.css"), "utf8");
+const token = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))[1];
+// Pink, the colour of Home, which is what the header shows there.
+const svg = logoSvg(token("ink"), token("paper"), token("pink"));
+writeFileSync(resolve(root, "public/favicon.svg"), svg);
 const SIZES = [16, 32, 48];
 
 const browser = await chromium.launch();
@@ -30,6 +38,13 @@ for (const size of [...SIZES, 192, 512]) {
   if (SIZES.includes(size)) pngs.push(png);
   else writeFileSync(resolve(root, `public/icon-${size}.png`), png);
   await page.close();
+}
+{
+  const page = await browser.newPage({ viewport: { width: 512, height: 512 } });
+  await page.setContent(
+    `<!doctype html><style>*{margin:0}body{height:512px;display:grid;place-items:center;background:${token("ink")}}svg{display:block;width:336px;height:336px}</style>${svg}`,
+  );
+  writeFileSync(resolve(root, "public/icon-maskable-512.png"), await page.screenshot({ type: "png" }));
 }
 await browser.close();
 

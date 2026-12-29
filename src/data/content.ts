@@ -8,7 +8,6 @@ declare const __RESUME_VERSION__: string;
 
 export const profile = {
   name: "Samonwita Sarker",
-  initials: "SS",
   /** On About, 4:5. How the files are made is in the README, under Editing content. */
   portrait: {
     src: "/portrait.jpg",
@@ -56,6 +55,80 @@ export const profile = {
   positioning:
     "I build LLM-backed products end to end, and I research how to make a model's predictions explainable.",
 };
+
+/**
+ * One resume per kind of role, all from resume/Samonwita_Sarker_Resume.tex.
+ * The first is the main one, the file every Resume button opens. The other
+ * three are composed from its own entries by scripts/make-resume-variants.mjs,
+ * so they reorder and shorten it and never say anything it does not.
+ *
+ * General versions only. A resume written for one company's job post is never
+ * put here.
+ */
+export type Resume = { title: string; note: string; href: string };
+export const resumes: Resume[] = [
+  { title: "Full-stack AI engineer", note: "The main one, with everything on it", href: profile.resumeUrl },
+  { title: "Full-stack engineer", note: "Web apps, databases and extensions first", href: "/resumes/Samonwita_Sarker_Resume_Full_Stack.pdf" },
+  { title: "AI and ML engineer", note: "LLM work, research and evaluation first", href: "/resumes/Samonwita_Sarker_Resume_AI_ML.pdf" },
+  { title: "One page", note: "The short version, for forms that ask for it", href: "/resumes/Samonwita_Sarker_Resume_One_Page.pdf" },
+];
+
+/**
+ * "How I work", near the end of Home. Each step is something a project here
+ * already did, in the words of its own entry below, and links to it.
+ */
+export type WorkStep = { title: string; text: string; to: string; from: string };
+export const howIWork: WorkStep[] = [
+  {
+    title: "Find where it breaks",
+    text: "In StockMaster, my PHP course project, any screen could overwrite a stock count, so nobody could say why a count was what it was. I rebuilt it as Stocktake, starting from that fault.",
+    to: "/work/stocktake",
+    from: "Stocktake",
+  },
+  {
+    title: "Put the rule in code",
+    text: "Telling a model not to invent experience was not enough. In OurJob, code checks every resume bullet the model writes, and one that fails is sent back, replaced or dropped.",
+    to: "/work/ourjob",
+    from: "OurJob",
+  },
+  {
+    title: "Measure, and say how",
+    text: "Fileverge compared 100,000 files in 4.3 seconds. That was on a warm cache, which makes it faster, so the case study says so.",
+    to: "/work/fileverge",
+    from: "Fileverge",
+  },
+];
+
+/** Working principles, on About. Each one links to where it was kept. */
+export type Principle = { title: string; text: string; links: { label: string; to: string }[] };
+export const principles: Principle[] = [
+  {
+    title: "A claim needs a receipt",
+    text: "If I say it here, I link to where you can check it: a store listing, a paper, a repository or the running app.",
+    links: [{ label: "All projects and source", to: "/repositories" }],
+  },
+  {
+    title: "Say who did what",
+    text: "Team work is marked as team work, with my part written down and my teammates' parts left to them.",
+    links: [{ label: "My part in Bloop", to: "/work/bloop" }],
+  },
+  {
+    title: "Leave nobody out",
+    text: "Bloop works by keyboard, by ear and in braille. Bloop and Stocktake both work fully in Bangla as well as English.",
+    links: [
+      { label: "Bloop", to: "/work/bloop" },
+      { label: "Stocktake", to: "/work/stocktake" },
+    ],
+  },
+  {
+    title: "Collect less",
+    text: "RIPHours makes no network requests at all. Kaker Theng has no accounts and deletes drawings after an hour.",
+    links: [
+      { label: "RIPHours", to: "/work/riphours" },
+      { label: "Kaker Theng", to: "/work/kakertheng" },
+    ],
+  },
+];
 
 /**
  * The strip directly under the hero. Four claims, each with the receipt
@@ -1847,7 +1920,7 @@ export const contactForm = {
  * location for it; the free plan stores submissions for one year.
  */
 export const privacy = {
-  updated: "2026-11-20",
+  updated: "2026-12-29",
   sections: [
     {
       heading: "In short",
@@ -1888,6 +1961,13 @@ export const privacy = {
           href: "https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/",
         },
         { label: "Cloudflare's launch post, December 2020", href: "https://blog.cloudflare.com/privacy-first-web-analytics/" },
+      ],
+    },
+    {
+      heading: "Search and the API",
+      body: [
+        "The site's search runs in your browser. What you type is matched on your own device and is not sent anywhere.",
+        "The JSON files and the MCP server on the Developers page are read-only and need no account or key. They only return what the pages already say, and I keep no record of who asks for them or what they ask. Like every page here, they are delivered by Cloudflare.",
       ],
     },
     {

@@ -1,0 +1,12 @@
+// Credits time since the last call, but never past a minute after the last
+// reported activity. Call it before changing lastActivityAt or the tracked
+// tab, so time the worker spent asleep is not credited later.
+function credit(now = Date.now()) {
+  if (!tracker.domain) {
+    tracker.lastTick = now;
+    return 0;
+  }
+  const until = Math.min(now, tracker.lastActivityAt + IDLE_MS);
+  let ms = until - tracker.lastTick;
+  tracker.lastTick = Math.max(tracker.lastTick, now);
+  if (ms <= 0) return 0;

@@ -1,4 +1,4 @@
-import { about, education, profile } from "../data/content";
+import { about, education, principles, profile } from "../data/content";
 import Entry from "./Entry";
 import Trajectory from "./Trajectory";
 import { caseStudyPath, skillReceipts } from "../lib/projects";
@@ -128,6 +128,34 @@ export default function About() {
           ))}
         </div>
       </div>
+
+      <section aria-labelledby="principles" className="shell tier-b">
+        <div className="border-t-4 border-ink pt-6">
+          <h2 id="principles" className="t-h3">
+            What I hold myself to
+          </h2>
+          <ul className="m-0 mt-4 grid list-none p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {principles.map((p, i) => (
+              <li
+                key={p.title}
+                className={`flex flex-col border-t border-ink py-4 sm:pr-6 ${i > 0 ? "lg:border-l-2 lg:pl-6" : ""} ${
+                  i % 2 === 1 ? "sm:border-l-2 sm:pl-6" : ""
+                }`}
+              >
+                <h3 className="t-body m-0 font-semibold">{p.title}</h3>
+                <p className="t-body m-0 mt-1">{p.text}</p>
+                <p className="tap-row m-0 mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-3">
+                  {p.links.map((l) => (
+                    <TextLink key={l.to} to={l.to} className="t-small">
+                      {l.label}
+                    </TextLink>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section aria-labelledby="stack" className="shell tier-b">
         <div className="border-t-4 border-ink pt-6">

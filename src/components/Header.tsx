@@ -4,6 +4,8 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../data/content";
 import { ROUTES } from "../lib/routes";
 import Arrow from "./Arrow";
+import Logo from "./Logo";
+import Search from "./Search";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -63,8 +65,8 @@ function ReadProgress() {
  * section colour, like a divider in a ring binder; the active tab is filled
  * with it and covers the header's rule, so it joins the page under it.
  *
- * Seven tabs, the wordmark and the resume need about 900px, so the tabs show from
- * `lg` up and a "Menu" button stands in below that.
+ * Seven tabs, the mark, the resume and Search need about 1000px, so the
+ * tabs show from `lg` up and a "Menu" button stands in below that.
  */
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -116,17 +118,12 @@ export default function Header() {
         <Link
           to="/"
           aria-label={`${profile.name}, home`}
-          className="tap self-center whitespace-nowrap text-ink no-underline"
+          className="tap flex items-center gap-3 self-center whitespace-nowrap text-ink no-underline"
           style={{ lineHeight: 1 }}
         >
-          {/* The initials read as "ss" at 16px and width 112: a wide capital S
-              has the shape of a small s, and it stood no taller than the M of
-              the Menu button beside it. At width 100 and 20px it is taller
-              than it is wide and clearly taller than that M. */}
-          <span className="xl:hidden" style={{ fontWeight: 850, fontStretch: "100%", fontSize: "1.25rem", letterSpacing: "0.02em" }}>
-            {profile.initials}
-          </span>
-          <span className="hidden xl:inline" style={{ fontWeight: 700, fontStretch: "112%", fontSize: "1rem" }}>
+          <Logo className="h-[40px] w-[40px]" />
+          {/* From lg to xl the seven tabs leave room for the mark alone. */}
+          <span className="hidden sm:inline lg:hidden xl:inline" style={{ fontWeight: 700, fontStretch: "112%", fontSize: "1rem" }}>
             {profile.name}
           </span>
         </Link>
@@ -161,8 +158,13 @@ export default function Header() {
             rel="noopener noreferrer"
             className="btn btn-secondary press hidden sm:inline-flex"
           >
-            Resume (PDF) <Arrow dir="out" />
+            {/* From lg to xl the seven tabs leave no room for the "(PDF)". */}
+            <span>
+              Resume<span className="lg:sr-only xl:not-sr-only"> (PDF)</span>
+            </span>
+            <Arrow dir="out" />
           </a>
+          <Search />
           <button
             ref={menuButton}
             id="menu-button"

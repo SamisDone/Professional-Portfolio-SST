@@ -1,0 +1,7 @@
+fn ensure_unchanged(file: &File, expected: Expected) -> Result<(), HashError> {
+    let metadata = file.metadata()?;
+    if metadata.len() != expected.size || metadata.modified().ok() != expected.modified {
+        return Err(HashError::Changed);
+    }
+    Ok(())
+}

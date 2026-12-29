@@ -26,6 +26,12 @@
 /Samonwita_Sarker_Resume.md
   Content-Type: text/plain; charset=utf-8
 
+# The JSON files are for anyone's script, on any site. An hour's cache: they
+# only change when the site is deployed.
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

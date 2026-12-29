@@ -31,8 +31,7 @@ const CARDS: Card[] = [
 ];
 
 /**
- * The end of Home: the two papers and the Cortex role, drawn like the proof
- * row, so the page closes on evidence rather than on a lone button. One under
+ * The two papers and the Cortex role, drawn like the proof row. One under
  * another below lg, three across from there.
  */
 export default function Credentials() {

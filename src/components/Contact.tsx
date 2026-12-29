@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contactForm, profile } from "../data/content";
+import { contactForm, profile, resumes } from "../data/content";
 import { absolute } from "../lib/site";
+import Arrow from "./Arrow";
 import { Button, Label, TextLink } from "./ui";
 import DecodeText from "./DecodeText";
 
@@ -20,6 +21,15 @@ const SOCIALS = [
   { label: "LinkedIn", href: profile.linkedin, handle: "Samonwita Sarker" },
   { label: "Google Scholar", href: profile.scholar, handle: "Samonwita Sarker" },
   { label: "Codeforces", href: profile.codeforces, handle: profile.codeforcesHandle },
+];
+
+/** The rules between the four resumes: one column on a phone, two from sm,
+    four from lg. */
+const RESUME_RULES = [
+  "",
+  "border-t-2 sm:border-l-2 sm:border-t-0",
+  "border-t-2 lg:border-l-2 lg:border-t-0",
+  "border-t-2 sm:border-l-2 lg:border-t-0",
 ];
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -285,6 +295,30 @@ export default function Contact() {
               <TextLink href={s.href} className="t-small font-semibold">
                 {s.handle}
               </TextLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="resumes" className="mt-12 lg:col-span-12 lg:mt-18">
+        <h2 id="resumes" className="t-h3">
+          Resume, by role
+        </h2>
+        <ul className="m-0 mt-4 grid list-none border-t-2 border-ink p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {resumes.map((r, i) => (
+            <li key={r.title} className={`border-ink ${RESUME_RULES[i]}`}>
+              <a
+                href={r.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press press-quiet flex h-full flex-col p-4 text-ink no-underline [--fill-hover:var(--section-tint)]"
+              >
+                <span className="t-body font-semibold">{r.title}</span>
+                <span className="t-small mt-1 block">{r.note}</span>
+                <span className="t-label mt-auto block pt-3 text-ink-2">
+                  PDF <Arrow dir="out" />
+                </span>
+              </a>
             </li>
           ))}
         </ul>

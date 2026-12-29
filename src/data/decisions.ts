@@ -1,20 +1,25 @@
 /**
- * "Decisions" and "From the code" on the three flagship case studies.
+ * "Decisions" and "From the code" on the six case studies that lead /work.
  *
  * Every decision, reason and figure comes from the project's own repository:
  * Stocktake's README ("How the integrity works", "Engineering notes") and
  * src/db/migrations.test.ts; OurJob's DECISIONS.md (2026-10-29, 2026-10-30
  * and 2026-12-05) and src/lib/http/ssrf.ts; Bloop's source comments, only
- * from lines Samonwita committed.
+ * from lines Samonwita committed; RIPHours' background/worker.js and
+ * popup/popup.js; Kaker Theng's README, backend/app/jobs.py and ink.py;
+ * Fileverge's README ("How files are compared") and crates/engine.
  *
- * The snippets are exact copies, kept as text files so nothing is escaped or
+ * The snippets are exact copies (less any shared indentation), kept as text files so nothing is escaped or
  * compiled, and each link is pinned to the commit it was copied from. Bloop's
  * is from Samonwita's own first commit of the file, because a teammate has
  * since edited those lines.
  */
 import type { Point } from "./content";
 import bloop from "./snippets/bloop.txt?raw";
+import fileverge from "./snippets/fileverge.txt?raw";
+import kakertheng from "./snippets/kakertheng.txt?raw";
 import ourjob from "./snippets/ourjob.txt?raw";
+import riphours from "./snippets/riphours.txt?raw";
 import stocktake from "./snippets/stocktake.txt?raw";
 
 export type Decisions = {
@@ -87,6 +92,72 @@ export const decisions: Record<string, Decisions> = {
       caption: "The code behind the first decision, from my first version of it. A teammate has since made each message ready for braille displays.",
       file: "Announcer/index.tsx",
       href: "https://github.com/PratikDev/bloop/blob/2994b24f4ddc6b91f459b592fe152a91ad03eee7/src/components/Announcer/index.tsx#L17-L24",
+    },
+  },
+  riphours: {
+    points: [
+      {
+        lead: "The clock stops a minute after you do",
+        text: "Chrome shuts an extension's background code down whenever it likes, and computers go to sleep. Time is only counted up to a minute after your last activity, so an hour with the lid closed is never added to a site later.",
+      },
+      {
+        lead: "Every change waits its turn",
+        text: "Two tabs can report at the same moment. All changes go through one queue, and the time counted is saved together with the moment it was counted to. If Chrome stops the extension between two saves, no second is counted twice.",
+      },
+      {
+        lead: "Loosening a limit is slow on purpose",
+        text: "Raising or removing a limit means typing out a full sentence by hand, with pasting turned off. Capitals and spacing are forgiven, but every word has to be there.",
+      },
+    ],
+    code: {
+      text: riphours,
+      caption: "The start of the function behind the first decision. Everything the extension counts goes through it.",
+      file: "worker.js",
+      href: "https://github.com/SamisDone/RIPHours/blob/d3b9f5be6cbedb1508571cda396b043fb304ec87/extension/background/worker.js#L165-L176",
+    },
+  },
+  kakertheng: {
+    points: [
+      {
+        lead: "Ink is found by darkness, not colour",
+        text: "The sheet has pale printed letters to write over. Telling them from ink by colour would fail on a black-and-white print or a photocopy, so each photo is measured for how dark its own printed guides and the person's own pen are, and the line is drawn between the two.",
+      },
+      {
+        lead: "One heavy job at a time",
+        text: "The server is a free one with a tenth of a CPU and 512 MB of memory, and two photos at once could take it down. Up to five people wait in a line, and each one sees how many are ahead and roughly how long it will take.",
+      },
+      {
+        lead: "Photos and downloads go first",
+        text: "The preview is rebuilt while you draw. Someone waiting on a photo or their finished font should not have to wait behind it, so previews go last.",
+      },
+    ],
+    code: {
+      text: kakertheng,
+      caption: "The line behind the second and third decisions. A full line refuses new work instead of slowing everyone down.",
+      file: "jobs.py",
+      href: "https://github.com/SamisDone/Kaker-Theng/blob/955c3de7fd3b2c7303e2a2d654a3cfd46cae7a8e/backend/app/jobs.py#L63-L76",
+    },
+  },
+  fileverge: {
+    points: [
+      {
+        lead: "A file that changes while it is read is never called identical",
+        text: "Its size and date are checked before and after reading. If either moved, the result is unable to compare, with the reason, because the bytes read may never have existed together on disk.",
+      },
+      {
+        lead: "Dates are a note, never the verdict",
+        text: "A copy often carries a new date, and FAT32 drives only store times to the nearest two seconds. A different date is shown as a note beside an identical file. Only the contents decide.",
+      },
+      {
+        lead: "Unreadable is not the same as missing",
+        text: "If a folder on one side cannot be opened, the files opposite it might be there or might not. They are marked unable to compare, not missing, so nobody deletes the only copy of something on a guess.",
+      },
+    ],
+    code: {
+      text: fileverge,
+      caption: "The check behind the first decision. It runs before a file is read and again after.",
+      file: "hash.rs",
+      href: "https://github.com/SamisDone/Fileverge/blob/c1ece448664a8d5ab62cf044539b519226672ae7/crates/engine/src/hash.rs#L72-L78",
     },
   },
 };

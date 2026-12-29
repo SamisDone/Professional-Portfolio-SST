@@ -71,7 +71,7 @@ export const filtersOf = (p: Project) => WORK_FILTERS.filter((f) => f.test(p)).m
 /** Stack names that count as a skill on About, beyond the skill's own name. */
 const SKILL_ALSO: Record<string, string[]> = {
   SQL: ["SQL Server", "PostgreSQL"],
-  REST: ["REST API"],
+  REST: ["REST API", "Django REST Framework"],
   PHP: ["PHP 8"],
   // Cloudflare D1 is SQLite.
   SQLite: ["D1"],

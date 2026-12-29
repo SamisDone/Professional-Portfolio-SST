@@ -681,6 +681,12 @@
   .btn-secondary {
     --fill: var(--paper);
   }
+  /* The icon alone, square like the 48px buttons beside it. */
+  .search-button {
+    width: 48px;
+    justify-content: center;
+    padding: 0;
+  }
   .btn[disabled],
   .btn[aria-disabled="true"] {
     color: var(--ink-2);
@@ -914,6 +920,13 @@
   .code-sample code {
     font: inherit;
   }
+  /* An address or a name to type, inside a line of prose or a table. */
+  .code-inline {
+    font-family: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.8125em;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
 
   /* A bullet: a 6px ink square. */
   .square-bullet {
@@ -1077,6 +1090,67 @@ html.menu-open {
 }
 .inspect > figure {
   max-height: 92svh;
+}
+
+/*
+ * The search (components/SearchDialog.tsx): one sheet near the top of the
+ * screen, so the list grows downwards and the field never moves as results
+ * change. On a phone it takes the whole width. svh, so it stays clear of the
+ * address bar; the list scrolls inside it.
+ */
+.search {
+  width: min(100vw, 720px);
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+.search::backdrop {
+  background: var(--paper-2);
+}
+.search-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 100svh;
+}
+@media (min-width: 768px) {
+  .search {
+    margin-top: 8svh;
+  }
+  .search-sheet {
+    max-height: 80svh;
+  }
+}
+.search-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-list > :last-child {
+  border-bottom: 0;
+}
+/* One line per result, so the list can be run down by eye. */
+.search-note {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The browser's own clear button: Close and Esc already do that job. */
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+/* The mark on the chosen row is a colour, which Windows' high contrast mode
+   drops, so it gets an outline there. */
+@media (forced-colors: active) {
+  .search-list [aria-selected="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
 }
 
 

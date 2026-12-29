@@ -99,6 +99,10 @@ export const ROUTE_META: Record<string, PageMeta> = {
     "Certificates",
     "All 33 of my certificates as images: NASA Space Apps, hackathons and MUN, courses from freeCodeCamp, DataCamp and EDGE, and school olympiads and awards.",
   ),
+  "/developers": page(
+    "For developers",
+    "Everything on this site as data: read-only JSON files with an OpenAPI description, and an MCP server that lets Claude or another AI tool look things up.",
+  ),
   "/privacy": page(
     "Privacy",
     "What this site collects and why: the contact form's fields and where they go, what the analytics records, whether any cookies are set, and how to reach me.",

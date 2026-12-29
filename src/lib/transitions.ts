@@ -131,12 +131,12 @@ export function transitionTo(from: string, to: string, replace: boolean, pop: bo
     html.dataset.section = sectionFor(toPath);
     if (newPage) applyDocumentMeta(toPath);
     commit();
-    if (!newPage) return;
-    // A link to a place on the new page lands there; anything else starts at
+    // A link to a place on a page lands there, on the page already open too (a
+    // certificate picked in the search). Anything else on a new page starts at
     // the top, or back where it was on the browser's back and forward.
     const target = pop ? null : hashTarget(to);
     if (target) target.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
-    else window.scrollTo({ top: pop ? (positions.get(toPath) ?? 0) : 0, left: 0, behavior: "instant" as ScrollBehavior });
+    else if (newPage) window.scrollTo({ top: pop ? (positions.get(toPath) ?? 0) : 0, left: 0, behavior: "instant" as ScrollBehavior });
   };
 
   // A navigation mid-transition ends the running one where it stands.

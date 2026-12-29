@@ -60,6 +60,7 @@ export function AppShell() {
           <Route path="/contact" element={<RoutePage name="ContactPage" />} />
           <Route path="/repositories" element={<RoutePage name="RepositoriesPage" />} />
           <Route path="/privacy" element={<RoutePage name="PrivacyPage" />} />
+          <Route path="/developers" element={<RoutePage name="DevelopersPage" />} />
           <Route path="/certificates" element={<RoutePage name="CertificatesPage" />} />
           {/* Where the contact form returns with JavaScript off. */}
           <Route path="/contact/sent" element={<RoutePage name="ContactSentPage" />} />

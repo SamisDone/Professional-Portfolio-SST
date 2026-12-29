@@ -148,22 +148,24 @@ or an email to [sarker.samonwita@gmail.com](mailto:sarker.samonwita@gmail.com).
 
 | Route | What is on it |
 |---|---|
-| `/` | The name at poster scale, one line on what she does, four proof figures, and the three flagships as an index beside one exhibit frame that shows the row you point at |
+| `/` | The name at poster scale, one line on what she does, four proof figures, the three flagships as an index beside one exhibit frame that shows the row you point at, the two papers and the Cortex role, and "How I work" in three steps |
 | `/work` | Six projects with a screenshot each, then the rest as one-line rows, every one opening its case study; filter chips by kind, and from 1024px a sticky frame showing the row you point at |
 | `/work/<slug>` | A case study per project: problem, what was built, her part on team work, how it works, the result, with a sticky index of those sections from 1024px |
 | `/experience` | Team lead at BdREN Innovation (Cortex), Fleet AI, Inc., and two freelance client sites |
 | `/research` | An IEEE ICECTE 2026 paper, a first-author ACL 2026 system paper, and the thesis in progress |
-| `/about` | Introduction, education with the CGPA and a term-by-term trend chart, and the stack |
+| `/about` | Introduction, education with the CGPA and a term-by-term trend chart, four working principles, and the stack |
 | `/activities` | Leadership roles, competitions (each placing linked to its certificate) and courses |
-| `/contact` | Email, profiles and a contact form |
+| `/contact` | Email, profiles, a contact form, and the resume in four versions by role |
 | `/repositories` | Every project in one table with source and live links, including work on other people's repositories |
 | `/certificates` | All 33 certificates as images in three groups (courses, competitions and events, school), each opening full size; the paper ones scanned from photographs |
+| `/developers` | The site as data: the JSON files, their OpenAPI description and the MCP server, with how to connect |
 | `/privacy` | What the site stores and sends, and who hosts it |
 
 The seven in `ROUTES` are a reading sequence, numbered 01 to 07: the file tabs
 in the header, the left and right arrow keys and the pager at the foot of each
 page all walk them in that order. Case studies, `/repositories`,
-`/certificates` and `/privacy` are reached by link and sit outside the sequence.
+`/certificates`, `/developers` and `/privacy` are reached by link and sit
+outside the sequence.
 
 ## What it does well
 
@@ -172,10 +174,17 @@ page all walk them in that order. Case studies, `/repositories`,
   390x844 phone. Page length is measured by `scripts/measure-pages.mjs`
   against a budget of two screens at 1280x800 and three on a 390x844 phone;
   `/repositories` and the case studies, which have an index, are exempt. As
-  of November 2026 Home, Work and Experience are over it on a desktop, and
-  About and Activities on a phone.
+  of December 2026 Home, Work, Experience, About and Activities are over it at
+  both sizes, About and Activities on a desktop only just.
 - **Arrow-key navigation** between pages, with an instant swap and no
   transition to wait for.
+- **Search everything,** from the header or with Ctrl K (Cmd K on a Mac):
+  projects by name or stack, papers, roles, certificates, pages and resumes. It
+  runs in the browser (`src/lib/search.ts`), its code loads only when it is
+  about to be used, and nothing typed is sent anywhere.
+- **Readable by programs too.** The same content as read-only JSON under
+  `/api/v1`, with an OpenAPI description, and an MCP server at `/mcp` that an
+  AI tool can ask. See [/developers](https://samonwitasarker.pages.dev/developers).
 - **It works without JavaScript.** Every route, every case study included, is
   prerendered to real HTML, so search engines, link previews, applicant
   tracking systems and scrapers all read the full text.
@@ -213,7 +222,9 @@ page all walk them in that order. Case studies, `/repositories`,
 | Hosting | Cloudflare Pages |
 
 There are no other runtime dependencies. The contact form posts to
-[Static Forms](https://www.staticforms.dev), so there is no backend.
+[Static Forms](https://www.staticforms.dev). The one thing that runs on a
+server is the MCP endpoint, a small Cloudflare Pages Function that reads the
+same content the pages do and stores nothing.
 
 ## Getting started
 
@@ -265,7 +276,8 @@ src/
                       Entry, Contact, Repositories, Certificates,
                       Exhibit (screenshot frames), Inspect (the full-size
                       sheet for screenshots and certificates), ui (buttons, links,
-                      proof marks, labels), Arrow
+                      proof marks, labels), Arrow, Logo, Search,
+                      SearchDialog, HowIWork, Developers
   data/content.ts   Every string a visitor reads
   data/shots.json   When and where each screenshot was captured
   lib/routes.ts     The reading order and each page's section colour
@@ -273,6 +285,10 @@ src/
   lib/transitions.ts, lib/TransitionRouter.tsx
                     Page changes through the View Transitions API
   lib/meta.ts       Title and description for every route
+  lib/search.ts     What the search looks through and how it ranks
+  lib/api.ts        The JSON files under /api/v1, built from content.ts
+  lib/mcp.ts        The MCP server's tools and protocol
+  lib/logo.ts       The mark, as two paths; the icons and cards are drawn from it
   lib/motion.ts     The motion layer's one script; its CSS is motion.css
   fonts/            woff2 files and their OFL licences
   index.css         The token file: colours, type scale, components
@@ -285,10 +301,13 @@ public/
   favicon.svg, apple-touch-icon.png
   Samonwita_Sarker_Resume.pdf  The resume, built from resume/
   Samonwita_Sarker_Resume.md   The same in Markdown, written by make-resume-md.mjs
+  resumes/          The three resumes for particular roles
+functions/mcp.ts        Puts lib/mcp.ts at /mcp on Cloudflare Pages
 resume/                 LaTeX source for the resume
 scripts/            prerender, check-bans, check-seo, check-dist,
                     measure-pages, capture-shots, optimise-shots,
-                    make-image-variants, make-og, make-resume-md, make-banner, subset-fonts,
+                    make-image-variants, make-og, make-favicon, make-resume-md,
+                    make-resume-variants, make-banner, subset-fonts,
                     record-loops, showcase
 docs/               Banner, screenshots and recordings for this README
 ```
@@ -299,7 +318,7 @@ docs/               Banner, screenshots and recordings for this README
 publications, experience, education, leadership, competitions and
 certificates. Change it there and every page that shows it updates.
 
-**Decisions and code samples.** The three flagships' case studies also have
+**Decisions and code samples.** The six case studies that lead `/work` also have
 "Decisions" and "From the code", from `src/data/decisions.ts`. Take every
 decision and figure from the project's repository, copy the code exactly into
 `src/data/snippets/<slug>.txt`, and pin its link to a commit. On team work,
@@ -308,8 +327,19 @@ quote only lines she committed.
 **llms.txt and the manifest.** `llms.txt`, a plain summary of the site for AI
 tools, is generated on every build by `src/lib/llms.ts` from `content.ts`, so
 it is never edited by hand. `public/site.webmanifest` holds the name and icons
-a phone uses for a home-screen shortcut; `node scripts/make-favicon.mjs`
-redraws the icons from `favicon.svg`.
+a phone uses for a home-screen shortcut.
+
+**The logo.** One letter in two scripts: the paper strokes are a Latin S, and
+with the coloured ones the whole is the Bangla স, the first letter of the name
+in both. In the header its second colour is the section's. It is two paths in
+`src/lib/logo.ts`; after changing them run `node scripts/make-favicon.mjs` (the
+favicon and app icons) and `node scripts/make-og.mjs` (the social cards).
+
+**The JSON files and the MCP server** need no editing: both are built from
+`content.ts` by `src/lib/api.ts`. `check-dist.mjs` fails the build when a file
+the API lists is missing. Renaming or removing a field means a new version in
+the address. To try the MCP server locally, build, then run
+`npx wrangler pages dev`: `npm run dev` and `npm start` do not run it.
 
 **Changing the About photo.** Crop it to 4:5 and save three files in `public/`:
 `portrait.jpg` and `portrait.avif` at 640x800, and `portrait-320.avif` at
@@ -371,7 +401,14 @@ the PDF into `public/`, and write the Markdown version from the same source:
 pdflatex -output-directory=resume resume/Samonwita_Sarker_Resume.tex
 cp resume/Samonwita_Sarker_Resume.pdf public/
 node scripts/make-resume-md.mjs
+node scripts/make-resume-variants.mjs
 ```
+
+The last line rebuilds the three versions in `public/resumes/` (full-stack, AI
+and ML, one page). Each is a list in that script of which sections, projects and
+bullets to keep and in what order; the bullets come from the main resume, so a
+version can leave something out but never say more. The four are listed in
+`resumes` in `content.ts`. A resume written for one job post stays off the site.
 
 It needs a TeX distribution with `mathpazo`, `lmodern`, `enumitem` and
 `hyperref` (MiKTeX or TeX Live both work). Pages break only between entries, so
@@ -380,8 +417,10 @@ an entry never starts on one page and ends on the next. Keep the resume and
 
 **Adding a page.** Create the component in `src/pages`, add the route in
 `src/App.tsx`, add a title and description to `ROUTE_META` in `src/lib/meta.ts`
-(which also puts it in the sitemap and the prerender), and add it to `ROUTES` in
-`src/lib/routes.ts` if it belongs in the tabs and the arrow-key sequence.
+(which also puts it in the sitemap and the prerender), add it to
+`src/lib/pages.ts` and `src/lib/pages.server.ts`, give it a line in
+`PAGE_KEYWORDS` in `src/lib/search.ts`, run `node scripts/make-og.mjs` for its
+social card, and add it to `ROUTES` in `src/lib/routes.ts` if it belongs in the tabs and the arrow-key sequence.
 
 **Copy rules.** No em dashes or en dashes anywhere: write "2023 to 2027".
 British spelling. Headings are short phrases ending in a full stop, with the

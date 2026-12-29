@@ -51,6 +51,9 @@ export default function Footer() {
           <Link to="/certificates" className="tap text-paper no-underline underline-offset-4 hover:underline">
             Certificates
           </Link>
+          <Link to="/developers" className="tap text-paper no-underline underline-offset-4 hover:underline">
+            Developers
+          </Link>
           <Link to="/privacy" className="tap text-paper no-underline underline-offset-4 hover:underline">
             Privacy
           </Link>

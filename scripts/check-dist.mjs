@@ -16,8 +16,8 @@
  *   - has bare text in <head> (outside a tag, comment, script, style or
  *     title): a browser ends the head at the first text it meets and moves
  *     everything after it into the body
- * and when a page in the sitemap, 404.html, llms.txt, or the manifest or one
- * of its icons has no file at all.
+ * and when a page in the sitemap, 404.html, llms.txt, a JSON file of the API,
+ * a resume, or the manifest or one of its icons has no file at all.
  *
  * The bare-text rule also runs on the index.html template itself, because
  * that is what the dev server serves: an unfilled token written as raw text
@@ -99,7 +99,22 @@ if (existsSync(sitemap)) {
     expected.push(path === "/" ? "index.html" : `${path.slice(1)}.html`);
   }
 } else problems.push("sitemap.xml is missing");
-expected.push("llms.txt", "site.webmanifest");
+expected.push("llms.txt", "site.webmanifest", "api/v1/openapi.json");
+// Every JSON file the OpenAPI description lists, and every resume the API
+// links to on this site. Each JSON file has to parse.
+const readJson = (f) => {
+  try {
+    return JSON.parse(readFileSync(join(dist, f), "utf8"));
+  } catch (error) {
+    if (existsSync(join(dist, f))) problems.push(`${f} is not valid JSON: ${error.message}`);
+    return undefined;
+  }
+};
+for (const path of Object.keys(readJson("api/v1/openapi.json")?.paths ?? {})) {
+  expected.push(path.slice(1));
+  readJson(path.slice(1));
+}
+for (const { url } of readJson("api/v1/profile.json")?.data.resumes ?? []) expected.push(decodeURIComponent(new URL(url).pathname.slice(1)));
 const manifest = join(dist, "site.webmanifest");
 if (existsSync(manifest)) for (const { src } of JSON.parse(readFileSync(manifest, "utf8")).icons) expected.push(src.slice(1));
 for (const f of new Set(expected)) if (!existsSync(join(dist, f))) problems.push(`${f} is missing`);

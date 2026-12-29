@@ -5,6 +5,7 @@ import { join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { ROUTE_META, NOT_FOUND_META, ogAlt, ogKey, type PageMeta } from "./src/lib/meta.js";
+import { apiFiles } from "./src/lib/api.js";
 import { llmsTxt } from "./src/lib/llms.js";
 import { sectionFor } from "./src/lib/routes.js";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL, absolute } from "./src/lib/site.js";
@@ -17,7 +18,7 @@ const escape = (s: string) =>
  * page also reads src/data/content.ts, so that is added to all of them.
  */
 const SOURCES: Record<string, string[]> = {
-  "/": ["src/components/Hero.tsx", "src/components/Proof.tsx", "src/components/Flagships.tsx", "src/components/Credentials.tsx"],
+  "/": ["src/components/Hero.tsx", "src/components/Proof.tsx", "src/components/Flagships.tsx", "src/components/Credentials.tsx", "src/components/HowIWork.tsx"],
   "/work": ["src/components/Work.tsx"],
   "/experience": ["src/components/Experience.tsx"],
   "/research": ["src/components/Research.tsx"],
@@ -26,6 +27,7 @@ const SOURCES: Record<string, string[]> = {
   "/contact": ["src/components/Contact.tsx"],
   "/repositories": ["src/components/Repositories.tsx"],
   "/privacy": ["src/components/Privacy.tsx"],
+  "/developers": ["src/components/Developers.tsx", "src/lib/api.ts", "src/lib/mcp.ts"],
   "/certificates": ["src/components/Certificates.tsx", "public/certificates"],
 };
 
@@ -49,7 +51,8 @@ function lastmod(path: string) {
 }
 
 /**
- * sitemap.xml, generated so it carries SITE_URL and every route. robots.txt
+ * sitemap.xml, generated so it carries SITE_URL and every route, with llms.txt
+ * and the JSON files under /api/v1, both written from content.ts. robots.txt
  * is a plain file in public/; scripts/check-seo.mjs fails the build if it
  * stops pointing here.
  */
@@ -75,6 +78,7 @@ function crawlFilesPlugin(): Plugin {
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`,
       });
       this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
+      for (const file of apiFiles()) this.emitFile({ type: "asset", ...file });
     },
 
     // One 301 per route from the trailing-slash form to the plain one, added

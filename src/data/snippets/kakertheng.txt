@@ -1,0 +1,14 @@
+def submit(self, kind: str, fn: Callable[[], dict]) -> Job:
+    with self._cv:
+        if len(self._waiting) >= self.max_waiting:
+            raise QueueFull()
+        job = Job(secrets.token_urlsafe(9), kind, fn)
+        self._jobs[job.id] = job
+        self._waiting.append(job)
+        self._cv.notify()
+        return job
+
+def _ordered(self) -> list[Job]:
+    """Waiting jobs in the order they will run (call with the lock held)."""
+    first = [j for j in self._waiting if j.kind not in LOW_PRIORITY]
+    return first + [j for j in self._waiting if j.kind in LOW_PRIORITY]

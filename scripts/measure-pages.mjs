@@ -89,6 +89,8 @@ const FIRST_SCREEN = {
   "/repositories": { proof: "main tbody tr:first-child", action: "main tbody tr:first-child a", next: "main section:nth-of-type(2)" },
   // Exempt from the proof item. The contact line is its next action.
   "/privacy": { proof: false, action: 'main a[href^="mailto:"]', next: "main dl" },
+  // Reference, like /privacy: its first data file is its next action.
+  "/developers": { proof: false, action: 'main a[href^="/api/"]', next: 'section[aria-labelledby="json"]' },
   "/404": { proof: false, action: "main a.btn-primary", next: null },
 };
 const CASE = {
@@ -107,9 +109,9 @@ const cases = readdirSync(join(root, "dist/work"))
   .filter((f) => f.endsWith(".html"))
   .map((f) => `/work/${f.slice(0, -5)}`);
 const TOP = ["/", "/work", "/experience", "/research", "/about", "/activities", "/contact", "/repositories", "/404"];
-const ROUTES = [...TOP, "/privacy", ...cases];
-// Rule 2 applies to these. /repositories, /privacy and the case studies are
-// left out.
+const ROUTES = [...TOP, "/privacy", "/developers", ...cases];
+// Rule 2 applies to these. /repositories, /privacy, /developers and the case
+// studies are left out.
 const LENGTH_RULE = new Set(["/", "/work", "/experience", "/research", "/about", "/activities", "/contact", "/404"]);
 
 const server = spawn(process.execPath, [join(root, "server.mjs")], { env: { ...process.env, PORT: String(PORT) }, stdio: "pipe" });
