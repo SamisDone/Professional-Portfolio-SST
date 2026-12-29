@@ -50,6 +50,22 @@ function Skill({ name }: { name: string }) {
   );
 }
 
+/** The photo, in the same 2px ink frame as the screenshots. */
+function Portrait() {
+  const { src, alt } = profile.portrait;
+  const stem = src.replace(/\.jpg$/, "");
+  return (
+    <picture className="w-24 shrink-0 self-start sm:w-28 lg:col-span-2 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:w-full">
+      <source
+        type="image/avif"
+        srcSet={`${stem}-320.avif 320w, ${stem}.avif 640w`}
+        sizes="(min-width: 1024px) 180px, (min-width: 640px) 112px, 96px"
+      />
+      <img src={src} alt={alt} width={640} height={800} decoding="async" className="block h-auto w-full border-2 border-ink" />
+    </picture>
+  );
+}
+
 /**
  * Who I am beside where I study. Education is the first thing a recruiter
  * checks, so it takes the top of the right column, with the term-by-term
@@ -61,17 +77,23 @@ function Skill({ name }: { name: string }) {
  * buttons straight under the heading and the paragraphs below them, with
  * Education spanning the right column. The last row takes any spare height,
  * so a tall right column never opens gaps between the paragraphs.
+ *
+ * The photo sits beside the heading at every width. From `lg` it runs down
+ * past the buttons too, so it adds no length to the page.
  */
 export default function About() {
   const [first, ...rest] = about.paragraphs;
   return (
     <>
       <div className="shell tier-a grid lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8">
-        <DecodeText tabIndex={-1} className="t-h1 band max-w-[18ch] lg:col-span-7 lg:row-start-1">
-          Build, then ask why.
-        </DecodeText>
+        <div className="flex gap-4 lg:contents">
+          <DecodeText tabIndex={-1} className="t-h1 band min-w-0 max-w-[18ch] flex-1 sm:max-w-[12ch] lg:col-span-5 lg:max-w-none lg:self-start lg:row-start-1">
+            Build, then ask why.
+          </DecodeText>
+          <Portrait />
+        </div>
         <p className="t-lead mt-8 max-w-measure lg:col-span-7 lg:row-start-3">{first}</p>
-        <div className="mt-8 flex flex-wrap gap-4 lg:col-span-7 lg:row-start-2">
+        <div className="mt-8 flex flex-wrap gap-4 lg:col-span-5 lg:row-start-2">
           <Button href={profile.resumeUrl} variant="primary">
             Download the resume
           </Button>

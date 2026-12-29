@@ -297,6 +297,11 @@ docs/               Banner, screenshots and recordings for this README
 publications, experience, education, leadership, competitions and
 certificates. Change it there and every page that shows it updates.
 
+**Changing the About photo.** Crop it to 4:5 and save three files in `public/`:
+`portrait.jpg` and `portrait.avif` at 640x800, and `portrait-320.avif` at
+320x400, all without metadata. Its alt text is `profile.portrait` in
+`content.ts`.
+
 **Adding a certificate.** Save the image as `public/certificates/<slug>.jpg`,
 at most 3000px on its long side. A PDF certificate is best rendered straight
 from the PDF at that size; a paper one, photographed flat, straightened,

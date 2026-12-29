@@ -9,6 +9,11 @@ declare const __RESUME_VERSION__: string;
 export const profile = {
   name: "Samonwita Sarker",
   initials: "SS",
+  /** On About, 4:5. How the files are made is in the README, under Editing content. */
+  portrait: {
+    src: "/portrait.jpg",
+    alt: "Samonwita Sarker, smiling, on a tree-lined road at sunset",
+  },
   location: "Dhaka and Chattogram, Bangladesh",
   email: "sarker.samonwita@gmail.com",
   github: "https://github.com/SamisDone",
