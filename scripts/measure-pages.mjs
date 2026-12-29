@@ -75,7 +75,7 @@ const FIRST_SCREEN = {
     cue: { "Flagship 01 screenshot": "[data-flag-frame] figure" },
     phoneCue: { "Flagship 01 rule": "[data-flagships]", "Flagship 01 label": "[data-flag-row] .t-label" },
   },
-  "/work": { proof: "main ol > li:first-child", action: "main ol > li:first-child h2 a", next: 'section[aria-label="Project index"]' },
+  "/work": { proof: "main ol > li:first-child", action: "main ol > li:first-child h3 a", next: 'section[aria-label="Project index"]' },
   "/experience": { proof: "main ol > li:first-child h2", action: "main a.btn-primary", next: "main ol > li:first-child" },
   "/research": { proof: "main .proof-mark", action: "main .proof-mark", next: "main section[aria-label]" },
   "/about": { proof: 'section[aria-labelledby="education"] li:first-child', action: "main a.btn-primary", next: "#education" },

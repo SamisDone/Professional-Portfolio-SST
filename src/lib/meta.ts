@@ -58,14 +58,14 @@ const workCount = [...featured, ...notable].length;
 
 export const DEFAULT_META: PageMeta = page(
   "Full-stack engineering and explainable AI",
-  "Two Chrome extensions on the Web Store, a bilingual site shipped for a Montreal design firm, and explainable AI research peer reviewed at IEEE. CSE '27 at CUET.",
+  "LLM-backed products built end to end, two Chrome extensions with 1,200+ installs, and explainable AI research peer reviewed at IEEE. CSE '27 at CUET.",
 );
 
 export const ROUTE_META: Record<string, PageMeta> = {
   "/": DEFAULT_META,
   "/work": page(
     "Projects",
-    `${workCount} projects, each with its own case study, led by a privacy-first Chrome extension, a paid bilingual client site and NASA imagery played as sound.`,
+    `${workCount} projects, each with its own case study, led by an inventory app with a read-only AI assistant and a job search app that checks every line an LLM writes.`,
   ),
   "/experience": page(
     "Experience",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import type { Project } from "../data/content";
+import type { Point, Project } from "../data/content";
 import { caseStudyPath, isFlagship, projectNeighbours } from "../lib/projects";
 import { routeIndex, sectionFor } from "../lib/routes";
 import { caseStudy } from "../lib/structured";
@@ -49,31 +49,41 @@ export default function CaseStudy({ project }: { project: Project }) {
 
   const facts: [string, string][] = [
     ["Role", project.role ?? (project.team ? "Team build" : "Solo developer")],
-    ["Type", `${project.kind}, ${project.year}`],
+    ["Stack", project.stack.join(", ")],
     ["Status", project.live ? "Live" : "Source only"],
   ];
 
   const prose = (text: string, strong = false) => (
     <p className={`t-body m-0 max-w-measure ${strong ? "font-semibold" : ""}`}>{text}</p>
   );
+  const points = (list: Point[]) => (
+    <ul className="m-0 flex max-w-measure list-none flex-col gap-4 p-0">
+      {list.map(({ lead, text }) => (
+        <li key={lead} className="square-bullet t-body">
+          <strong className="font-bold">{lead}.</strong> {text}
+        </li>
+      ))}
+    </ul>
+  );
+  // The result first: a recruiter who reads one section reads that one. The
+  // stack is in the header, beside the role.
   const rows: { term: string; body: ReactNode }[] = [
+    {
+      term: "Result",
+      body: (
+        <>
+          {prose(project.outcome)}
+          {project.figureNote && <Label className="mt-2">{project.figureNote}</Label>}
+        </>
+      ),
+    },
     { term: "Problem", body: prose(project.problem) },
     // On team work "What I built" claims the whole system, which is the
     // first thing an interviewer checks.
-    { term: project.team ? "What we built" : "What I built", body: prose(project.approach) },
+    { term: project.team ? "What we built" : "What I built", body: typeof project.approach === "string" ? prose(project.approach) : points(project.approach) },
   ];
   if (project.team && project.myPart) rows.push({ term: "My part", body: prose(project.myPart, true) });
   if (project.flow?.length) rows.push({ term: "How it works", body: <Flow steps={project.flow} /> });
-  rows.push({
-    term: "Result",
-    body: (
-      <>
-        {prose(project.outcome)}
-        {project.figureNote && <Label className="mt-2">{project.figureNote}</Label>}
-      </>
-    ),
-  });
-  rows.push({ term: "Stack", body: prose(project.stack.join(", ")) });
   const idOf = (term: string) => term.toLowerCase().replace(/[^a-z]+/g, "-");
 
   // The index marks the section being read: the last one whose top has
@@ -131,7 +141,6 @@ export default function CaseStudy({ project }: { project: Project }) {
             {project.title}
           </h1>
           <p className="t-lead mt-4 max-w-measure">{project.summary}</p>
-          {project.figureNote && <Label className="mt-2">{project.figureNote}</Label>}
 
           <dl className="mt-6 grid gap-4 border-t-2 border-ink pt-4 sm:grid-cols-3">
             {facts.map(([term, value]) => (

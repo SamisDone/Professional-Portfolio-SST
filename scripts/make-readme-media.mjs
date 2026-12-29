@@ -91,7 +91,9 @@ async function clip(browser, name, { setup, act, cursor = false, width = W, heig
     "-ss", start.toFixed(2), "-to", end.toFixed(2), "-i", webm,
     // 960px is wider than GitHub's README column, so nothing is lost there,
     // and 15fps keeps a six-second clip near 2MB.
-    "-vf", `fps=15,scale=${Math.round((width * 3) / 4)}:-2:flags=lanczos`,
+    // Blank frames (nothing darker than near-white) are dropped first: one at
+    // the start would flash each time the clip loops.
+    "-vf", `signalstats,metadata=select:key=lavfi.signalstats.YMIN:value=200:function=less,setpts=PTS-STARTPTS,fps=15,scale=${Math.round((width * 3) / 4)}:-2:flags=lanczos`,
     "-c:v", "libwebp_anim", "-lossless", "0", "-quality", "70", "-compression_level", "4", "-loop", "0",
     out,
   ]);

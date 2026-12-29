@@ -169,7 +169,7 @@ export default function Contact() {
           Get in touch.
         </DecodeText>
         <p className="t-lead mt-6 max-w-measure">
-          I am looking for job opportunities in software engineering and ML. If you are hiring, or have a
+          I am looking for job opportunities in full-stack and AI engineering. If you are hiring, or have a
           project, a paper idea, or a question about anything here, write to me.
         </p>
 

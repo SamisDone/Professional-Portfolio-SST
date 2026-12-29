@@ -38,7 +38,7 @@ export default function Proof() {
             <>
               {/* The script counts the visible copy up (G); the figure a screen
                   reader hears never changes. */}
-              <span className="t-figure">
+              <span className="t-figure proof-figure">
                 <span aria-hidden data-count>
                   {item.value}
                 </span>

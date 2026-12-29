@@ -3,11 +3,15 @@ import shots from "../data/shots.json";
 import previews from "../data/shot-previews.json";
 import { SITE_URL } from "./site";
 
-/** The three spreads on the home page, and the first three rows of /work. */
+/** The three flagships on the home page, and the first three on /work. */
 export const FLAGSHIPS = featured.slice(0, 3);
 
 /** The /work index: the flagships first, then the rest in their set order. */
 export const WORK_INDEX: Project[] = [...featured, ...notable];
+
+/** The six that open /work, each with a screenshot, and the rows under them. */
+export const LEADING = WORK_INDEX.slice(0, 6);
+export const MORE = WORK_INDEX.slice(LEADING.length);
 
 /** Every project, in the order /repositories lists them and the case study
     pages step through them. */

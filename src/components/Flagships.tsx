@@ -2,33 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { returningFrom } from "../lib/transitions";
 import type { Project } from "../data/content";
 import { scan } from "../lib/motion";
-import { FLAGSHIPS, WORK_INDEX, caseStudyPath, preloadShot, shotPreview, teamLine } from "../lib/projects";
-import { ProjectFrame, ShotPicture } from "./Exhibit";
+import { FLAGSHIPS, WORK_INDEX, caseStudyPath, preloadShot, teamLine } from "../lib/projects";
+import { ProjectFrame, Thumb } from "./Exhibit";
 import { Label, ProofMark, TextLink } from "./ui";
 
 const n = (i: number) => String(i + 1).padStart(2, "0");
 
-/** A phone's own small picture for a row, 16:10, at 40% of the row. */
-function Thumb({ project, eager }: { project: Project; eager: boolean }) {
-  if (!project.shot) return null;
-  const preview = shotPreview(project.shot);
-  return (
-    <ShotPicture
-      src={project.shot}
-      data-exhibit={project.slug}
-      sizes="(min-width: 1024px) 1px, 40vw"
-      alt=""
-      width={700}
-      height={438}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      style={{ backgroundImage: preview && `url(${preview})` }}
-      className="aspect-[16/10] w-full border-2 border-ink bg-paper-2 bg-cover bg-top object-cover object-top lg:hidden"
-    />
-  );
-}
-
-/** One flagship as a row: number, kind and year, title, one line, three ways in. */
+/**
+ * One flagship as a row: number, kind and year, title, one line, three ways in.
+ * On a phone its picture is as wide as the screen, under the title, so the
+ * label still reaches the first screen. From 640px it sits in a column of its
+ * own, and from lg the shared frame takes over.
+ */
 function FlagRow({
   project,
   index,
@@ -46,10 +31,9 @@ function FlagRow({
       aria-current={selected ? "true" : undefined}
       onPointerEnter={onPick}
       onFocus={onPick}
-      className="tint-row grid grid-cols-[40%_minmax(0,1fr)] gap-x-4 border-t border-ink py-5 first:border-t-0 first:pt-0 lg:block lg:py-5 lg:pl-5 lg:first:pt-5"
+      className="tint-row border-t border-ink py-5 first:border-t-0 first:pt-0 sm:max-lg:grid sm:max-lg:grid-cols-[40%_minmax(0,1fr)] sm:max-lg:grid-rows-[auto_1fr] sm:max-lg:gap-x-4 lg:pl-5 lg:first:pt-5"
     >
-      <Thumb project={project} eager={index === 0} />
-      <div>
+      <div className="sm:max-lg:col-start-2">
         <Label stamp className="text-ink">
           {n(index)} / {project.kind}, {project.year}
         </Label>
@@ -61,8 +45,16 @@ function FlagRow({
             </span>
           </TextLink>
         </h3>
-        <p className="t-small mt-2 max-w-measure">{project.summary}</p>
-        {project.figureNote && <Label className="mt-2">{project.figureNote}</Label>}
+      </div>
+      <div className="mt-3 sm:mt-0 sm:[grid-area:1/1/span_2/auto] lg:hidden">
+        <Thumb
+          project={project}
+          eager={index === 0}
+          sizes="(min-width: 1024px) 1px, (min-width: 640px) 40vw, 100vw"
+        />
+      </div>
+      <div className="sm:max-lg:col-start-2">
+        <p className="t-small mt-3 max-w-measure sm:mt-2">{project.summary}</p>
         <div className="tap-row mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           <TextLink to={caseStudyPath(project)} className="t-small font-semibold">
             Read the case study

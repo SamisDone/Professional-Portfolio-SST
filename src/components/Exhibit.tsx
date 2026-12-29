@@ -183,6 +183,35 @@ export function Exhibit({
   );
 }
 
+/** A list's own small picture for a project, 16:10, growing into the case
+    study's exhibit. Decorative: the title beside it is the link. */
+export function Thumb({
+  project,
+  sizes,
+  eager,
+}: {
+  project: Project;
+  sizes: string;
+  eager: boolean;
+}) {
+  if (!project.shot) return null;
+  const preview = shotPreview(project.shot);
+  return (
+    <ShotPicture
+      src={project.shot}
+      data-exhibit={project.slug}
+      sizes={sizes}
+      alt=""
+      width={700}
+      height={438}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      style={{ backgroundImage: preview && `url(${preview})` }}
+      className="aspect-[16/10] w-full border-2 border-ink bg-paper-2 bg-cover bg-top object-cover object-top"
+    />
+  );
+}
+
 /**
  * For work with no interface to photograph. The project's own measured
  * figures, split by ink rules, as tall as the figures need. The panel sizes

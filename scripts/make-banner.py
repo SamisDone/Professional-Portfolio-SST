@@ -9,7 +9,7 @@ copy and colours are read from src/data/content.ts and src/index.css.
 
 The banner plays the site's page-load motion once, in 600ms, and then holds
 still (SMIL with fill="freeze"; nothing repeats): the label stamps, the 4px
-rule draws left to right, the orange band wipes in behind the name, and the
+rule draws left to right, the pink band wipes in behind the name, and the
 lead stamps last. With reduced motion a CSS media query swaps in the finished
 frame instead. Only opacity, transform and the drawn width move.
 """
@@ -34,7 +34,7 @@ def field(name):
     return re.search(rf'{name}:\s*"([^"]+)"', content).group(1)
 
 
-PAPER, INK, INK2, ORANGE = token("paper"), token("ink"), token("ink-2"), token("orange")
+PAPER, INK, INK2, BAND = token("paper"), token("ink"), token("ink-2"), token("pink")
 NAME = field("name").upper()  # t-display is uppercase
 LABEL = f'{field("standfirst")} / {field("openTo")}'.upper()
 LEAD = re.search(r'positioning:\s*"([^"]+)"', content).group(1)
@@ -105,7 +105,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 
   <g class="play">
     {stamp(0, PAD + label_w / 2, 64, f'<use href="#label" fill="{INK}"/>')}
-    <rect x="{PAD}" y="{band_y}" width="0" height="{band_h}" fill="{ORANGE}"><animate attributeName="width" from="0" to="{band_w}" begin="0.16s" dur="0.32s" fill="freeze" {EASE}/></rect>
+    <rect x="{PAD}" y="{band_y}" width="0" height="{band_h}" fill="{BAND}"><animate attributeName="width" from="0" to="{band_w}" begin="0.16s" dur="0.32s" fill="freeze" {EASE}/></rect>
     <rect x="{PAD}" y="{band_y}" width="{band_w}" height="{band_h}" fill="none" stroke="{INK}" stroke-width="2"/>
     <use href="#name" fill="{INK}"/>
     {stamp(0.48, PAD + lead_w / 2, lead_y - 9, f'<use href="#lead" fill="{INK2}"/>')}
@@ -114,7 +114,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 
   <g class="still">
     <use href="#label" fill="{INK}"/>
-    <rect x="{PAD}" y="{band_y}" width="{band_w}" height="{band_h}" fill="{ORANGE}" stroke="{INK}" stroke-width="2"/>
+    <rect x="{PAD}" y="{band_y}" width="{band_w}" height="{band_h}" fill="{BAND}" stroke="{INK}" stroke-width="2"/>
     <use href="#name" fill="{INK}"/>
     <use href="#lead" fill="{INK2}"/>
     <rect x="{PAD}" y="{rule_y}" width="{rule_w}" height="4" fill="{INK}"/>

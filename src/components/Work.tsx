@@ -5,6 +5,8 @@ import { scan } from "../lib/motion";
 import { returningFrom } from "../lib/transitions";
 import {
   ALL_PROJECTS,
+  LEADING,
+  MORE,
   WORK_FILTERS,
   WORK_INDEX,
   caseStudyPath,
@@ -12,7 +14,7 @@ import {
   preloadShot,
   teamLine,
 } from "../lib/projects";
-import { ProjectFrame } from "./Exhibit";
+import { ProjectFrame, Thumb } from "./Exhibit";
 import { Label, ProofMark, TextLink } from "./ui";
 import DecodeText from "./DecodeText";
 
@@ -20,84 +22,127 @@ import DecodeText from "./DecodeText";
     measure on a server. */
 const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
-/* No stack column: the stack is on every case study and on /repositories,
-   and the rows are shorter without it. */
-const COLS = "md:grid-cols-[40px_minmax(0,1fr)_minmax(0,2fr)_48px_128px]";
+/* The row is an index line: what kind of thing it is, not its summary. The
+   summary and stack are on the case study and on /repositories. */
+const COLS = "md:grid-cols-[40px_minmax(0,1fr)_minmax(0,1.4fr)_48px_128px]";
+
+/** The kinds a list holds, so CSS can hide it with its heading when none match. */
+const kindsIn = (list: Project[]) => [...new Set(list.flatMap(filtersOf))].join(" ");
+
+/** The printed number is the project's place in the full list. Under a filter,
+    index.css swaps it for a counter over the projects still shown, so a
+    filtered list reads 01, 02, 03 and not 01, 06, 09. */
+function Num({ n }: { n: number }) {
+  return (
+    <span data-rownum data-stamp className="inline-block">
+      <span data-rownum-n>{String(n).padStart(2, "0")}</span>
+    </span>
+  );
+}
+
+/** The title, its link stretched over the whole entry. Live and Code sit
+    above the stretch with their own targets. */
+function Title({ project }: { project: Project }) {
+  return (
+    <h3 className="t-h3">
+      <Link
+        to={caseStudyPath(project)}
+        className="text-ink no-underline after:absolute after:inset-0 after:z-10 after:content-['']"
+      >
+        <span data-morph-title={project.slug} className="inline-block">
+          {project.title}
+        </span>
+      </Link>
+    </h3>
+  );
+}
+
+function Links({ project, className }: { project: Project; className: string }) {
+  return (
+    <div className={`relative z-20 flex items-baseline gap-4 ${className}`}>
+      {project.live && (
+        <ProofMark href={project.live} label={`${project.title}, live`} className="t-small">
+          Live
+        </ProofMark>
+      )}
+      {project.repo && (
+        <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
+          Code
+        </TextLink>
+      )}
+    </div>
+  );
+}
+
+/** One of the six that open the page: its screenshot, then what it is. Two
+    across on a phone, where the summary waits for the case study. */
+function Lead({ project, n }: { project: Project; n: number }) {
+  return (
+    <li
+      data-kinds={filtersOf(project).join(" ")}
+      data-slug={project.slug}
+      onPointerEnter={() => preloadShot(project)}
+      onFocus={() => preloadShot(project)}
+    >
+      <div data-row className="press press-quiet flex h-full flex-col p-2 [--fill-hover:var(--section-tint)]">
+        <Thumb
+          project={project}
+          eager={n <= 3}
+          sizes="(min-width: 1280px) 368px, (min-width: 1024px) 30vw, 46vw"
+        />
+        <Label className="mt-3 text-ink">
+          <Num n={n} /> {project.kind}, {project.year}
+        </Label>
+        <div className="mt-2">
+          <Title project={project} />
+        </div>
+        <p className="t-small mt-1 hidden sm:block">{project.summary}</p>
+        {teamLine(project) && <Label className="mt-2">{teamLine(project)}</Label>}
+        <Links project={project} className="mt-auto pt-3" />
+      </div>
+    </li>
+  );
+}
 
 export function Row({ project, n, onPick }: { project: Project; n: number; onPick?: () => void }) {
+  const pick = () => {
+    preloadShot(project);
+    onPick?.();
+  };
   return (
     <li
       className="border-b border-ink"
       data-kinds={filtersOf(project).join(" ")}
       data-slug={project.slug}
-      onPointerEnter={() => {
-        preloadShot(project);
-        onPick?.();
-      }}
-      onFocus={() => {
-        preloadShot(project);
-        onPick?.();
-      }}
+      onPointerEnter={pick}
+      onFocus={pick}
     >
       <div
         data-row
-        className={`press press-quiet grid grid-cols-[32px_minmax(0,1fr)] gap-x-4 gap-y-2 px-2 py-2 [--fill-hover:var(--section-tint)] md:items-start ${COLS}`}
+        className={`press press-quiet grid grid-cols-[24px_minmax(min-content,1fr)_auto] gap-x-3 md:gap-x-4 gap-y-1 px-2 py-2 [--fill-hover:var(--section-tint)] md:items-start ${COLS}`}
       >
         <span className="t-label pt-1 text-ink">
-          {/* The printed number is the row's place in the full list. Under a
-              filter, index.css swaps it for a counter over the rows still
-              shown, so a filtered list reads 01, 02, 03 and not 01, 06, 09. */}
-          <span data-rownum data-stamp className="inline-block">
-            <span data-rownum-n>{String(n).padStart(2, "0")}</span>
-          </span>
+          <Num n={n} />
         </span>
-
-        <div>
-          <h2 className="t-h3">
-            {/* The whole row opens the case study. The link is stretched over
-                it; Live and Code sit above the stretch with their own targets. */}
-            <Link
-              to={caseStudyPath(project)}
-              className="text-ink no-underline after:absolute after:inset-0 after:z-10 after:content-['']"
-            >
-              <span data-morph-title={project.slug} className="inline-block">
-                {project.title}
-              </span>
-            </Link>
-          </h2>
-          {teamLine(project) && <Label className="mt-1 md:hidden">{teamLine(project)}</Label>}
-          {/* On a phone a row says what kind of thing it is; the summary is
-              the case study's first line. */}
-          <Label className="mt-1 md:hidden">
+        <Title project={project} />
+        {/* On a phone, under the title and as wide as the row, so the links
+            beside the title do not squeeze it. */}
+        <div className="col-span-2 col-start-2 [grid-row:2] md:hidden">
+          <Label>
             {project.kind}, {project.year}
           </Label>
+          {teamLine(project) && <Label className="mt-1">{teamLine(project)}</Label>}
         </div>
-
-        <div className="col-start-2 hidden md:col-start-auto md:block">
-          <p className="t-small">{project.summary}</p>
-          {project.figureNote && <Label className="mt-2">{project.figureNote}</Label>}
-          {/* The role sits here from md, on one line, rather than wrapping
-              under the title in the narrow project column. */}
+        <div className="hidden md:block">
+          <p className="t-small">{project.kind}</p>
           {teamLine(project) && <Label className="mt-1">{teamLine(project)}</Label>}
         </div>
         <Label date className="hidden pt-1 md:block">
           {project.year}
         </Label>
-
-        {/* Live and Code side by side: stacked, they were often taller than
-            the row's text. */}
-        <div className="relative z-20 col-start-2 flex gap-4 md:col-start-auto md:justify-end">
-          {project.live && (
-            <ProofMark href={project.live} label={`${project.title}, live`} className="t-small">
-              Live
-            </ProofMark>
-          )}
-          {project.repo && (
-            <TextLink href={project.repo} label={`${project.title} source code`} className="t-small">
-              Code
-            </TextLink>
-          )}
-        </div>
+        {/* On the narrowest phones a long one-word title keeps its width and
+            the links stack instead. */}
+        <Links project={project} className="flex-wrap justify-end gap-y-2" />
       </div>
     </li>
   );
@@ -109,20 +154,21 @@ const kindFrom = (search: string) => {
 };
 
 /**
- * Every project on /work in one index table, the flagships first and marked,
- * every row opening a real page.
+ * Every project on /work: the six that carry the most weight, each with its
+ * screenshot, then the rest as one-line rows under "More projects". Each opens
+ * a real page.
  *
  * Filters: chips by kind, worked out from content.ts. Each is a link with a
  * query string, so a filtered view can be shared. The inline script in
  * index.html copies ?kind= onto <html data-kind> before the first paint and
- * CSS hides the rows that do not match, so a shared link never shows every
- * row first. Choosing a chip collapses the rows that leave and moves the
- * rows that stay to their new places, in 250ms (src/motion.css). With
- * JavaScript off the page shows every row, with a note saying so.
+ * CSS hides the projects that do not match, so a shared link never shows every
+ * one first. Choosing a chip collapses the ones that leave and moves the ones
+ * that stay to their new places, in 250ms (src/motion.css). With JavaScript
+ * off the page shows every project, with a note saying so.
  *
- * From 1024px a sticky exhibit frame beside the table shows the pointed-at
- * or focused row's screenshot, the first row's by default; a phone gets
- * text rows only.
+ * From 1024px a sticky exhibit frame beside the rows shows the pointed-at or
+ * focused row's screenshot, the first row's by default; a phone gets text
+ * rows only.
  */
 export default function Work() {
   const { search } = useLocation();
@@ -130,7 +176,7 @@ export default function Work() {
   const frame = useRef<HTMLDivElement>(null);
   // Coming back from a case study, its row is the one in the frame.
   const [active, setActive] = useState<string>(
-    () => WORK_INDEX.find((p) => p.slug === returningFrom() && (p.shot || p.figures))?.slug ?? WORK_INDEX.find((p) => p.shot || p.figures)?.slug ?? "",
+    () => MORE.find((p) => p.slug === returningFrom() && (p.shot || p.figures))?.slug ?? MORE.find((p) => p.shot || p.figures)?.slug ?? "",
   );
   const firstFrame = useRef(true);
 
@@ -146,9 +192,9 @@ export default function Work() {
     if (kind) html.dataset.kind = kind;
     else delete html.dataset.kind;
     // The frame follows: if its project was filtered out, the first one left.
-    const current = WORK_INDEX.find((p) => p.slug === active);
+    const current = MORE.find((p) => p.slug === active);
     if (current && !visible(current)) {
-      const next = WORK_INDEX.find((p) => visible(p) && (p.shot || p.figures));
+      const next = MORE.find((p) => visible(p) && (p.shot || p.figures));
       if (next) setActive(next.slug);
     }
   }, [kind]);
@@ -174,7 +220,7 @@ export default function Work() {
           Selected projects.
         </DecodeText>
         <p className="t-lead mt-4 max-w-[52ch]">
-          Every row opens a case study: the problem, what was built, my part in it, and how it turned out.
+          Six to start with, then the rest. Each opens a case study: how it turned out, the problem, and what I built.
         </p>
       </section>
 
@@ -207,28 +253,41 @@ export default function Work() {
         </TextLink>
         </div>
 
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-9">
-            <div aria-hidden className={`hidden gap-x-4 border-b-2 border-ink px-2 pb-2 md:grid ${COLS}`}>
-              {["No.", "Project", "What it is", "Year", "Proof"].map((h) => (
-                <Label as="span" key={h} className={`text-ink ${h === "Proof" ? "text-right" : ""}`}>
-                  {h}
-                </Label>
-              ))}
-            </div>
-            <ol data-ledger="bottom" className="border-t-2 border-ink md:border-t-0">
-              {WORK_INDEX.map((p, i) => (
-                <Row key={p.slug} project={p} n={i + 1} onPick={() => pick(p)} />
+        <div data-work-index>
+          <div data-kinds={kindsIn(LEADING)}>
+            <h2 className="sr-only">Start here</h2>
+            <ol className="-mx-2 my-0 grid list-none grid-cols-2 gap-x-4 gap-y-4 p-0 sm:gap-y-6 lg:grid-cols-3">
+              {LEADING.map((p, i) => (
+                <Lead key={p.slug} project={p} n={i + 1} />
               ))}
             </ol>
           </div>
-          <div className="hidden lg:col-span-3 lg:block">
-            <div ref={frame} data-work-frame className="sticky top-24">
-              {active && <ProjectFrame projects={WORK_INDEX} active={active} sizes="(min-width: 1280px) 300px, 24vw" priority={active} />}
+
+          <div data-kinds={kindsIn(MORE)} className="tier-b">
+            <h2 className="t-h2">More projects</h2>
+            <div className="mt-4 lg:grid lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-9">
+                <div aria-hidden className={`hidden gap-x-4 border-b-2 border-ink px-2 pb-2 md:grid ${COLS}`}>
+                  {["No.", "Project", "What it is", "Year", "Proof"].map((h) => (
+                    <Label as="span" key={h} className={`text-ink ${h === "Proof" ? "text-right" : ""}`}>
+                      {h}
+                    </Label>
+                  ))}
+                </div>
+                <ol data-ledger="bottom" className="border-t-2 border-ink md:border-t-0">
+                  {MORE.map((p, i) => (
+                    <Row key={p.slug} project={p} n={LEADING.length + i + 1} onPick={() => pick(p)} />
+                  ))}
+                </ol>
+              </div>
+              <div className="hidden lg:col-span-3 lg:block">
+                <div ref={frame} data-work-frame className="sticky top-24">
+                  {active && <ProjectFrame projects={MORE} active={active} sizes="(min-width: 1280px) 300px, 24vw" />}
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
       </section>
     </>
   );

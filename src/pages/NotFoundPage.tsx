@@ -36,7 +36,7 @@ export default function NotFoundPage() {
           </p>
           {/* One band per line, as wide as its words, like the name on Home. A
               single band with a max-width kept that width when the text wrapped,
-              leaving a run of empty orange after "That page". */}
+              leaving a run of empty colour after "That page". */}
           <DecodeText tabIndex={-1} className="t-h1 mt-6">
             <span className="band">That page</span> <span className="band">does not exist.</span>
           </DecodeText>

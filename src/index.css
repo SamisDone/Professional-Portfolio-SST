@@ -466,16 +466,18 @@
     --fill: var(--section);
   }
   /* Renumbered under a filter: a hidden row (display: none) does not count. */
-  [data-ledger]:has(> [data-kinds]) {
+  /* One count over both lists. The lists' own wrappers carry the kinds they
+     hold as well, so an empty one hides with its heading, and never count. */
+  [data-work-index] {
     counter-reset: row;
   }
-  [data-kinds] {
+  li[data-kinds] {
     counter-increment: row;
   }
-  html[data-kind] [data-kinds] [data-rownum-n] {
+  html[data-kind] li[data-kinds] [data-rownum-n] {
     display: none;
   }
-  html[data-kind] [data-kinds] [data-rownum]::before {
+  html[data-kind] li[data-kinds] [data-rownum]::before {
     content: counter(row, decimal-leading-zero);
   }
 
@@ -556,6 +558,10 @@
     }
     .proof-label {
       font-size: min(0.9375rem, 3.75vw);
+    }
+    /* 1,200+ is 4.2 times its size wide, in a cell half the screen less 32px. */
+    .proof-figure {
+      font-size: min(2.5rem, 7.8vw);
     }
   }
 

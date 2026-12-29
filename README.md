@@ -1,4 +1,4 @@
-<p><img src="docs/banner.svg" width="100%" alt="Samonwita Sarker, on an orange band, over the line: I build LLM-backed products end to end, and I research how to make a model's predictions explainable."></p>
+<p><img src="docs/banner.svg" width="100%" alt="Samonwita Sarker, on a pink band, over the line: I build LLM-backed products end to end, and I research how to make a model's predictions explainable."></p>
 
 # Hi, I'm Samonwita.
 
@@ -12,7 +12,7 @@ engineering and the reasoning both have to hold up: a model whose predictions
 you can defend, a browser extension that keeps a promise about your privacy, a
 schema that stays correct as it grows.
 
-I'm looking for **software engineering and ML roles**, remote now or on site
+I'm looking for **full-stack and AI engineering roles**, remote now or on site
 after I graduate.
 
 **[Visit the site](https://samonwitasarker.pages.dev)** &nbsp;·&nbsp;
@@ -20,22 +20,23 @@ after I graduate.
 [LinkedIn](https://www.linkedin.com/in/samonwita-sarker-a87737262/) &nbsp;·&nbsp;
 [Codeforces](https://codeforces.com/profile/jinxed_sam)
 
-<p><img src="docs/home-first-load.webp" width="100%" alt="The site's home page loading for the first time: the tabs drop into place, a strip of orange tape goes down behind the name while each letter is read into place, the four proof figures print like a receipt, and the first project's screenshot is uncovered"></p>
+<p><img src="docs/home-first-load.webp" width="100%" alt="The site's home page loading for the first time: the tabs drop into place, a strip of pink tape goes down behind the name while each letter is read into place, the four proof figures print like a receipt, and the first project's screenshot is uncovered"></p>
 
 ## Things I've built
 
 | | |
 |---|---|
-| **[RIPHours](https://samonwitasarker.pages.dev/work/riphours)** | A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. 500+ installs. |
-| **[TabSaver](https://samonwitasarker.pages.dev/work/tabsaver)** | Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. 700+ installs. |
-| **[Bloop](https://samonwitasarker.pages.dev/work/bloop)** | Plays NASA's ocean temperature and rainfall imagery as live sound, so people who cannot see the maps can explore them by ear, by keyboard or in braille. I owned the interface and accessibility, with the most commits on the team; first runner-up at NASA Space Apps 2026 in Chattogram. |
 | **[Stocktake](https://samonwitasarker.pages.dev/work/stocktake)** | An inventory app where every stock change is a ledger line the database guards: the rules are SQLite triggers, so no app bug or hand-written query can get round them. Ask, its AI assistant, answers through nine typed, read-only tools and never writes SQL, so it can read the stock but never change it. 495 tests. |
-| **[Parked](https://samonwitasarker.pages.dev/work/parked)** | A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it up without rebuilding the context. The React interface never touches the database: every read and write goes through a typed Rust command that validates it first. |
-| **[Fileverge](https://samonwitasarker.pages.dev/work/fileverge)** | A desktop app for Windows and Linux that checks whether a copy, such as a backup, really matches its original, and gives every difference a reason. It never writes to either folder, and compared 100,000 files (5 GB) in 4.3 seconds on a warm cache. |
-| **[Greenlight](https://samonwitasarker.pages.dev/work/greenlight)** | Lets a robotics team test a motion change on a 3D arm in the browser before it reaches real hardware. Six inputs, from a joystick to a Gemini voice agent, run through one pipeline, so none can skip the safety gate. I wrote all of the software; we were finalists at IUT Techathon 2026. |
+| **[OurJob](https://samonwitasarker.pages.dev/work/ourjob)** | A free, self-hostable job search app: one master profile, a resume tailored to each job, and a daily list of fresh remote jobs. The model writes and code decides: every rewritten line is checked against the profile, so it cannot invent experience. 597 unit and 69 end-to-end tests. |
+| **[Bloop](https://samonwitasarker.pages.dev/work/bloop)** | Plays NASA's ocean temperature and rainfall imagery as live sound, so people who cannot see the maps can explore them by ear, by keyboard or in braille. I owned the interface and accessibility, with the most commits on the team; first runner-up at NASA Space Apps 2026 in Chattogram. |
+| **[RIPHours](https://samonwitasarker.pages.dev/work/riphours)** | A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. 500+ installs. |
 | **[Kaker Theng](https://samonwitasarker.pages.dev/work/kakertheng)** | Turns handwriting, drawn in the browser or a photographed template, into a Bangla and English font that shapes vowel signs and conjuncts correctly, because it keeps Noto Sans Bengali's shaping tables. A finished font renders 99.4% of the consonant clusters in 28 million words of Bangla Wikipedia. |
-| **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
+| **[Fileverge](https://samonwitasarker.pages.dev/work/fileverge)** | A desktop app for Windows and Linux that checks whether a copy, such as a backup, really matches its original, and gives every difference a reason. It never writes to either folder, and compared 100,000 files (5 GB) in 4.3 seconds on a warm cache. |
+| **[TabSaver](https://samonwitasarker.pages.dev/work/tabsaver)** | Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. 700+ installs. |
 | **[Fast Lane Financials](https://samonwitasarker.pages.dev/work/fastlane)** | Client work: a landing page in English and French for a Canadian company that sells financial education plans. A missing French text fails the build, and a test fails if any number differs between the two languages. |
+| **[PIERRA](https://samonwitasarker.pages.dev/work/pierra)** | An English and French site for an exterior design firm in Montreal. My first paid client. |
+| **[Parked](https://samonwitasarker.pages.dev/work/parked)** | A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it up without rebuilding the context. The React interface never touches the database: every read and write goes through a typed Rust command that validates it first. |
+| **[Greenlight](https://samonwitasarker.pages.dev/work/greenlight)** | Lets a robotics team test a motion change on a 3D arm in the browser before it reaches real hardware. Six inputs, from a joystick to a Gemini voice agent, run through one pipeline, so none can skip the safety gate. I wrote all of the software; we were finalists at IUT Techathon 2026. |
 
 There are twenty-one on the [work page](https://samonwitasarker.pages.dev/work),
 each with the problem, what I built, how it turned out and a link you can
@@ -147,7 +148,7 @@ or an email to [sarker.samonwita@gmail.com](mailto:sarker.samonwita@gmail.com).
 | Route | What is on it |
 |---|---|
 | `/` | The name at poster scale, one line on what she does, four proof figures, and the three flagships as an index beside one exhibit frame that shows the row you point at |
-| `/work` | One index table of every project, flagships first, each row opening its case study; filter chips by kind, and from 1024px a sticky frame showing the row you point at |
+| `/work` | Six projects with a screenshot each, then the rest as one-line rows, every one opening its case study; filter chips by kind, and from 1024px a sticky frame showing the row you point at |
 | `/work/<slug>` | A case study per project: problem, what was built, her part on team work, how it works, the result, with a sticky index of those sections from 1024px |
 | `/experience` | Team lead at BdREN Innovation (Cortex), Fleet AI, Inc., and two freelance client sites |
 | `/research` | An IEEE ICECTE 2026 paper, a first-author ACL 2026 system paper, and the thesis in progress |
@@ -313,7 +314,8 @@ an entry to `certificates` in `content.ts` with the same `slug` and its
 other personal records.
 
 **Adding a project.** Add an entry to `featured` (the top of the `/work` index;
-the first three are the flagship rows on the home page), `notable` (the rest of
+the first three are the flagship rows on the home page, and the first six
+open `/work` with a screenshot), `notable` (the rest of
 the index) or `otherWork` (named only on `/repositories`). Every project gets
 a case study page at `/work/<slug>` automatically. Write it from the project's own README, not
 from memory: every number on the site came from a real source. Set `role`. On
@@ -341,7 +343,8 @@ numbers each, from `chromeStore` near the top of `src/data/content.ts`:
 `installs` from the developer dashboard (Chrome Web Store, the item, Analytics,
 Installs), and `users`, the number printed on the public listing, so a visitor
 who follows the link finds it there. Update both and set `asOf` to the day you
-read them; every sentence and the "Weekly active users as of" label read from that one place.
+read them; every sentence, the installs total on Home and the "Weekly active users as of"
+label read from that one place. The weekly users show only in the case studies.
 The resume states the same figures in `resume/Samonwita_Sarker_Resume.tex` (the Chrome
 Extensions entry), so change them there too and rebuild the PDF.
 
@@ -377,7 +380,7 @@ what was built, for whom, and one checkable fact. Keep descriptions in
 ## Design system
 
 The site is an evidence file: a flat paper ground, black ink, thick rules, one
-orange action colour and a yellow proof mark. Everything below is enforced by
+pink action colour and a yellow proof mark. Everything below is enforced by
 the token set in `src/index.css` and `tailwind.config.js`, which replaces
 Tailwind's defaults rather than extending them, and by `scripts/check-bans.mjs`.
 
@@ -395,10 +398,10 @@ ink border.
 | `ink` | `#111111` | all text, borders and shadows, the footer ground |
 | `ink-2` | `#4D4B45` | dates, captions, metadata |
 | `proof` | `#FFE14D` | only behind a claim that links to its evidence, and text selection |
-| `orange` / tint | `#FF5A1F` / `#F6D0BF` | Home, Work, case studies, Repositories, Contact, 404 |
+| `orange` / tint | `#FF5A1F` / `#F6D0BF` | About, Activities, Certificates |
 | `blue` / tint | `#4C8DFF` / `#CEDBF0` | Experience |
 | `green` / tint | `#22C06A` / `#C5E6CF` | Research |
-| `pink` / tint | `#FF7EB6` / `#F6D8E0` | About, Activities |
+| `pink` / tint | `#FF7EB6` / `#F6D8E0` | Home, Work, case studies, Repositories, Contact, 404 |
 
 The mapping lives beside `ROUTES` in `src/lib/routes.ts`. The page root
 carries `data-section`, set during render so the prerendered HTML has it, and

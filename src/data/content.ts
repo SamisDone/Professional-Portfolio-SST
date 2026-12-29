@@ -42,13 +42,13 @@ export const profile = {
   resumeMdUrl: `/Samonwita_Sarker_Resume.md?v=${typeof __RESUME_VERSION__ === "undefined" ? "dev" : __RESUME_VERSION__}`,
   standfirst: "CSE '27, CUET",
   /** The second half of the label line over the name on the home page. */
-  openTo: "Open to SWE and ML roles",
+  openTo: "Open to full-stack and AI roles, remote",
   /**
    * Jobs, not internships. What kind of role, and whether the
    * candidate can work where the team is, is the part that decides whether the
    * tab stays open.
    */
-  status: "Software engineering and ML roles",
+  status: "Full-stack and AI engineering roles",
   /** Remote now, on site once the degree is done. */
   workMode: "Remote, or on site after graduating in 2027",
   // Hero subtext. Kept under 20 words so the hero always fits one viewport.
@@ -79,8 +79,8 @@ export type Project = {
   /** One line. What it is, in plain language. */
   summary: string;
   /**
-   * A label shown under the summary and the result, dating a figure in them
-   * that changes over time, such as a store's user count.
+   * A label shown under the result, dating a figure in it that changes over
+   * time, such as a store's user count.
    */
   figureNote?: string;
   stack: string[];
@@ -137,16 +137,24 @@ export type Project = {
       lib/meta.ts falls outside 120 to 160 characters or reads badly. */
   metaDescription?: string;
   problem: string;
-  approach: string;
+  /** Prose while it is short. A longer one is points, each opening with the
+      idea in bold, so the page can be skimmed. */
+  approach: string | Point[];
   outcome: string;
 };
+
+/** One decision in a case study: the idea, then how it was done. */
+export type Point = { lead: string; text: string };
 
 /**
  * The work that carries the most weight, every one live and with a real
  * screenshot, and every one either solo work or team work where her own
  * commits name what she did. The first three are the flagship rows on the
- * home page, and the first flagship's screenshot is the exhibit in the hero
- * (`lib/projects.ts`, FLAGSHIPS). All of them lead the /work index.
+ * home page, and the first six open /work with a screenshot each
+ * (`lib/projects.ts`, FLAGSHIPS and LEADING). The rest are rows under them.
+ *
+ * The two LLM products come first because the hero says "I build LLM-backed
+ * products": what follows it has to be that.
  *
  * Team work where her part is smaller, or is not shown by the commits at
  * all, sits in `notable` instead, so the first thing a recruiter opens is
@@ -170,52 +178,125 @@ export const chromeStore = {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const [storeY, storeM, storeD] = chromeStore.asOf.split("-").map(Number);
 const storeNote = `Weekly active users as of ${storeD} ${MONTHS[storeM - 1]} ${storeY}`;
+/** Both extensions' installs together, for the proof row: "1,200+". */
+const totalInstalls = `${(parseInt(chromeStore.riphours.installs) + parseInt(chromeStore.tabsaver.installs))
+  .toString()
+  .replace(/(\d)(?=(\d{3})+$)/g, "$1,")}+`;
+/** For a summary. The weekly users, with their date, are in the case study's
+    result only: beside the installs on Home they read as the headline. */
+const storeInstalls = (id: "riphours" | "tabsaver") => `${chromeStore[id].installs} installs on the Chrome Web Store`;
 const storeFigure = (id: "riphours" | "tabsaver") =>
   `${chromeStore[id].installs} installs, ${chromeStore[id].users} weekly active users on the Chrome Web Store`;
 
 export const featured: Project[] = [
   {
-    slug: "riphours",
-    title: "RIPHours",
-    kind: "Chrome extension",
-    year: "2025",
-    summary: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${storeFigure("riphours")}.`,
-    metaDescription: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${chromeStore.riphours.installs} installs.`,
-    figureNote: storeNote,
-    stack: ["JavaScript", "Chrome APIs", "Storage Sync"],
+    /**
+     * A rebuild, from the schema up, of StockMaster, the PHP and MySQL course
+     * project for CSE 252 (SamisDone/StockMaster-Main). All 81 commits on the
+     * repository are hers. Every figure below is the README's: nine read-only
+     * tools, 495 tests, 11 migrations, the 20 questions a day, and the
+     * nightly reset at midnight in Dhaka.
+     */
+    slug: "stocktake",
+    title: "Stocktake",
+    kind: "Inventory system",
+    year: "2026",
+    summary:
+      "An inventory app where every stock change is a ledger line the database guards, with an AI assistant that can read the stock but never change it.",
+    stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "Workers AI"],
     role: "Solo developer",
-    repo: "https://github.com/SamisDone/RIPHours",
-    live: "https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb",
-    liveLabel: "Chrome Web Store",
-    shot: "/shots/riphours.jpg",
+    flow: [
+      "A sale, receipt, return, write-off or count arrives as a Server Action",
+      "It becomes one signed line inserted into the stock ledger; nothing is updated or deleted",
+      "SQLite triggers check the line, then add it to the product's on hand",
+      "A write that would leave on hand off its ledger total is aborted by the database",
+      "Ask answers questions through nine typed, read-only tools over the same domain layer",
+    ],
+    repo: "https://github.com/SamisDone/StockTake",
+    live: "https://stocktake.web-applications.workers.dev/",
+    liveLabel: "Open the live demo",
+    shot: "/shots/stocktake.jpg",
     shotAlt:
-      "Three RIPHours panels: time breakdown by site, daily limits, and settings.",
+      "The Stocktake front page, Stock you can prove, beside an UPDATE that tries to set on_hand to 500 and the database's answer: on_hand must match the stock ledger.",
     problem:
-      "Most browser time trackers send your whole browsing history to a server you cannot inspect. That is a steep price for a bar chart.",
-    approach:
-      "The extension makes zero network requests. Your tracked sites, limits and settings sync across devices through Chrome's own storage (chrome.storage.sync) instead of a backend, while your time history stays on the device, the clock pauses when you go idle so the totals stay honest, and a site limit is a hard block rather than a reminder you can dismiss.",
-    outcome: `${storeFigure("riphours")}. The zero-request claim is the kind you can check yourself in the network panel.`,
+      "I rebuilt my PHP course project, StockMaster, from the schema up. In the original, stock on hand was a number any screen could overwrite, so after a few months nobody could say why a count was what it was. And an AI assistant on top of stock data is only safe to hand to staff if it cannot change anything.",
+    approach: [
+      {
+        lead: "An append-only ledger",
+        text: "Every sale, receipt, return, write-off and count is a signed line, and on hand is only a cached total of them. A mistake is fixed by a reversing line, never an edit.",
+      },
+      {
+        lead: "Rules in the database",
+        text: "They are SQLite triggers, so no app bug or hand-written query can get round them.",
+      },
+      {
+        lead: "An assistant that can only read",
+        text: "Ask, a streamed LLM assistant on Workers AI, answers through nine typed, read-only tools. The model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app.",
+      },
+      {
+        lead: "Built for a real shop",
+        text: "Purchase orders follow a state machine, and sales settle customer dues the way a shop's credit book does. Every screen works in English and Bangla, in dollars or taka.",
+      },
+    ],
+    outcome:
+      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 495 tests run the real migrations on in-memory SQLite, one for each ledger rule and for every refusal the front page quotes, and every push to main migrates the database and deploys.",
   },
   {
-    slug: "pierra",
-    title: "PIERRA",
-    kind: "Client work",
-    year: "2025",
+    /**
+     * Done, and live since 2026-12-05. All 111 commits are hers. Every claim
+     * is from the repository: the README, DECISIONS.md, docs/BUILD_PLAN.md,
+     * docs/AI_PROMPTS.md (the validator and fix loop), docs/ATS_SCORING.md
+     * and docs/JOB_SOURCES.md. "About 130 companies" is the figure the live
+     * front page states. The test counts are from CI run 47826407010 on
+     * 2026-12-07: 597 Vitest tests and 69 Playwright tests passed.
+     */
+    slug: "ourjob",
+    title: "OurJob",
+    kind: "Job search app",
+    year: "2026",
     summary:
-      "A bilingual site for a Montreal exterior design firm. My first paid engagement.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    role: "Frontend developer, freelance",
-    repo: "https://github.com/SamisDone/Pierra",
-    live: "https://pierrafinal.vercel.app/",
-    liveLabel: "Open the site",
-    shot: "/shots/pierra.jpg",
-    shotAlt: "The PIERRA homepage for a Montreal exterior design firm.",
+      "A free, self-hostable job search app: one master profile, a resume tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Gemini API", "Zod"],
+    role: "Solo developer",
+    flow: [
+      "A resume in LaTeX, PDF, Word or Markdown, a LinkedIn export, a GitHub profile and a portfolio merge into one master profile",
+      "Gemini parses a pasted job post into must-have and nice-to-have keywords",
+      "A deterministic matcher splits them into what the profile proves and what it lacks",
+      "Gemini rewrites the resume, and code checks every bullet against the profile items it cites",
+      "LaTeX to open in Overleaf, with an estimated ATS match that shows its working",
+    ],
+    repo: "https://github.com/SamisDone/OurJob",
+    live: "https://ourjob-kappa.vercel.app/",
+    liveLabel: "Try the demo",
+    shot: "/shots/ourjob.jpg",
+    shotAlt:
+      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored resume's estimated ATS match of 79 out of 100 with its required keywords counted.",
     problem:
-      "The firm sells into a market where English and French customers are equally common, so a translated afterthought would have quietly cost them half their audience.",
-    approach:
-      "One scrolling page, French by default with English one click away. Almost every string lives in one typed English dictionary, so a missing string is a type error rather than a blank space. French comes in two layers: Google Translate in the browser, and hand-written overrides deep-merged on top wherever the wording matters, such as the tagline and the service names.",
+      "Tailoring a resume to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
+    approach: [
+      {
+        lead: "The model writes and code decides",
+        text: "A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks.",
+      },
+      {
+        lead: "Every bullet is checked",
+        text: "After Gemini rewrites the resume, a validator compares each bullet with the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. Every LLM output is validated with Zod.",
+      },
+      {
+        lead: "A score that shows its working",
+        text: "The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability.",
+      },
+      {
+        lead: "Fresh jobs every day",
+        text: "A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile.",
+      },
+      {
+        lead: "The profile stays yours",
+        text: "A newer resume can be uploaded at any time: the app lists what is new, changed or missing and saves only the changes you tick. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a resume goes to Google under its owner's account and the deployment pays nothing.",
+      },
+    ],
     outcome:
-      "Delivered end to end in both languages, from brief to deployed site. My first paid engagement.",
+      "Live, with a demo that needs no account: it tailors a made-up engineer's resume to any pasted job post. The daily search checks about 130 companies' own job boards. 597 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
   },
   {
     /**
@@ -256,131 +337,48 @@ export const featured: Project[] = [
       "The Bloop home page, Hear Earth's ocean and rain, beside a jukebox framing a globe of NASA's ocean temperature frame for 25 Nov 2026.",
     problem:
       "NASA's Earth Information Center publishes its views of the planet as pictures, which leaves out anyone who cannot see them. The Space Apps challenge asked for an Earth jukebox: the same frames, turned into sound as they play. A sonification is only worth trusting if the sound is what NASA measured, not a mood laid over a picture.",
-    approach:
-      "Bloop reads the exact frame on screen rather than a separate dataset: each pixel's colour goes back through the frame's own colour bar to the value it stands for, and those values are checked against NASA's source data, with the measured error shown. Every sound rule lives in one file and the app explains each one in words. One reading reaches the listener five ways, as sound, a caption, speech, braille and a low-vision view, and the map is one focusable region driven from the keyboard, so a screen reader hears each move once. Every string is in English and Bangla.",
+    approach: [
+      {
+        lead: "It reads the frame on screen",
+        text: "Not a separate dataset: each pixel's colour goes back through the frame's own colour bar to the value it stands for. Those values are checked against NASA's source data, with the measured error shown.",
+      },
+      {
+        lead: "Every sound rule in one file",
+        text: "The app explains each one in words.",
+      },
+      {
+        lead: "One reading, five ways",
+        text: "It reaches the listener as sound, a caption, speech, braille and a low-vision view.",
+      },
+      {
+        lead: "One focusable map",
+        text: "It is driven from the keyboard, so a screen reader hears each move once. Every string is in English and Bangla.",
+      },
+    ],
     outcome:
       "First runner-up in the Chattogram round of NASA Space Apps Challenge 2026, as Team PTSD. Deployed and free to use in a browser, with the ocean values checked against NASA MUR SST at a 0.31 degree median error and the data refreshed every day.",
   },
   {
-    /**
-     * Client work, all 16 commits hers. The repository is private, so there is
-     * no Code link. The live URL is the client's own deployment, given by the
-     * owner on 2026-12-26. The page still carries sample reviews, a sample
-     * customer count and a sample phone number, so none of those are quoted.
-     */
-    slug: "fastlane",
-    title: "Fast Lane Financials",
-    kind: "Client work",
-    year: "2026",
-    summary:
-      "A landing page in English and French for a Canadian company that sells financial education plans, with a picker to compare its five plans.",
-    stack: ["React", "TypeScript", "Vite", "Cloudflare Workers"],
-    role: "Web developer, freelance",
-    live: "https://fast-lane-financials.qn-ef.workers.dev/",
-    liveLabel: "Open the site",
-    shot: "/shots/fastlane.jpg",
-    shotAlt:
-      "The Fast Lane Financials landing page: a headline about learning about money, over a city expressway at dusk with gold light trails.",
-    problem:
-      "The company sells five education plans that differ in price, number of payments and cashback, to customers who read English or French. The numbers have to be easy to compare, and they have to be the same in both languages.",
-    approach:
-      "One page per language, English at the root and Canadian French at /fr/, each with its own title and description for search engines. A picker shows one plan at a time with its cashback, starting price and number of payments. The plan figures live in one file that both languages read, and every other text sits in a typed copy file per language, so a missing French text fails the build and a test fails if any number differs between the two. Behind the headline, headlights and tail lights move along the road in the photo, with a button to pause them. The client can change the plans, contact details and wording without touching a component.",
-    outcome:
-      "Deployed on Cloudflare Workers as static files, in both languages, at the address the client uses.",
-  },
-  {
-    slug: "tabsaver",
-    title: "TabSaver",
+    slug: "riphours",
+    title: "RIPHours",
     kind: "Chrome extension",
     year: "2025",
-    summary: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${storeFigure("tabsaver")}.`,
-    metaDescription: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${chromeStore.tabsaver.installs} installs.`,
+    summary: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${storeInstalls("riphours")}.`,
+    metaDescription: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${chromeStore.riphours.installs} installs.`,
     figureNote: storeNote,
-    stack: ["JavaScript", "Chrome APIs"],
+    stack: ["JavaScript", "Chrome APIs", "Storage Sync"],
     role: "Solo developer",
-    repo: "https://github.com/SamisDone/TabSaver-New",
-    live: "https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk",
+    repo: "https://github.com/SamisDone/RIPHours",
+    live: "https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb",
     liveLabel: "Chrome Web Store",
-    shot: "/shots/tabsaver.jpg",
-    shotAlt: "The TabSaver panel listing a saved session and its tab count.",
-    problem:
-      "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
-    approach:
-      "A working session is saved as a snapshot that keeps its tab groups, which bookmarks flatten, and restores in one click, so the workspace comes back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
-    outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
-  },
-  {
-    /**
-     * A rebuild, from the schema up, of StockMaster, the PHP and MySQL course
-     * project for CSE 252 (SamisDone/StockMaster-Main). All 81 commits on the
-     * repository are hers. Every figure below is the README's: nine read-only
-     * tools, 495 tests, 11 migrations, the 20 questions a day, and the
-     * nightly reset at midnight in Dhaka.
-     */
-    slug: "stocktake",
-    title: "Stocktake",
-    kind: "Inventory system",
-    year: "2026",
-    summary:
-      "An inventory app where every stock change is a ledger line the database guards, with an AI assistant that can read the stock but never change it.",
-    stack: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Drizzle ORM", "Workers AI"],
-    role: "Solo developer",
-    flow: [
-      "A sale, receipt, return, write-off or count arrives as a Server Action",
-      "It becomes one signed line inserted into the stock ledger; nothing is updated or deleted",
-      "SQLite triggers check the line, then add it to the product's on hand",
-      "A write that would leave on hand off its ledger total is aborted by the database",
-      "Ask answers questions through nine typed, read-only tools over the same domain layer",
-    ],
-    repo: "https://github.com/SamisDone/StockTake",
-    live: "https://stocktake.web-applications.workers.dev/",
-    liveLabel: "Open the live demo",
-    shot: "/shots/stocktake.jpg",
+    shot: "/shots/riphours.jpg",
     shotAlt:
-      "The Stocktake front page, Stock you can prove, beside an UPDATE that tries to set on_hand to 500 and the database's answer: on_hand must match the stock ledger.",
+      "Three RIPHours panels: time breakdown by site, daily limits, and settings.",
     problem:
-      "I rebuilt my PHP course project, StockMaster, from the schema up. In the original, stock on hand was a number any screen could overwrite, so after a few months nobody could say why a count was what it was. And an AI assistant on top of stock data is only safe to hand to staff if it cannot change anything.",
+      "Most browser time trackers send your whole browsing history to a server you cannot inspect. That is a steep price for a bar chart.",
     approach:
-      "Every sale, receipt, return, write-off and count is a signed line in an append-only ledger, and on hand is only a cached total of it. The rules are SQLite triggers, so no app bug or hand-written query can get round them; a mistake is fixed by a reversing line, never an edit. Purchase orders follow a state machine, and sales settle customer dues the way a shop's credit book does. Ask, a streamed LLM assistant on Workers AI, answers through nine typed, read-only tools: the model never writes SQL and links only to records the tools returned, so it is safe to hand to staff. An order it proposes is saved by a person, through the same checks as the rest of the app. Every screen works in English and Bangla, in dollars or taka.",
-    outcome:
-      "Deployed on Cloudflare's free plans, with a one-click demo as admin or staff that resets itself every night at midnight in Dhaka. 495 tests run the real migrations on in-memory SQLite, one for each ledger rule and for every refusal the front page quotes, and every push to main migrates the database and deploys.",
-  },
-  {
-    /**
-     * Done, and live since 2026-12-05. All 111 commits are hers. Every claim
-     * is from the repository: the README, DECISIONS.md, docs/BUILD_PLAN.md,
-     * docs/AI_PROMPTS.md (the validator and fix loop), docs/ATS_SCORING.md
-     * and docs/JOB_SOURCES.md. "About 130 companies" is the figure the live
-     * front page states. The test counts are from CI run 47826407010 on
-     * 2026-12-07: 597 Vitest tests and 69 Playwright tests passed.
-     */
-    slug: "ourjob",
-    title: "OurJob",
-    kind: "Job search app",
-    year: "2026",
-    summary:
-      "A free, self-hostable job search app: one master profile, a resume tailored to each job without inventing anything, and a daily list of fresh remote jobs.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Gemini API", "Zod"],
-    role: "Solo developer",
-    flow: [
-      "A resume in LaTeX, PDF, Word or Markdown, a LinkedIn export, a GitHub profile and a portfolio merge into one master profile",
-      "Gemini parses a pasted job post into must-have and nice-to-have keywords",
-      "A deterministic matcher splits them into what the profile proves and what it lacks",
-      "Gemini rewrites the resume, and code checks every bullet against the profile items it cites",
-      "LaTeX to open in Overleaf, with an estimated ATS match that shows its working",
-    ],
-    repo: "https://github.com/SamisDone/OurJob",
-    live: "https://ourjob-kappa.vercel.app/",
-    liveLabel: "Try the demo",
-    shot: "/shots/ourjob.jpg",
-    shotAlt:
-      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored resume's estimated ATS match of 79 out of 100 with its required keywords counted.",
-    problem:
-      "Tailoring a resume to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
-    approach:
-      "The model writes and code decides. A job post is parsed into keywords, and a deterministic matcher, with word boundaries and tech context so Java never matches JavaScript, splits them into what the profile proves and what it lacks. After Gemini rewrites the resume, a validator checks every bullet against the profile items it cites: each number and tool must come from them, no run of words may be copied from the job post, and a keyword the profile lacks may not appear at all. Failing bullets go back to the model at most twice, then fall back to the original wording or are dropped, and the screen lists what was removed and why. A newer resume can be uploaded at any time: the app lists what is new, changed or missing against the profile and saves only the changes you tick. Every LLM output is validated with Zod. The ATS match is labelled an estimate and built from weighted, explainable parts: keyword coverage, placement, title, and parseability. A daily GitHub Actions run reads companies' own job boards on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, or the job data their careers pages publish for search engines, and remote boards such as Himalayas, Remote OK, We Work Remotely and Hacker News' Who is hiring threads. It keeps posts from the last 7 days that are open to where you live, prefers the company's own copy of a job found twice, and scores each against the profile. Everyone signs in with Google and brings their own free Gemini key, stored encrypted, so a resume goes to Google under its owner's account and the deployment pays nothing.",
-    outcome:
-      "Live, with a demo that needs no account: it tailors a made-up engineer's resume to any pasted job post. The daily search checks about 130 companies' own job boards. 597 unit tests and 69 Playwright end-to-end tests run in CI on every push, axe finds no WCAG 2.2 AA violations on any page, and Lighthouse scores every page 95 to 100 for performance. The README walks through self-hosting it on free plans in about 45 minutes.",
+      "The extension makes zero network requests. Your tracked sites, limits and settings sync across devices through Chrome's own storage (chrome.storage.sync) instead of a backend, while your time history stays on the device, the clock pauses when you go idle so the totals stay honest, and a site limit is a hard block rather than a reminder you can dismiss.",
+    outcome: `${storeFigure("riphours")}. The zero-request claim is the kind you can check yourself in the network panel.`,
   },
   {
     /**
@@ -413,46 +411,30 @@ export const featured: Project[] = [
       "The Kaker Theng start page in Bangla, on ruled khata paper, with a button to start drawing.",
     problem:
       "Bangla is not written in the order it is typed. A vowel sign typed after its letter can be written before it or split around it, a ra before a hasanta climbs on top of the next letter, and conjuncts fuse two or three letters into one shape. A font that only maps each key to a picture of a letter gets all of this wrong.",
-    approach:
-      "The font keeps Noto Sans Bengali's shaping tables and replaces only the outlines and widths with yours, so HarfBuzz, and every browser and word processor, shapes it correctly: the reordering, reph, phala and conjuncts come out exactly as they do for Noto. Which glyph each drawn letter fills is decided by shaping, not by hardcoded glyph names. Conjunct parts are cut from your own letters, and each kind of cut is kept only if it reproduces Noto's letters when replayed on them. A photographed template is straightened by its ArUco corners in OpenCV and traced. Spacing comes from your ink: the 200 most common clusters are shaped with the new font and widened where they collide. There are no accounts and no database, and drawings are deleted after an hour.",
+    approach: [
+      {
+        lead: "Noto's shaping, your outlines",
+        text: "The font keeps Noto Sans Bengali's shaping tables and replaces only the outlines and widths with yours, so HarfBuzz, and every browser and word processor, shapes it correctly: the reordering, reph, phala and conjuncts come out exactly as they do for Noto. Which glyph each drawn letter fills is decided by shaping, not by hardcoded glyph names.",
+      },
+      {
+        lead: "Conjuncts from your own letters",
+        text: "Their parts are cut from what you drew, and each kind of cut is kept only if it reproduces Noto's letters when replayed on them.",
+      },
+      {
+        lead: "Paper works too",
+        text: "A photographed template is straightened by its ArUco corners in OpenCV and traced.",
+      },
+      {
+        lead: "Spacing from your ink",
+        text: "The 200 most common clusters are shaped with the new font and widened where they collide.",
+      },
+      {
+        lead: "Nothing kept",
+        text: "There are no accounts and no database, and drawings are deleted after an hour.",
+      },
+    ],
     outcome:
       "Deployed and free to use on a phone or a computer. A finished font, with every cell filled, renders 99.4% of the consonant clusters in 28.0 million words of Bangla Wikipedia, and the fonts it makes are released under the SIL Open Font License.",
-  },
-  {
-    /**
-     * A desktop app, so there is no page to capture: the shot is the
-     * README's own screenshot of the running app, cropped to 16:10 from the
-     * top. All 48 commits are hers. The 94 tests are the #[test] functions in
-     * src-tauri/src, which the release workflow runs, with clippy, before it
-     * builds the installers.
-     */
-    slug: "parked",
-    title: "Parked",
-    kind: "Desktop app",
-    year: "2026",
-    summary:
-      "A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it up without rebuilding the context.",
-    stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
-    role: "Solo developer",
-    flow: [
-      "Ctrl+Alt+Shift+P brings Parked forward from any app, and Ctrl+N parks a task",
-      "A title, where you stopped, what's next, and the files, folders and links you had open",
-      "The React interface calls a typed Rust command, which validates the input first",
-      "One local SQLite database, with versioned migrations; files are kept as references, never copies",
-      "Resume opens each one in its own app, and a file that moved is marked Not found until you locate it",
-    ],
-    repo: "https://github.com/SamisDone/Parked",
-    live: "https://parked2811.pages.dev/",
-    liveLabel: "Download it",
-    shot: "/shots/parked.jpg",
-    shotAlt:
-      "Parked's task list in the Windows 11 style: a Park a task button, and task cards each showing the title, the next action, the status and when it was last updated, with a Resume button.",
-    problem:
-      "Work rarely finishes in one sitting, and stopping is the easy part. Starting again means remembering what you were doing, finding the files and pages you had open, and working out what you had already ruled out. People patch this together with sticky notes and forty browser tabs, because a task manager asks for more structure than an interruption deserves.",
-    approach:
-      "Parked captures only the stopping point: a note on where you are, the very next thing to do, and the files, folders and links you need. It is a Tauri 2 app, a React interface over a Rust core, and the interface never touches the database: every read and write goes through a typed Rust command that validates it first. Tasks live in one local SQLite database whose schema is versioned and migrated in place, and an older Parked refuses to open a database written by a newer one rather than risk damaging it. It keeps references to your files and never moves, copies or deletes them. It waits in the system tray behind a global shortcut, Ctrl+Alt+Shift+P by default, because a global shortcut takes its keys from every app and Ctrl+Shift+P is VS Code's command palette. Where Linux cannot do something, such as a global shortcut under Wayland, Settings says so instead of showing an option that does nothing. There is no account, no server and no telemetry, and it works offline.",
-    outcome:
-      "Released as version 0.2.2 for Windows 10 and 11 (a setup program and an MSI) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. Pushing a version tag runs clippy with warnings as errors and 94 Rust tests, then builds every installer on GitHub Actions.",
   },
   {
     /**
@@ -485,10 +467,171 @@ export const featured: Project[] = [
       "Fileverge's results for a backup check of a Documents folder. The verdict reads: the backup does not match the original, 1 file could not be compared, 3 different, 6 missing from the backup. Below are status filters with counts and a table of every file with its status, sizes, dates and the reason for its status.",
     problem:
       "Copying files is easy; knowing the copy is complete is not. A backup drive can be missing everything added since last month, a copy can stop halfway through a large video, and a file another program had open may not have been copied at all. Names, sizes and dates can all look right while the contents are wrong.",
-    approach:
-      "Fileverge reads both copies and calls a file identical only when their SHA-256 hashes match. Every other file gets a status and a reason: different, missing, locked, permission denied, or changed while being read, caught by checking its size and timestamp before and after hashing. It never writes to either folder. The engine is a standalone Rust crate and the interface only displays its results. Every sentence explaining a result is written once, in the engine, so an exported report says what the screen said, and the results table and the text diff fetch only the rows they show. The file system, the clipboard and the shell are reachable only through a small set of Rust commands. There is no account, no server and no telemetry: it goes online only to check for a new version, and only if the user allows it, and installs an update only after verifying its signature.",
+    approach: [
+      {
+        lead: "Contents, not names",
+        text: "It reads both copies and calls a file identical only when their SHA-256 hashes match.",
+      },
+      {
+        lead: "A reason for everything else",
+        text: "Different, missing, locked, permission denied, or changed while being read, caught by checking a file's size and timestamp before and after hashing. It never writes to either folder.",
+      },
+      {
+        lead: "The engine is its own crate",
+        text: "It is standalone Rust, and the interface only displays its results. Every sentence explaining a result is written once, in the engine, so an exported report says what the screen said, and the results table and the text diff fetch only the rows they show.",
+      },
+      {
+        lead: "Little reach, no tracking",
+        text: "The file system, the clipboard and the shell are reachable only through a small set of Rust commands. There is no account, no server and no telemetry: it goes online only to check for a new version, and only if the user allows it, and installs an update only after verifying its signature.",
+      },
+    ],
     outcome:
       "Released as version 0.2.1 for Windows 10 and 11 (a setup program) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site, and it installs its own signed updates. In a stress run it compared 100,000 files (5 GB) in 4.3 seconds on a warm cache, using 208 MB of memory. 99 Rust tests, including end-to-end comparisons of real temporary folders, run with clippy on Windows and Linux in CI.",
+  },
+  {
+    slug: "tabsaver",
+    title: "TabSaver",
+    kind: "Chrome extension",
+    year: "2025",
+    summary: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${storeInstalls("tabsaver")}.`,
+    metaDescription: `Saves a working session as a snapshot that keeps its tab groups, which bookmarks flatten, and restores it in one click. ${chromeStore.tabsaver.installs} installs.`,
+    figureNote: storeNote,
+    stack: ["JavaScript", "Chrome APIs"],
+    role: "Solo developer",
+    repo: "https://github.com/SamisDone/TabSaver-New",
+    live: "https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk",
+    liveLabel: "Chrome Web Store",
+    shot: "/shots/tabsaver.jpg",
+    shotAlt: "The TabSaver panel listing a saved session and its tab count.",
+    problem:
+      "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
+    approach:
+      "A working session is saved as a snapshot that keeps its tab groups, which bookmarks flatten, and restores in one click, so the workspace comes back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
+    outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
+  },
+  {
+    /**
+     * Client work, all 16 commits hers. The repository is private, so there is
+     * no Code link. The live URL is the client's own deployment, given by the
+     * owner on 2026-12-26. The page still carries sample reviews, a sample
+     * customer count and a sample phone number, so none of those are quoted.
+     */
+    slug: "fastlane",
+    title: "Fast Lane Financials",
+    kind: "Client work",
+    year: "2026",
+    summary:
+      "A landing page in English and French for a Canadian company that sells financial education plans, with a picker to compare its five plans.",
+    stack: ["React", "TypeScript", "Vite", "Cloudflare Workers"],
+    role: "Web developer, freelance",
+    live: "https://fast-lane-financials.qn-ef.workers.dev/",
+    liveLabel: "Open the site",
+    shot: "/shots/fastlane.jpg",
+    shotAlt:
+      "The Fast Lane Financials landing page: a headline about learning about money, over a city expressway at dusk with gold light trails.",
+    problem:
+      "The company sells five education plans that differ in price, number of payments and cashback, to customers who read English or French. The numbers have to be easy to compare, and they have to be the same in both languages.",
+    approach: [
+      {
+        lead: "One page per language",
+        text: "English at the root and Canadian French at /fr/, each with its own title and description for search engines.",
+      },
+      {
+        lead: "A plan picker",
+        text: "It shows one plan at a time with its cashback, starting price and number of payments.",
+      },
+      {
+        lead: "The two languages cannot drift",
+        text: "The plan figures live in one file that both read, and every other text sits in a typed copy file per language, so a missing French text fails the build and a test fails if any number differs between the two.",
+      },
+      {
+        lead: "Motion with an off switch",
+        text: "Behind the headline, headlights and tail lights move along the road in the photo, with a button to pause them.",
+      },
+      {
+        lead: "Easy to hand over",
+        text: "The client can change the plans, contact details and wording without touching a component.",
+      },
+    ],
+    outcome:
+      "Deployed on Cloudflare Workers as static files, in both languages, at the address the client uses.",
+  },
+  {
+    slug: "pierra",
+    title: "PIERRA",
+    kind: "Client work",
+    year: "2025",
+    summary:
+      "A bilingual site for a Montreal exterior design firm. My first paid engagement.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    role: "Frontend developer, freelance",
+    repo: "https://github.com/SamisDone/Pierra",
+    live: "https://pierrafinal.vercel.app/",
+    liveLabel: "Open the site",
+    shot: "/shots/pierra.jpg",
+    shotAlt: "The PIERRA homepage for a Montreal exterior design firm.",
+    problem:
+      "The firm sells into a market where English and French customers are equally common, so a translated afterthought would have quietly cost them half their audience.",
+    approach:
+      "One scrolling page, French by default with English one click away. Almost every string lives in one typed English dictionary, so a missing string is a type error rather than a blank space. French comes in two layers: Google Translate in the browser, and hand-written overrides deep-merged on top wherever the wording matters, such as the tagline and the service names.",
+    outcome:
+      "Delivered end to end in both languages, from brief to deployed site. My first paid engagement.",
+  },
+  {
+    /**
+     * A desktop app, so there is no page to capture: the shot is the
+     * README's own screenshot of the running app, cropped to 16:10 from the
+     * top. All 48 commits are hers. The 94 tests are the #[test] functions in
+     * src-tauri/src, which the release workflow runs, with clippy, before it
+     * builds the installers.
+     */
+    slug: "parked",
+    title: "Parked",
+    kind: "Desktop app",
+    year: "2026",
+    summary:
+      "A desktop app for Windows and Linux that saves where you stopped on a piece of work, so you can pick it up without rebuilding the context.",
+    stack: ["Rust", "Tauri 2", "React", "TypeScript", "SQLite"],
+    role: "Solo developer",
+    flow: [
+      "Ctrl+Alt+Shift+P brings Parked forward from any app, and Ctrl+N parks a task",
+      "A title, where you stopped, what's next, and the files, folders and links you had open",
+      "The React interface calls a typed Rust command, which validates the input first",
+      "One local SQLite database, with versioned migrations; files are kept as references, never copies",
+      "Resume opens each one in its own app, and a file that moved is marked Not found until you locate it",
+    ],
+    repo: "https://github.com/SamisDone/Parked",
+    live: "https://parked2811.pages.dev/",
+    liveLabel: "Download it",
+    shot: "/shots/parked.jpg",
+    shotAlt:
+      "Parked's task list in the Windows 11 style: a Park a task button, and task cards each showing the title, the next action, the status and when it was last updated, with a Resume button.",
+    problem:
+      "Work rarely finishes in one sitting, and stopping is the easy part. Starting again means remembering what you were doing, finding the files and pages you had open, and working out what you had already ruled out. People patch this together with sticky notes and forty browser tabs, because a task manager asks for more structure than an interruption deserves.",
+    approach: [
+      {
+        lead: "Only the stopping point",
+        text: "A note on where you are, the very next thing to do, and the files, folders and links you need. It keeps references to your files and never moves, copies or deletes them.",
+      },
+      {
+        lead: "A Rust core behind the interface",
+        text: "It is a Tauri 2 app, and the React interface never touches the database: every read and write goes through a typed Rust command that validates it first.",
+      },
+      {
+        lead: "Data that survives updates",
+        text: "Tasks live in one local SQLite database whose schema is versioned and migrated in place, and an older Parked refuses to open a database written by a newer one rather than risk damaging it.",
+      },
+      {
+        lead: "One shortcut from any app",
+        text: "It waits in the system tray behind Ctrl+Alt+Shift+P by default, because a global shortcut takes its keys from every app and Ctrl+Shift+P is VS Code's command palette. Where Linux cannot do something, such as a global shortcut under Wayland, Settings says so instead of showing an option that does nothing.",
+      },
+      {
+        lead: "Offline",
+        text: "There is no account, no server and no telemetry.",
+      },
+    ],
+    outcome:
+      "Released as version 0.2.2 for Windows 10 and 11 (a setup program and an MSI) and for Linux (a deb and an AppImage), with each file's SHA-256 checksum on the download site. Pushing a version tag runs clippy with warnings as errors and 94 Rust tests, then builds every installer on GitHub Actions.",
   },
   {
     /**
@@ -519,8 +662,24 @@ export const featured: Project[] = [
       "The Sixpence budgets page: three active budgets with a marker for where an even pace would be today, one flagged as spending fast, and a past month that went over.",
     problem:
       "Finance apps want a bank login before they will show you anything, and the mid-month figure they show you is usually flattering: a running total this month set against a finished one last month, which always reads as progress. The honest alternative, a spreadsheet, tells you what you spent and never whether you are on pace to overspend.",
-    approach:
-      "Everything is entered by hand, so there is no bank connection to trust and nothing to leak. Budgets are pace-aware: they show what is left per day, and compare this month to the same day last month, not to last month's finished total, which always flatters. It is PHP 8 with no framework and no Composer packages, so there is no back-end dependency to audit: one entry point, prepared statements throughout, CSRF tokens on every form, five failed sign-ins locking an account for fifteen minutes, and a PDF exporter and SMTP client written from scratch. The interface works with JavaScript switched off.",
+    approach: [
+      {
+        lead: "No bank login",
+        text: "Everything is entered by hand, so there is no bank connection to trust and nothing to leak.",
+      },
+      {
+        lead: "Budgets that know the date",
+        text: "They show what is left per day, and compare this month to the same day last month, not to last month's finished total, which always flatters.",
+      },
+      {
+        lead: "No back-end dependency to audit",
+        text: "It is PHP 8 with no framework and no Composer packages: one entry point, prepared statements throughout, CSRF tokens on every form, five failed sign-ins locking an account for fifteen minutes, and a PDF exporter and SMTP client written from scratch.",
+      },
+      {
+        lead: "Works without JavaScript",
+        text: "The interface still does its job with it switched off.",
+      },
+    ],
     outcome:
       "Deployed and open to sign up for, with twelve display currencies, CSV and PDF export, and email and in-app alerts. A 70-test suite covers the money arithmetic, recurrence, migrations and the security properties, and runs against PHP 8.1 through 8.4 and PostgreSQL 16 on every push.",
   },
@@ -692,8 +851,24 @@ export const notable: Project[] = [
     figuresSource: { href: "https://github.com/SamisDone/holdfast#see-the-problem", label: "Race demo in the README" },
     problem:
       "When many partners order the last few units at the same moment, checking the stock and then saving the order can accept them all and sell units that do not exist. Each request reads the same free stock before any of the others has saved.",
-    approach:
-      "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever. A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired. Invoices are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice, and running the invoice task twice still makes one invoice. A partner who asks for another partner's order gets a 404, because a 403 would say that it exists.",
+    approach: [
+      {
+        lead: "Lock, then count",
+        text: "Placing an order locks its product rows in PostgreSQL and only then counts what is free, so the next order waits and its count includes the hold made just before it. Locks are always taken in id order, so two orders for the same products cannot wait on each other forever.",
+      },
+      {
+        lead: "Holds that end on time",
+        text: "A hold lasts 15 minutes and stops counting the moment it runs out, without waiting for the task that marks it expired.",
+      },
+      {
+        lead: "Invoices that survive an outage",
+        text: "They are made in the background: if Redis is down when an order is confirmed, the confirmation still succeeds and a task that runs every five minutes queues the missing invoice. Running the invoice task twice still makes one invoice.",
+      },
+      {
+        lead: "Partners kept apart",
+        text: "A partner who asks for another partner's order gets a 404, because a 403 would say that it exists.",
+      },
+    ],
     outcome:
       "A command in the repository shows the difference. With the lock, 20 simultaneous orders for 5 units end in 5 accepted and 15 refused; with the lock switched off, all 20 are accepted and the product is oversold by 15. 18 tests cover that race, double confirmation, expiry, invoices, stock edits in the admin and keeping partners apart. It runs with Docker Compose and has not been deployed.",
   },
@@ -736,8 +911,20 @@ export const notable: Project[] = [
     figuresSource: { href: "https://github.com/PratikDev/curl-marx-night-watch#tests", label: "Tests in the README" },
     problem:
       "A fraud desk changes its rules during the night and writes them in English. The service has to turn each sentence into something it can run, apply it from that moment on, and keep every account's balance right while events arrive late, twice or never.",
-    approach:
-      "The rules are compiled by a deterministic parser, so the same sentence always gives the same condition tree. A Workers AI model sees only a subject phrase the parser cannot map, and its answer counts only if it is a keyword from the table. The 49 features are written as data, one row each for the events counted, the key they share, the time window and the aggregation, and one function computes them all. A missing value makes a condition false rather than an error, and when several rules match, the most severe decision wins. Every decision comes back with the rules that matched and the facts they read.",
+    approach: [
+      {
+        lead: "A parser first, a model second",
+        text: "The rules are compiled by a deterministic parser, so the same sentence always gives the same condition tree. A Workers AI model sees only a subject phrase the parser cannot map, and its answer counts only if it is a keyword from the table.",
+      },
+      {
+        lead: "Features as data",
+        text: "The 49 features are one row each for the events counted, the key they share, the time window and the aggregation, and one function computes them all. A missing value makes a condition false rather than an error.",
+      },
+      {
+        lead: "Decisions that explain themselves",
+        text: "When several rules match, the most severe decision wins, and every decision comes back with the rules that matched and the facts they read.",
+      },
+    ],
     outcome:
       "Built for RUET CSE Fest 2K27 as team curl-marx and deployed on Cloudflare Workers, as a service with no web page. 245 tests pass, including both of the organisers' sample rulesets compiled to their published answers.",
   },
@@ -1573,8 +1760,8 @@ const deployed = workIndex.filter((p) => p.live).length;
 
 export const proof: Proof[] = [
   {
-    value: "2",
-    label: "extensions on the Chrome Web Store",
+    value: totalInstalls,
+    label: "installs across two Chrome extensions",
     // The two extensions, listed, rather than one of them. When there is a
     // Web Store developer page to link, it goes here with `internal` removed.
     href: "/work?kind=chrome",
