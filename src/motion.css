@@ -465,17 +465,15 @@ html.m-js .m-a6 [data-stamp][data-in] {
 }
 
 /* ---------------------------------------------------------------- B3
-   Index rows: the number takes the section colour with a stamp, and the
-   thumbnail shifts 4px right. The row's own shadow is unchanged. The
-   number's border and padding are reserved at rest, so nothing shifts. */
+   Index rows: the number takes the section colour with a stamp. The row's
+   own shadow is unchanged. The number's border and padding are reserved at
+   rest, so nothing shifts. The picture stays still: moving it left the
+   hover box with uneven sides. */
 .m-b3 [data-rownum] {
   display: inline-block;
   border: 2px solid transparent;
   padding: 0 4px;
   margin: -2px 0 0 -6px;
-}
-.m-b3 [data-row] img {
-  transition: transform var(--m-state) var(--m-ease);
 }
 @media (hover: hover) {
   .m-b3 [data-row]:hover [data-rownum] {
@@ -487,9 +485,6 @@ html.m-js .m-a6 [data-stamp][data-in] {
      is as specific; the finished state above then lets this through. */
   html.m-js .m-b3 [data-row]:hover [data-rownum] {
     animation: m-stamp-press var(--m-snap) var(--m-ease) !important;
-  }
-  .m-b3 [data-row]:hover img {
-    transform: translateX(4px);
   }
 }
 
@@ -874,13 +869,18 @@ html[data-vt="back"]::view-transition-new(page-stage) {
 ::view-transition-group(morph-title) {
   z-index: 5;
 }
+/* plus-lighter, here and below: the two pages fade as one picture, so where
+   both show the same thing it never dips. It is the browser's own default,
+   which setting an animation of our own takes off. */
 html[data-vt="morph"]::view-transition-old(page-stage),
 html[data-vt="morph"]::view-transition-old(morph-title) {
   animation: vt-fade-out 200ms linear both;
+  mix-blend-mode: plus-lighter;
 }
 html[data-vt="morph"]::view-transition-new(page-stage),
 html[data-vt="morph"]::view-transition-new(morph-title) {
   animation: vt-fade-in 200ms linear both;
+  mix-blend-mode: plus-lighter;
 }
 html[data-vt="morph"]::view-transition-old(page-stage) {
   translate: 0 var(--vt-old-y, 0);

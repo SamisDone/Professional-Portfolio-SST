@@ -84,7 +84,7 @@ function Lead({ project, n }: { project: Project; n: number }) {
       onPointerEnter={() => preloadShot(project)}
       onFocus={() => preloadShot(project)}
     >
-      <div data-row className="press press-quiet flex h-full flex-col p-2 [--fill-hover:var(--section-tint)]">
+      <div data-row className="press press-quiet flex h-full flex-col [--fill-hover:var(--section-tint)] [--out-x:12px] [--out-y:12px]">
         <Thumb
           project={project}
           eager={n <= 3}
@@ -119,7 +119,7 @@ export function Row({ project, n, onPick }: { project: Project; n: number; onPic
     >
       <div
         data-row
-        className={`press press-quiet grid grid-cols-[24px_minmax(min-content,1fr)_auto] gap-x-3 md:gap-x-4 gap-y-1 px-2 py-2 [--fill-hover:var(--section-tint)] md:items-start ${COLS}`}
+        className={`press press-quiet grid grid-cols-[24px_minmax(min-content,1fr)_auto] gap-x-3 md:gap-x-4 gap-y-1 py-2 [--fill-hover:var(--section-tint)] [--out-x:12px] md:items-start ${COLS}`}
       >
         <span className="t-label pt-1 text-ink">
           <Num n={n} />
@@ -225,7 +225,7 @@ export default function Work() {
       </section>
 
       <section aria-label="Project index" className="shell tier-c">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <nav aria-label="Filter by kind">
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
             {[{ key: null, label: "All", n: WORK_INDEX.length }, ...WORK_FILTERS.map((f) => ({ ...f, n: count(f.key) }))].map(
@@ -256,7 +256,7 @@ export default function Work() {
         <div data-work-index>
           <div data-kinds={kindsIn(LEADING)}>
             <h2 className="sr-only">Start here</h2>
-            <ol className="-mx-2 my-0 grid list-none grid-cols-2 gap-x-4 gap-y-4 p-0 sm:gap-y-6 lg:grid-cols-3">
+            <ol className="m-0 grid list-none grid-cols-2 gap-8 p-0 sm:gap-y-12 lg:grid-cols-3">
               {LEADING.map((p, i) => (
                 <Lead key={p.slug} project={p} n={i + 1} />
               ))}
@@ -267,7 +267,7 @@ export default function Work() {
             <h2 className="t-h2">More projects</h2>
             <div className="mt-4 lg:grid lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-9">
-                <div aria-hidden className={`hidden gap-x-4 border-b-2 border-ink px-2 pb-2 md:grid ${COLS}`}>
+                <div aria-hidden className={`hidden gap-x-4 border-b-2 border-ink pb-2 md:grid ${COLS}`}>
                   {["No.", "Project", "What it is", "Year", "Proof"].map((h) => (
                     <Label as="span" key={h} className={`text-ink ${h === "Proof" ? "text-right" : ""}`}>
                       {h}

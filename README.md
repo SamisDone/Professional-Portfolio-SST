@@ -411,10 +411,10 @@ ink border.
 | `ink` | `#111111` | all text, borders and shadows, the footer ground |
 | `ink-2` | `#4D4B45` | dates, captions, metadata |
 | `proof` | `#FFE14D` | only behind a claim that links to its evidence, and text selection |
-| `orange` / tint | `#FF5A1F` / `#F6D0BF` | About, Activities, Certificates |
+| `orange` / tint | `#FF5A1F` / `#F7CFC3` | About, Activities, Certificates |
 | `blue` / tint | `#4C8DFF` / `#CEDBF0` | Experience |
 | `green` / tint | `#22C06A` / `#C5E6CF` | Research |
-| `pink` / tint | `#FF7EB6` / `#F6D8E0` | Home, Work, case studies, Repositories, Contact, 404 |
+| `pink` / tint | `#FF7EB6` / `#F5D8E2` | Home, Work, case studies, Repositories, Contact, 404 |
 
 The mapping lives beside `ROUTES` in `src/lib/routes.ts`. The page root
 carries `data-section`, set during render so the prerendered HTML has it, and
@@ -426,7 +426,7 @@ Every nav tab shows a 6px strip of its own section's colour.
 The rules, also at the top of `src/index.css`: a section colour means where
 you are and nothing else; one section colour per screen apart from the tab
 strips; no opacity on a token, no gradients, no purple or violet, no new
-shades. Ink on every fill is 5.90:1 or better and on every tint 13.21:1 or
+shades. Ink on every fill is 5.90:1 or better and on every tint 13.19:1 or
 better. `ink-2` is under 7:1 on `paper-2` and on the tints, so it is never set
 there: a hovered row turns its `ink-2` text to ink.
 

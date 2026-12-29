@@ -87,7 +87,7 @@ export default function Repositories() {
 
       <section className="shell tier-b">
         <div>
-          <table className="w-full border-collapse text-left">
+          <table className="tint-table w-full border-collapse text-left">
             <caption className="sr-only">
               Every project, with its public source repository and live demo where they exist.
             </caption>
@@ -102,7 +102,7 @@ export default function Repositories() {
                   ["Kind", "hidden lg:table-cell"],
                   ["Links", "text-right"],
                 ].map(([h, cls]) => (
-                  <th key={h} scope="col" className={`t-label pb-2 pr-4 font-normal text-ink ${cls}`}>
+                  <th key={h} scope="col" className={`t-label pb-2 pr-4 text-ink ${cls}`}>
                     {h}
                   </th>
                 ))}

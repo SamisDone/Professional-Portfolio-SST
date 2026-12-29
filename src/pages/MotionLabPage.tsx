@@ -209,7 +209,7 @@ export default function MotionLabPage() {
           </div>
         </Specimen>
 
-        <Specimen code="B3" scope="m-b3" replayable={false} title="Index row hover" note="On hover the row number takes the section colour with a stamp and the thumbnail shifts 4px right. The row's shadow stays as it is.">
+        <Specimen code="B3" scope="m-b3" replayable={false} title="Index row hover" note="On hover the row number takes the section colour with a stamp. The row's shadow stays as it is.">
           <ol className="m-0 list-none border-t-2 border-ink p-0">
             <Row project={flagship} n={1} />
           </ol>
@@ -223,7 +223,7 @@ export default function MotionLabPage() {
           <MenuSpecimen />
         </Specimen>
 
-        <Specimen code="B6" scope="m-b6" replayable={false} title="Form field" note="On focus the 3px border draws in over 200ms. An error message drops 8px into place with the snap.">
+        <Specimen code="B6" scope="m-b6" replayable={false} title="Form field" note="On focus the field takes the site's 3px ring. An error message drops 8px into place with the snap.">
           <FieldSpecimen />
         </Specimen>
 

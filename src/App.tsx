@@ -44,7 +44,7 @@ export function AppShell() {
       {/* The one place a page change is announced. RouteEffects writes the
           new page's title here after each swap. */}
       <p id="route-announcer" aria-live="polite" aria-atomic="true" className="sr-only" />
-      <div className="flex min-h-[100dvh] flex-col">
+      <div className="flex min-h-[100svh] flex-col">
         <Header />
         {/* The part of the page that slides on a page change. */}
         <div className="page-stage flex flex-1 flex-col">

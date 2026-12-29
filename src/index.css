@@ -84,10 +84,10 @@
  *
  *   ink on paper 16.73   paper-2 14.72   proof 14.50
  *   ink on orange 6.06   blue 5.90       green 7.93      pink 8.01
- *   ink on the tints 13.21 (orange) to 14.22 (pink)
+ *   ink on the tints 13.19 (orange) to 14.21 (pink)
  *   ink-2 on paper 7.73
  *
- * ink-2 falls under 7:1 on paper-2 (6.80) and on every tint (6.10 to 6.57),
+ * ink-2 falls under 7:1 on paper-2 (6.80) and on every tint (6.09 to 6.56),
  * so it is never set on either: a row that takes its tint on hover turns its
  * ink-2 text to ink (see .tint-row).
  */
@@ -99,13 +99,13 @@
   --proof: #ffe14d;
 
   --orange: #ff5a1f;
-  --orange-tint: #f6d0bf;
+  --orange-tint: #f7cfc3;
   --blue: #4c8dff;
   --blue-tint: #cedbf0;
   --green: #22c06a;
   --green-tint: #c5e6cf;
   --pink: #ff7eb6;
-  --pink-tint: #f6d8e0;
+  --pink-tint: #f5d8e2;
 
   /* One curve, three durations. Page transitions are in src/motion.css. */
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -556,8 +556,10 @@
     .proof-full {
       display: none;
     }
+    /* Under 15px, so a step heavier than body text. */
     .proof-label {
       font-size: min(0.9375rem, 3.75vw);
+      font-weight: 500;
     }
     /* 1,200+ is 4.2 times its size wide, in a cell half the screen less 32px. */
     .proof-figure {
@@ -575,6 +577,8 @@
    * below its text.
    *
    * --fill sets the face colour; --fill-hover, if set, replaces it on hover.
+   * --out-x and --out-y draw the box that far past the content, so an index
+   * row's text stays on the page's left edge and the box still clears it.
    */
   .press {
     position: relative;
@@ -587,7 +591,7 @@
   .press::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: calc(-1 * var(--out-y, 0px)) calc(-1 * var(--out-x, 0px));
     z-index: -1;
     pointer-events: none;
   }
@@ -703,6 +707,9 @@
   }
   .link:hover {
     background: var(--paper-2);
+    box-shadow:
+      -3px 0 0 var(--paper-2),
+      3px 0 0 var(--paper-2);
   }
 
   /*
@@ -816,10 +823,45 @@
    * ---- Rows. ----
    * Table, ledger and index rows take the section tint on hover. ink-2 is
    * under 7:1 on every tint, so their secondary text turns ink with it.
+   * The tint runs 12px past the text on both sides, inside the gutter, and
+   * the text itself does not move. A collapsed table's row cannot take a
+   * shadow, so there the end cells draw the 12px (.tint-table).
    */
   .tint-row:hover,
   .tint-row:focus-within {
     background-color: var(--section-tint);
+    box-shadow:
+      -12px 0 0 var(--section-tint),
+      12px 0 0 var(--section-tint);
+  }
+  @media (min-width: 768px) {
+    .tint-table .tint-row > :first-child,
+    .tint-table .tint-row > :last-child {
+      position: relative;
+    }
+    .tint-table .tint-row:is(:hover, :focus-within) > :first-child::before,
+    .tint-table .tint-row:is(:hover, :focus-within) > :last-child::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background: var(--section-tint);
+    }
+    .tint-table .tint-row > :first-child::before {
+      right: 100%;
+    }
+    .tint-table .tint-row > :last-child::before {
+      left: 100%;
+    }
+  }
+  /* Home's flagship rows start at the list's own rule from lg, so there the
+     tint only runs out to the right. */
+  @media (min-width: 1024px) {
+    .tint-row[data-flag-row]:hover,
+    .tint-row[data-flag-row]:focus-within {
+      box-shadow: 12px 0 0 var(--section-tint);
+    }
   }
   .tint-row:hover .text-ink-2,
   .tint-row:focus-within .text-ink-2,
@@ -842,8 +884,7 @@
 
   /*
    * ---- Form field: paper, a 2px ink border, square, 48px tall. ----
-   * Focus reads as a 3px border: a 1px outline drawn just inside the 2px one,
-   * so the field does not shift by a pixel when it takes focus.
+   * Focus is the site's own 3px ring, set once on :focus-visible above.
    */
   .field {
     background: var(--paper);
@@ -856,11 +897,6 @@
   .field::placeholder {
     color: var(--ink-2);
     opacity: 1;
-  }
-  .field:focus,
-  .field:focus-visible {
-    outline: 1px solid var(--ink);
-    outline-offset: -3px;
   }
 
   /* Code in a case study: the Label face at reading size, in its own case. */
@@ -952,17 +988,29 @@
   }
 }
 
-/* A frame that swaps between projects: all stacked, the active one opaque. */
+/* A frame that swaps between projects: all stacked, the active one opaque.
+   Blended as one group, so the two pictures always add up to a whole one and
+   the paper never shows through halfway. */
 .frame-stack {
   display: grid;
+  isolation: isolate;
 }
 .frame-stack > * {
   grid-area: 1 / 1;
   opacity: 0;
+  mix-blend-mode: plus-lighter;
   transition: opacity 200ms linear;
 }
 .frame-stack > [data-on] {
   opacity: 1;
+}
+/* A picture picked for the first time joins the stack already on, so it needs
+   a start to fade from, or both would be whole at once. The one the page
+   opens with is alone, and shows straight away. */
+@starting-style {
+  .frame-stack > [data-on]:not(:only-child) {
+    opacity: 0;
+  }
 }
 
 /* The phone menu slides down out of the header. */
@@ -976,7 +1024,8 @@
   animation: menu-in var(--t-menu) var(--ease);
 }
 
-/* The sheet fills the screen, so no page shows behind it. */
+/* The sheet fills the screen, so no page shows behind it. dvh and not svh:
+   it has to cover the strip a phone's address bar leaves when it hides. */
 .menu-sheet {
   position: fixed;
   inset: 0;
@@ -1017,7 +1066,7 @@ html.menu-open {
 /* The sheet Inspect opens: a 4px-ruled frame on a paper-2 ground. */
 .inspect {
   width: min(92vw, 1400px);
-  max-height: 92vh;
+  max-height: 92svh;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1027,7 +1076,7 @@ html.menu-open {
   background: var(--paper-2);
 }
 .inspect > figure {
-  max-height: 92vh;
+  max-height: 92svh;
 }
 
 
