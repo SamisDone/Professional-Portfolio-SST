@@ -271,7 +271,7 @@ export const featured: Project[] = [
     liveLabel: "Try the demo",
     shot: "/shots/ourjob.jpg",
     shotAlt:
-      "The OurJob front page, Tailored CVs and fresh remote jobs, every morning, beside a tailored resume's estimated ATS match of 79 out of 100 with its required keywords counted.",
+      "The OurJob front page, Tailored resumes and fresh remote jobs, every morning, beside a tailored resume's estimated ATS match of 79 out of 100 with its required keywords counted.",
     problem:
       "Tailoring a resume to every job by hand is slow, and asking an LLM to do it gets you the job's requirements pasted in as experience you do not have. Finding the jobs is its own chore: the good remote listings are spread over companies' own career pages and remote job boards.",
     approach: [
