@@ -18,6 +18,7 @@ after I graduate.
 **[Visit the site](https://samonwitasarker.pages.dev)** &nbsp;·&nbsp;
 [Download my resume](https://samonwitasarker.pages.dev/Samonwita_Sarker_Resume.pdf) ([Markdown](https://samonwitasarker.pages.dev/Samonwita_Sarker_Resume.md)) &nbsp;·&nbsp;
 [LinkedIn](https://www.linkedin.com/in/samonwita-sarker-a87737262/) &nbsp;·&nbsp;
+[Google Scholar](https://scholar.google.com/citations?user=Q74-ZN4AAAAJ&hl=en) &nbsp;·&nbsp;
 [Codeforces](https://codeforces.com/profile/jinxed_sam)
 
 <p><img src="docs/home-first-load.webp" width="100%" alt="The site's home page loading for the first time: the tabs drop into place, a strip of pink tape goes down behind the name while each letter is read into place, the four proof figures print like a receipt, and the first project's screenshot is uncovered"></p>

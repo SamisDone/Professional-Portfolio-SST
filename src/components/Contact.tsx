@@ -18,6 +18,7 @@ const SUBJECT = "Portfolio message";
 const SOCIALS = [
   { label: "GitHub", href: profile.github, handle: profile.githubHandle },
   { label: "LinkedIn", href: profile.linkedin, handle: "Samonwita Sarker" },
+  { label: "Google Scholar", href: profile.scholar, handle: "Samonwita Sarker" },
   { label: "Codeforces", href: profile.codeforces, handle: profile.codeforcesHandle },
 ];
 

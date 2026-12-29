@@ -1,4 +1,4 @@
-import { currentResearch, research } from "../data/content";
+import { currentResearch, profile, research } from "../data/content";
 import { breakable } from "../lib/breakable";
 import { Label, ProofMark, TextLink } from "./ui";
 import OcrScan from "./OcrScan";
@@ -36,6 +36,11 @@ export default function Research() {
           Research.
         </DecodeText>
         <p className="t-lead mt-4 max-w-[46ch]">Published work, and the thesis in progress.</p>
+        <p className="mt-4">
+          <TextLink href={profile.scholar} className="t-body font-semibold">
+            Google Scholar
+          </TextLink>
+        </p>
       </section>
 
       <div className="shell tier-b grid gap-12 lg:grid-cols-12 lg:gap-8">

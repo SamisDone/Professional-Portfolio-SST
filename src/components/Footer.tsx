@@ -5,6 +5,7 @@ import Arrow from "./Arrow";
 const SOCIALS = [
   { label: "GitHub", href: profile.github },
   { label: "LinkedIn", href: profile.linkedin },
+  { label: "Google Scholar", href: profile.scholar },
   { label: "Codeforces", href: profile.codeforces },
 ];
 

@@ -30,7 +30,7 @@ export function personAndWebsite() {
           name: school.school,
           url: "https://www.cuet.ac.bd/",
         },
-        sameAs: [profile.github, profile.linkedin],
+        sameAs: [profile.github, profile.linkedin, profile.scholar],
       },
       {
         "@type": "WebSite",

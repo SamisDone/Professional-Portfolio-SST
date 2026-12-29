@@ -29,6 +29,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/samonwita-sarker-a87737262/",
   codeforces: "https://codeforces.com/profile/jinxed_sam",
   codeforcesHandle: "jinxed_sam",
+  scholar: "https://scholar.google.com/citations?user=Q74-ZN4AAAAJ&hl=en",
   /**
    * The `?v=` is a content hash stamped in by vite.config.ts, not decoration.
    * The path is stable so pasted links keep working; the token is what stops a
