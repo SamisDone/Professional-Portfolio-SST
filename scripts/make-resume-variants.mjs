@@ -75,8 +75,9 @@ const VARIANTS = [
     sections: ["EDUCATION", "SKILLS", "EXPERIENCE", "PROJECTS", "RESEARCH", "LEADERSHIP"],
     experience: { "BdREN Innovation": ALL, "Fleet AI": [0], Freelance: [0] },
     projects: {
-      Stocktake: [1, 2],
+      Stocktake: [2],
       OurJob: [0],
+      Holdfast: [0],
       "Chrome Extensions": ALL,
       Bloop: [0],
     },
