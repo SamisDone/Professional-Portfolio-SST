@@ -1,0 +1,8 @@
+CREATE TRIGGER `products_on_hand_matches_ledger`
+BEFORE UPDATE OF `on_hand` ON `products`
+WHEN NEW.`on_hand` <> (
+  SELECT coalesce(sum(`quantity`), 0) FROM `stock_movements` WHERE `product_id` = NEW.`id`
+)
+BEGIN
+  SELECT RAISE(ABORT, 'on_hand must match the stock ledger');
+END;

@@ -1,0 +1,12 @@
+export function copiedJobPhrase(text: string, sources: string, jobText: string, n = 5): string | null {
+  const job = words(jobText);
+  const jobGrams = new Set(job.map((_, i) => job.slice(i, i + n).join(" ")).filter((g) => g.split(" ").length === n));
+  const sourceWords = new Set(words(sources));
+  const w = words(text);
+  for (let i = 0; i + n <= w.length; i++) {
+    const gram = w.slice(i, i + n);
+    if (!jobGrams.has(gram.join(" "))) continue;
+    if (gram.some((x) => !STOPWORDS.has(x) && x.length > 2 && !sourceWords.has(x))) return gram.join(" ");
+  }
+  return null;
+}

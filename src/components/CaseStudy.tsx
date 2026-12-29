@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Point, Project } from "../data/content";
+import { decisions, type Decisions } from "../data/decisions";
 import { caseStudyPath, isFlagship, projectNeighbours } from "../lib/projects";
 import { routeIndex, sectionFor } from "../lib/routes";
 import { caseStudy } from "../lib/structured";
@@ -33,6 +34,27 @@ export function Flow({ steps }: { steps: string[] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/**
+ * A few lines of the project's own code, framed like a screenshot. Long lines
+ * scroll inside the frame, never the page, so the frame takes focus for
+ * anyone scrolling it from the keyboard.
+ */
+function CodeSample({ code, title }: { code: Decisions["code"]; title: string }) {
+  return (
+    <figure className="m-0">
+      <pre tabIndex={0} role="region" aria-label={`Code from ${title}`} className="code-sample">
+        <code>{code.text.trimEnd()}</code>
+      </pre>
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-2 border-t-0 border-ink px-4 py-3">
+        <span className="t-small max-w-measure">{code.caption}</span>
+        <TextLink href={code.href} label={`${code.file}, on GitHub`} className="t-small">
+          {code.file}
+        </TextLink>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -84,6 +106,11 @@ export default function CaseStudy({ project }: { project: Project }) {
   ];
   if (project.team && project.myPart) rows.push({ term: "My part", body: prose(project.myPart, true) });
   if (project.flow?.length) rows.push({ term: "How it works", body: <Flow steps={project.flow} /> });
+  const why = decisions[project.slug];
+  if (why) {
+    rows.push({ term: "Decisions", body: points(why.points) });
+    rows.push({ term: "From the code", body: <CodeSample code={why.code} title={project.title} /> });
+  }
   const idOf = (term: string) => term.toLowerCase().replace(/[^a-z]+/g, "-");
 
   // The index marks the section being read: the last one whose top has
@@ -192,7 +219,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             ))}
           </ol>
         </nav>
-        <dl ref={body} className="m-0 lg:col-span-9">
+        <dl ref={body} className="m-0 min-w-0 lg:col-span-9">
           {rows.map(({ term, body }) => (
             <div key={term} id={idOf(term)} className="tint-row scroll-mt-24 border-t-2 border-ink py-6">
               <dt className="t-label text-ink-2">{term}</dt>

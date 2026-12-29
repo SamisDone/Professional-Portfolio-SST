@@ -128,7 +128,7 @@ for (const file of files) {
   const isTokenFile = rel === TOKEN_FILE;
   const isCss = extname(file).toLowerCase() === ".css";
   const inSrc = rel.startsWith("src/");
-  const isCopy = rel === "src/data/content.ts" || rel === "src/lib/meta.ts";
+  const isCopy = rel === "src/data/content.ts" || rel === "src/data/decisions.ts" || rel === "src/lib/meta.ts";
   // Open CSS selectors around the current line, outermost first.
   const selectors = [];
 

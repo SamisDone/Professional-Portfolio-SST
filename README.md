@@ -298,6 +298,12 @@ docs/               Banner, screenshots and recordings for this README
 publications, experience, education, leadership, competitions and
 certificates. Change it there and every page that shows it updates.
 
+**Decisions and code samples.** The three flagships' case studies also have
+"Decisions" and "From the code", from `src/data/decisions.ts`. Take every
+decision and figure from the project's repository, copy the code exactly into
+`src/data/snippets/<slug>.txt`, and pin its link to a commit. On team work,
+quote only lines she committed.
+
 **Changing the About photo.** Crop it to 4:5 and save three files in `public/`:
 `portrait.jpg` and `portrait.avif` at 640x800, and `portrait-320.avif` at
 320x400, all without metadata. Its alt text is `profile.portrait` in

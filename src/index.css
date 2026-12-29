@@ -863,6 +863,22 @@
     outline-offset: -3px;
   }
 
+  /* Code in a case study: the Label face at reading size, in its own case. */
+  .code-sample {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    border: 2px solid var(--ink);
+    background: var(--paper-2);
+    font-family: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+  .code-sample code {
+    font: inherit;
+  }
+
   /* A bullet: a 6px ink square. */
   .square-bullet {
     position: relative;

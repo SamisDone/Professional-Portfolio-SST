@@ -1,0 +1,8 @@
+const announce = useCallback((text: string) => {
+  if (timer.current) clearTimeout(timer.current);
+  timer.current = setTimeout(() => {
+    // A trailing non-breaking space makes a repeated message count as new.
+    flip.current = !flip.current;
+    setMessage(flip.current ? `${text} ` : text);
+  }, DEBOUNCE_MS);
+}, []);
