@@ -433,10 +433,15 @@ export const featured: Project[] = [
       "First runner-up in the Chattogram round of NASA Space Apps Challenge 2026, as Team PTSD. Deployed and free to use in a browser, with the ocean values checked against NASA MUR SST at a 0.31 degree median error and the data refreshed every day.",
   },
   {
+    /**
+     * The year is the store listing's creation date, which the listing page
+     * carries in its data: 11 March 2026 in Dhaka, the day v1.2 was packaged.
+     * TabSaver's is 28 October 2025.
+     */
     slug: "riphours",
     title: "RIPHours",
     kind: "Chrome extension",
-    year: "2025",
+    year: "2026",
     summary: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${storeInstalls("riphours")}.`,
     metaDescription: `A Chrome time tracker that makes zero network requests, because most trackers send your whole browsing history to a server. ${chromeStore.riphours.installs} installs.`,
     figureNote: storeNote,
@@ -581,7 +586,7 @@ export const featured: Project[] = [
       "Closing a window full of research tabs loses the shape of the work, not just the URLs. Bookmarking flattens the grouping that made them useful in the first place.",
     approach:
       "A working session is saved as a snapshot that keeps its tab groups, which bookmarks flatten, and restores in one click, so the workspace comes back the way it was. Sessions are named, searchable and exportable, which is what makes it usable past the first week.",
-    outcome: `Published alongside RIPHours: ${storeFigure("tabsaver")}.`,
+    outcome: `Published in October 2025: ${storeFigure("tabsaver")}.`,
   },
   {
     /**

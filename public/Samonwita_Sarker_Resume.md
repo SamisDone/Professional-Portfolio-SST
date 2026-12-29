@@ -70,7 +70,7 @@ Clients: [Fast Lane Financials](https://fast-lane-financials.qn-ef.workers.dev/)
 
 ### Chrome Extensions (Solo): RIPHours & TabSaver
 
-*JavaScript, Chrome Extension APIs* | 2025 | [RIPHours](https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb) | [TabSaver](https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk)
+*JavaScript, Chrome APIs* | 2025 to 2026 | [RIPHours](https://chromewebstore.google.com/detail/riphours/iagjeekneaalapjnnofnifleaiondbbb) | [TabSaver](https://chromewebstore.google.com/detail/tabsaver/emjeegpjecaljggipjdaofmlkoolikdk)
 
 - **RIPHours** (**500+ installs**): a browsing-time tracker that makes **zero network requests**, because most trackers send your whole history to a server. Tracked sites, limits and settings sync through Chrome's own storage instead of a backend, the clock pauses when you go idle, and site limits are a hard block.
 - **TabSaver** (**700+ installs**): saves a working session as a snapshot that **keeps its tab groups**, which bookmarks flatten, and restores it in one click; sessions are named, searchable and exportable.
