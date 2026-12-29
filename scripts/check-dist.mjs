@@ -16,7 +16,8 @@
  *   - has bare text in <head> (outside a tag, comment, script, style or
  *     title): a browser ends the head at the first text it meets and moves
  *     everything after it into the body
- * and when a page in the sitemap, or 404.html, has no file at all.
+ * and when a page in the sitemap, 404.html, llms.txt, or the manifest or one
+ * of its icons has no file at all.
  *
  * The bare-text rule also runs on the index.html template itself, because
  * that is what the dev server serves: an unfilled token written as raw text
@@ -98,6 +99,9 @@ if (existsSync(sitemap)) {
     expected.push(path === "/" ? "index.html" : `${path.slice(1)}.html`);
   }
 } else problems.push("sitemap.xml is missing");
+expected.push("llms.txt", "site.webmanifest");
+const manifest = join(dist, "site.webmanifest");
+if (existsSync(manifest)) for (const { src } of JSON.parse(readFileSync(manifest, "utf8")).icons) expected.push(src.slice(1));
 for (const f of new Set(expected)) if (!existsSync(join(dist, f))) problems.push(`${f} is missing`);
 
 if (problems.length) {

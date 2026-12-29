@@ -5,6 +5,7 @@ import { join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { ROUTE_META, NOT_FOUND_META, ogAlt, ogKey, type PageMeta } from "./src/lib/meta.js";
+import { llmsTxt } from "./src/lib/llms.js";
 import { sectionFor } from "./src/lib/routes.js";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL, absolute } from "./src/lib/site.js";
 
@@ -73,6 +74,7 @@ function crawlFilesPlugin(): Plugin {
           `<?xml version="1.0" encoding="UTF-8"?>\n` +
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`,
       });
+      this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
     },
 
     // One 301 per route from the trailing-slash form to the plain one, added

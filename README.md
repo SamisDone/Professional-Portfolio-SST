@@ -305,6 +305,12 @@ decision and figure from the project's repository, copy the code exactly into
 `src/data/snippets/<slug>.txt`, and pin its link to a commit. On team work,
 quote only lines she committed.
 
+**llms.txt and the manifest.** `llms.txt`, a plain summary of the site for AI
+tools, is generated on every build by `src/lib/llms.ts` from `content.ts`, so
+it is never edited by hand. `public/site.webmanifest` holds the name and icons
+a phone uses for a home-screen shortcut; `node scripts/make-favicon.mjs`
+redraws the icons from `favicon.svg`.
+
 **Changing the About photo.** Crop it to 4:5 and save three files in `public/`:
 `portrait.jpg` and `portrait.avif` at 640x800, and `portrait-320.avif` at
 320x400, all without metadata. Its alt text is `profile.portrait` in

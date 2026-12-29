@@ -1,5 +1,6 @@
 /*
- * Renders public/favicon.svg into public/favicon.ico, at 16, 32 and 48px.
+ * Renders public/favicon.svg into public/favicon.ico, at 16, 32 and 48px, and
+ * into icon-192.png and icon-512.png for public/site.webmanifest.
  *
  * Browsers that read the SVG never ask for this file, but crawlers, feed
  * readers and older browsers ask for /favicon.ico by name. Each size is a PNG
@@ -20,12 +21,14 @@ const SIZES = [16, 32, 48];
 
 const browser = await chromium.launch();
 const pngs = [];
-for (const size of SIZES) {
+for (const size of [...SIZES, 192, 512]) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
   await page.setContent(
     `<!doctype html><style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`,
   );
-  pngs.push(await page.screenshot({ type: "png" }));
+  const png = await page.screenshot({ type: "png" });
+  if (SIZES.includes(size)) pngs.push(png);
+  else writeFileSync(resolve(root, `public/icon-${size}.png`), png);
   await page.close();
 }
 await browser.close();

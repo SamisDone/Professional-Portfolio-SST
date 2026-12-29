@@ -122,6 +122,11 @@ export default function Contact() {
       <label htmlFor={`c-${k}`} className="t-label mb-2 block text-ink">
         {k === "name" ? "Name" : k === "email" ? "Email" : "Message"}
       </label>
+      {k === "message" && (
+        <p id="c-message-hint" className="t-small mb-3 text-ink-2">
+          If you are hiring, it helps to know the role, when it starts and whether it is remote.
+        </p>
+      )}
       {k === "message" ? (
         <textarea
           id="c-message"
@@ -132,7 +137,7 @@ export default function Contact() {
           onChange={(e) => edit("message", e.target.value)}
           required
           aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "c-message-err" : undefined}
+          aria-describedby={errors.message ? "c-message-hint c-message-err" : "c-message-hint"}
           className="field t-body block w-full resize-y py-3"
         />
       ) : (

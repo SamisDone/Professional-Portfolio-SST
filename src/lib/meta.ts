@@ -85,7 +85,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   ),
   "/contact": page(
     "Contact",
-    "Open to software engineering and ML job opportunities, remote now or on site after graduating in 2027. Reach me by email, on LinkedIn, or through the form.",
+    "Open to full-stack and AI engineering roles, remote now or on site after graduating in 2027. Reach me by email, on LinkedIn, or through the form.",
   ),
   /*
    * Outside `ROUTES`, so not in the tabs and skipped by the arrow keys, but
